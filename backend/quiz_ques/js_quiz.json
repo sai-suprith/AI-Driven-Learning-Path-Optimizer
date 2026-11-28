@@ -1,0 +1,1858 @@
+{
+  "domain": "JavaScript",
+  "phases": {
+    "easy": [
+      {
+        "question": "Which keyword is used to declare a variable in JavaScript?",
+        "options": [
+          "var",
+          "int",
+          "string",
+          "define"
+        ],
+        "correctAnswer": "var",
+        "explanation": "The 'var' keyword was traditionally used to declare variables in JavaScript before ES6 introduced let and const."
+      },
+      {
+        "question": "Which keyword creates a block-scoped variable in JavaScript?",
+        "options": [
+          "var",
+          "let",
+          "define",
+          "constvar"
+        ],
+        "correctAnswer": "let",
+        "explanation": "The 'let' keyword creates variables with block scope, introduced in ES6."
+      },
+      {
+        "question": "Which keyword declares a constant variable?",
+        "options": [
+          "let",
+          "const",
+          "var",
+          "constant"
+        ],
+        "correctAnswer": "const",
+        "explanation": "The 'const' keyword declares variables that cannot be reassigned after initialization."
+      },
+      {
+        "question": "What is the output of typeof null in JavaScript?",
+        "options": [
+          "null",
+          "object",
+          "undefined",
+          "number"
+        ],
+        "correctAnswer": "object",
+        "explanation": "Due to a historical bug in JavaScript, typeof null returns 'object'."
+      },
+      {
+        "question": "Which method converts JSON text into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "JSON.convert()",
+          "JSON.object()"
+        ],
+        "correctAnswer": "JSON.parse()",
+        "explanation": "JSON.parse() converts JSON formatted strings into JavaScript objects."
+      },
+      {
+        "question": "Which method converts a JavaScript object to JSON?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "JSON.convert()",
+          "JSON.object()"
+        ],
+        "correctAnswer": "JSON.stringify()",
+        "explanation": "JSON.stringify() converts JavaScript objects into JSON strings."
+      },
+      {
+        "question": "Which operator checks both value and type equality?",
+        "options": [
+          "==",
+          "===",
+          "=",
+          "!="
+        ],
+        "correctAnswer": "===",
+        "explanation": "The strict equality operator (===) checks both value and data type."
+      },
+      {
+        "question": "What will typeof NaN return?",
+        "options": [
+          "NaN",
+          "number",
+          "undefined",
+          "object"
+        ],
+        "correctAnswer": "number",
+        "explanation": "NaN stands for 'Not a Number' but its type is still 'number' in JavaScript."
+      },
+      {
+        "question": "Which method adds an element to the end of an array?",
+        "options": [
+          "push()",
+          "pop()",
+          "shift()",
+          "concat()"
+        ],
+        "correctAnswer": "push()",
+        "explanation": "push() adds one or more elements to the end of an array."
+      },
+      {
+        "question": "Which method removes the last element from an array?",
+        "options": [
+          "pop()",
+          "push()",
+          "shift()",
+          "slice()"
+        ],
+        "correctAnswer": "pop()",
+        "explanation": "pop() removes and returns the last element of an array."
+      },
+      {
+        "question": "Which method removes the first element of an array?",
+        "options": [
+          "shift()",
+          "unshift()",
+          "pop()",
+          "slice()"
+        ],
+        "correctAnswer": "shift()",
+        "explanation": "shift() removes the first element from an array."
+      },
+      {
+        "question": "Which method adds elements to the beginning of an array?",
+        "options": [
+          "unshift()",
+          "push()",
+          "pop()",
+          "shift()"
+        ],
+        "correctAnswer": "unshift()",
+        "explanation": "unshift() adds one or more elements at the beginning of an array."
+      },
+      {
+        "question": "Which keyword defines a function in JavaScript?",
+        "options": [
+          "function",
+          "def",
+          "method",
+          "func"
+        ],
+        "correctAnswer": "function",
+        "explanation": "The 'function' keyword is used to define functions in JavaScript."
+      },
+      {
+        "question": "What is the output of 2 + '2' in JavaScript?",
+        "options": [
+          "4",
+          "22",
+          "NaN",
+          "Error"
+        ],
+        "correctAnswer": "22",
+        "explanation": "JavaScript performs string concatenation when one operand is a string."
+      },
+      {
+        "question": "Which method finds the length of a string?",
+        "options": [
+          "length",
+          "size",
+          "count",
+          "index"
+        ],
+        "correctAnswer": "length",
+        "explanation": "The length property returns the number of characters in a string."
+      },
+      {
+        "question": "Which JavaScript method prints output in the browser console?",
+        "options": [
+          "console.log()",
+          "print()",
+          "echo()",
+          "log.console()"
+        ],
+        "correctAnswer": "console.log()",
+        "explanation": "console.log() prints messages to the browser's console."
+      },
+      {
+        "question": "Which loop executes at least once?",
+        "options": [
+          "for loop",
+          "while loop",
+          "do...while loop",
+          "foreach loop"
+        ],
+        "correctAnswer": "do...while loop",
+        "explanation": "The do...while loop executes its body at least once before checking the condition."
+      },
+      {
+        "question": "Which keyword stops loop execution immediately?",
+        "options": [
+          "stop",
+          "break",
+          "return",
+          "exit"
+        ],
+        "correctAnswer": "break",
+        "explanation": "The break statement terminates loop execution immediately."
+      },
+      {
+        "question": "Which keyword skips the current loop iteration?",
+        "options": [
+          "continue",
+          "break",
+          "skip",
+          "next"
+        ],
+        "correctAnswer": "continue",
+        "explanation": "The continue statement skips the current iteration and proceeds to the next one."
+      },
+      {
+        "question": "Which object represents the browser window?",
+        "options": [
+          "window",
+          "document",
+          "screen",
+          "navigator"
+        ],
+        "correctAnswer": "window",
+        "explanation": "The window object represents the browser window and is the global object in browsers."
+      },
+      {
+        "question": "Which object represents the HTML document?",
+        "options": [
+          "window",
+          "document",
+          "screen",
+          "navigator"
+        ],
+        "correctAnswer": "document",
+        "explanation": "The document object represents the loaded HTML document."
+      },
+      {
+        "question": "Which JavaScript function converts string to integer?",
+        "options": [
+          "parseInt()",
+          "parseFloat()",
+          "Number()",
+          "convertInt()"
+        ],
+        "correctAnswer": "parseInt()",
+        "explanation": "parseInt() converts a string into an integer."
+      },
+      {
+        "question": "Which JavaScript method joins array elements into a string?",
+        "options": [
+          "join()",
+          "concat()",
+          "slice()",
+          "merge()"
+        ],
+        "correctAnswer": "join()",
+        "explanation": "join() combines array elements into a string separated by a specified separator."
+      },
+      {
+        "question": "Which symbol is used for single-line comments in JavaScript?",
+        "options": [
+          "//",
+          "/*",
+          "#",
+          "<!--"
+        ],
+        "correctAnswer": "//",
+        "explanation": "Double forward slashes (//) indicate a single-line comment in JavaScript."
+      },
+      {
+        "question": "Which keyword refers to the current object in JavaScript?",
+        "options": [
+          "this",
+          "self",
+          "object",
+          "current"
+        ],
+        "correctAnswer": "this",
+        "explanation": "The 'this' keyword refers to the current object context."
+      },
+      {
+        "question": "What will be the output of typeof undefined in JavaScript?",
+        "options": [
+          "undefined",
+          "object",
+          "number",
+          "string"
+        ],
+        "correctAnswer": "undefined",
+        "explanation": "The typeof operator returns 'undefined' when applied to an undefined variable."
+      },
+      {
+        "question": "Which method checks whether an array contains a specific value?",
+        "options": [
+          "includes()",
+          "contains()",
+          "exists()",
+          "search()"
+        ],
+        "correctAnswer": "includes()",
+        "explanation": "The includes() method determines whether an array contains a specified element."
+      },
+      {
+        "question": "Which operator is used to assign a value to a variable?",
+        "options": [
+          "=",
+          "==",
+          "===",
+          "!="
+        ],
+        "correctAnswer": "=",
+        "explanation": "The assignment operator '=' assigns a value to a variable."
+      },
+      {
+        "question": "Which method returns the index of an element in an array?",
+        "options": [
+          "indexOf()",
+          "find()",
+          "locate()",
+          "search()"
+        ],
+        "correctAnswer": "indexOf()",
+        "explanation": "indexOf() returns the first index at which a given element can be found in an array."
+      },
+      {
+        "question": "Which method extracts part of a string?",
+        "options": [
+          "slice()",
+          "splice()",
+          "split()",
+          "concat()"
+        ],
+        "correctAnswer": "slice()",
+        "explanation": "slice() extracts a portion of a string without modifying the original string."
+      },
+      {
+        "question": "Which method splits a string into an array?",
+        "options": [
+          "split()",
+          "slice()",
+          "join()",
+          "concat()"
+        ],
+        "correctAnswer": "split()",
+        "explanation": "split() divides a string into an array based on a separator."
+      },
+      {
+        "question": "Which method merges two arrays together?",
+        "options": [
+          "concat()",
+          "join()",
+          "slice()",
+          "splice()"
+        ],
+        "correctAnswer": "concat()",
+        "explanation": "concat() combines two or more arrays into a new array."
+      },
+      {
+        "question": "What will Boolean(0) return?",
+        "options": [
+          "false",
+          "true",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "0 is considered a falsy value in JavaScript, so Boolean(0) returns false."
+      },
+      {
+        "question": "Which method converts a string to uppercase?",
+        "options": [
+          "toUpperCase()",
+          "upperCase()",
+          "capitalize()",
+          "toCaps()"
+        ],
+        "correctAnswer": "toUpperCase()",
+        "explanation": "toUpperCase() converts all characters in a string to uppercase."
+      },
+      {
+        "question": "Which method converts a string to lowercase?",
+        "options": [
+          "toLowerCase()",
+          "lower()",
+          "toSmall()",
+          "convertLower()"
+        ],
+        "correctAnswer": "toLowerCase()",
+        "explanation": "toLowerCase() converts all characters in a string to lowercase."
+      },
+      {
+        "question": "Which keyword defines an arrow function?",
+        "options": [
+          "=>",
+          "->",
+          "function",
+          "::"
+        ],
+        "correctAnswer": "=>",
+        "explanation": "Arrow functions use the '=>' syntax introduced in ES6."
+      },
+      {
+        "question": "Which function schedules code execution after a delay?",
+        "options": [
+          "setTimeout()",
+          "setInterval()",
+          "delay()",
+          "sleep()"
+        ],
+        "correctAnswer": "setTimeout()",
+        "explanation": "setTimeout() executes a function once after a specified delay."
+      },
+      {
+        "question": "Which function repeatedly executes code at fixed intervals?",
+        "options": [
+          "setInterval()",
+          "setTimeout()",
+          "repeat()",
+          "interval()"
+        ],
+        "correctAnswer": "setInterval()",
+        "explanation": "setInterval() repeatedly executes a function at specified intervals."
+      },
+      {
+        "question": "Which event occurs when a user clicks an HTML element?",
+        "options": [
+          "onclick",
+          "onhover",
+          "onchange",
+          "onpress"
+        ],
+        "correctAnswer": "onclick",
+        "explanation": "The onclick event occurs when the user clicks an HTML element."
+      },
+      {
+        "question": "Which keyword is used to export modules in JavaScript?",
+        "options": [
+          "export",
+          "module",
+          "require",
+          "send"
+        ],
+        "correctAnswer": "export",
+        "explanation": "The export keyword allows functions, variables, or objects to be exported from modules."
+      },
+      {
+        "question": "Which keyword imports modules in ES6?",
+        "options": [
+          "import",
+          "require",
+          "include",
+          "module"
+        ],
+        "correctAnswer": "import",
+        "explanation": "The import statement is used to import modules in ES6."
+      },
+      {
+        "question": "Which method removes whitespace from both ends of a string?",
+        "options": [
+          "trim()",
+          "strip()",
+          "removeSpace()",
+          "clear()"
+        ],
+        "correctAnswer": "trim()",
+        "explanation": "trim() removes whitespace from the beginning and end of a string."
+      },
+      {
+        "question": "Which method replaces part of a string with another value?",
+        "options": [
+          "replace()",
+          "swap()",
+          "change()",
+          "update()"
+        ],
+        "correctAnswer": "replace()",
+        "explanation": "replace() substitutes a substring with another string."
+      },
+      {
+        "question": "Which object handles dates and times in JavaScript?",
+        "options": [
+          "Date",
+          "Time",
+          "Calendar",
+          "Clock"
+        ],
+        "correctAnswer": "Date",
+        "explanation": "The Date object is used for handling date and time values in JavaScript."
+      },
+      {
+        "question": "Which method returns the current timestamp?",
+        "options": [
+          "Date.now()",
+          "Date.current()",
+          "Date.time()",
+          "Date.timestamp()"
+        ],
+        "correctAnswer": "Date.now()",
+        "explanation": "Date.now() returns the number of milliseconds since January 1, 1970."
+      },
+      {
+        "question": "Which symbol is used for template literals?",
+        "options": [
+          "`",
+          "'",
+          "\"",
+          "~"
+        ],
+        "correctAnswer": "`",
+        "explanation": "Backticks (`) are used to create template literals in JavaScript."
+      },
+      {
+        "question": "Which operator spreads elements of an iterable?",
+        "options": [
+          "...",
+          "::",
+          "=>",
+          "??"
+        ],
+        "correctAnswer": "...",
+        "explanation": "The spread operator (...) expands iterable elements such as arrays."
+      },
+      {
+        "question": "Which keyword stops execution of a function and returns a value?",
+        "options": [
+          "return",
+          "break",
+          "continue",
+          "exit"
+        ],
+        "correctAnswer": "return",
+        "explanation": "The return statement ends function execution and returns a value."
+      },
+      {
+        "question": "Which JavaScript structure stores key-value pairs?",
+        "options": [
+          "Object",
+          "Array",
+          "Set",
+          "Stack"
+        ],
+        "correctAnswer": "Object",
+        "explanation": "Objects store data as key-value pairs."
+      },
+      {
+        "question": "Which structure ensures unique values only?",
+        "options": [
+          "Set",
+          "Array",
+          "Object",
+          "Map"
+        ],
+        "correctAnswer": "Set",
+        "explanation": "Set stores only unique values and automatically removes duplicates."
+      },
+      {
+        "question": "What will be the output of the following code?\nconsole.log(typeof []);",
+        "options": [
+          "array",
+          "object",
+          "list",
+          "undefined"
+        ],
+        "correctAnswer": "object",
+        "explanation": "In JavaScript, arrays are actually objects, so typeof [] returns 'object'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(0 == false);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "error"
+        ],
+        "correctAnswer": "true",
+        "explanation": "The loose equality operator (==) performs type coercion. false converts to 0, so 0 == false is true."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(0 === false);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "Strict equality (===) checks both value and type. Number 0 is not the same type as boolean false."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof NaN);",
+        "options": [
+          "NaN",
+          "number",
+          "undefined",
+          "object"
+        ],
+        "correctAnswer": "number",
+        "explanation": "NaN stands for 'Not a Number', but its type is still 'number' in JavaScript."
+      },
+      {
+        "question": "What will be the output?\nconsole.log('5' - 2);",
+        "options": [
+          "3",
+          "52",
+          "NaN",
+          "Error"
+        ],
+        "correctAnswer": "3",
+        "explanation": "JavaScript converts the string '5' into number 5 when performing subtraction."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([1,2,3] + [4,5]);",
+        "options": [
+          "1,2,34,5",
+          "12345",
+          "NaN",
+          "Error"
+        ],
+        "correctAnswer": "1,2,34,5",
+        "explanation": "Arrays convert to strings when concatenated using +, resulting in '1,2,3' + '4,5'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([] == false);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Error"
+        ],
+        "correctAnswer": "true",
+        "explanation": "When comparing [] with false using ==, JavaScript converts both operands to numbers. [] becomes '' then 0, and false becomes 0, so the result is true."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([] === false);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "Strict equality checks both value and type. [] is an object while false is a boolean."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof function(){});",
+        "options": [
+          "function",
+          "object",
+          "method",
+          "undefined"
+        ],
+        "correctAnswer": "function",
+        "explanation": "Functions in JavaScript are objects but typeof returns 'function'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof Infinity);",
+        "options": [
+          "number",
+          "Infinity",
+          "undefined",
+          "object"
+        ],
+        "correctAnswer": "number",
+        "explanation": "Infinity is a numeric value in JavaScript, so typeof Infinity returns 'number'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(1 + '2' + 3);",
+        "options": [
+          "123",
+          "6",
+          "33",
+          "NaN"
+        ],
+        "correctAnswer": "123",
+        "explanation": "JavaScript performs string concatenation once it encounters a string."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof NaN === 'number');",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "true",
+        "explanation": "NaN is technically a number type in JavaScript, so typeof NaN returns 'number'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([] + {});",
+        "options": [
+          "[object Object]",
+          "{}",
+          "[]",
+          "Error"
+        ],
+        "correctAnswer": "[object Object]",
+        "explanation": "JavaScript converts [] to '' and {} to '[object Object]' when performing string concatenation."
+      },
+      {
+        "question": "What will be the output?\nconsole.log({} + []);",
+        "options": [
+          "0",
+          "[object Object]",
+          "NaN",
+          "Error"
+        ],
+        "correctAnswer": "0",
+        "explanation": "{} is interpreted as an empty block and [] converts to 0, so the result is 0."
+      },
+      {
+        "question": "What will be the output?\nconsole.log('5' + 3 - 2);",
+        "options": [
+          "51",
+          "53",
+          "6",
+          "NaN"
+        ],
+        "correctAnswer": "51",
+        "explanation": "'5' + 3 becomes '53'. Then '53' - 2 converts to number 53 - 2 = 51."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(0.1 + 0.2 === 0.3);",
+        "options": [
+          "true",
+          "false",
+          "NaN",
+          "undefined"
+        ],
+        "correctAnswer": "false",
+        "explanation": "Due to floating-point precision issues in JavaScript, 0.1 + 0.2 equals 0.30000000000000004."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof null === 'object');",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "true",
+        "explanation": "Due to a historical bug in JavaScript, typeof null returns 'object'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(1 < 2 < 3);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "true",
+        "explanation": "1 < 2 is true, then true converts to 1, so 1 < 3 is true."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(3 > 2 > 1);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "3 > 2 is true, true converts to 1, then 1 > 1 is false."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([] == ![]);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "true",
+        "explanation": "![] evaluates to false because arrays are truthy. Then [] == false becomes true due to type coercion converting [] to 0 and false to 0."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(typeof undefined === typeof null);",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "typeof undefined returns 'undefined' while typeof null returns 'object'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log(+true);",
+        "options": [
+          "1",
+          "true",
+          "NaN",
+          "0"
+        ],
+        "correctAnswer": "1",
+        "explanation": "The unary plus operator converts true to numeric value 1."
+      },
+      {
+        "question": "What will be the output?\nconsole.log([] == 0);",
+        "options": [
+          "true",
+          "false",
+          "NaN",
+          "undefined"
+        ],
+        "correctAnswer": "true",
+        "explanation": "[] converts to '' then to 0 during numeric comparison."
+      },
+      {
+        "question": "What will be the output?\nconsole.log({} == {});",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "NaN"
+        ],
+        "correctAnswer": "false",
+        "explanation": "Objects are compared by reference, not by value."
+      },
+      {
+        "question": "What will be the output?\nconsole.log('b' + 'a' + + 'a' + 'a');",
+        "options": [
+          "banana",
+          "baNaNa",
+          "baNaNaa",
+          "NaN"
+        ],
+        "correctAnswer": "baNaNa",
+        "explanation": "'a' cannot convert to a number, producing NaN. Concatenation results in 'baNaNa'."
+      },
+      {
+        "question": "What will be the output?\nconsole.log('b' + 'a' + + 'a' + 'a');",
+        "options": [
+          "banana",
+          "baNaNa",
+          "baNaNaa",
+          "NaN"
+        ],
+        "correctAnswer": "baNaNa",
+        "explanation": "'a' cannot convert to a number, producing NaN. Concatenation results in 'baNaNa'."
+      }
+    ],
+    "medium": [
+      {
+        "question": "Which concept allows functions to access variables from their outer scope?",
+        "options": [
+          "Closure",
+          "Prototype",
+          "Hoisting",
+          "Binding"
+        ],
+        "correctAnswer": "Closure",
+        "explanation": "Closures allow functions to access variables from their lexical scope even after the outer function has returned."
+      },
+      {
+        "question": "Which method converts an object into an array of key-value pairs?",
+        "options": [
+          "Object.entries()",
+          "Object.keys()",
+          "Object.values()",
+          "Object.map()"
+        ],
+        "correctAnswer": "Object.entries()",
+        "explanation": "Object.entries() returns an array containing arrays of key-value pairs."
+      },
+      {
+        "question": "Which JavaScript feature allows asynchronous programming?",
+        "options": [
+          "Promises",
+          "Objects",
+          "Arrays",
+          "Loops"
+        ],
+        "correctAnswer": "Promises",
+        "explanation": "Promises represent the eventual completion or failure of an asynchronous operation."
+      },
+      {
+        "question": "Which keyword pauses async function execution until a promise resolves?",
+        "options": [
+          "await",
+          "pause",
+          "delay",
+          "wait"
+        ],
+        "correctAnswer": "await",
+        "explanation": "The await keyword pauses execution of async functions until a promise resolves."
+      },
+      {
+        "question": "Which object represents the current webpage location?",
+        "options": [
+          "location",
+          "window",
+          "navigator",
+          "document"
+        ],
+        "correctAnswer": "location",
+        "explanation": "The location object contains information about the current URL."
+      },
+      {
+        "question": "Which method converts a string to a number?",
+        "options": [
+          "Number()",
+          "parseInt()",
+          "parseFloat()",
+          "All of the above"
+        ],
+        "correctAnswer": "All of the above",
+        "explanation": "All three methods convert strings into numbers."
+      },
+      {
+        "question": "Which method returns all keys of an object?",
+        "options": [
+          "Object.keys()",
+          "Object.values()",
+          "Object.entries()",
+          "Object.list()"
+        ],
+        "correctAnswer": "Object.keys()",
+        "explanation": "Object.keys() returns an array of an object's property names."
+      },
+      {
+        "question": "Which method returns all values of an object?",
+        "options": [
+          "Object.values()",
+          "Object.keys()",
+          "Object.entries()",
+          "Object.items()"
+        ],
+        "correctAnswer": "Object.values()",
+        "explanation": "Object.values() returns an array of all property values of an object."
+      },
+      {
+        "question": "Which method creates a new array by applying a function to each element?",
+        "options": [
+          "map()",
+          "forEach()",
+          "filter()",
+          "reduce()"
+        ],
+        "correctAnswer": "map()",
+        "explanation": "map() returns a new array after applying a function to each element."
+      },
+      {
+        "question": "Which method filters elements of an array based on a condition?",
+        "options": [
+          "filter()",
+          "map()",
+          "reduce()",
+          "slice()"
+        ],
+        "correctAnswer": "filter()",
+        "explanation": "filter() returns a new array containing elements that match a specified condition."
+      },
+      {
+        "question": "Which method reduces an array to a single value?",
+        "options": [
+          "reduce()",
+          "map()",
+          "filter()",
+          "concat()"
+        ],
+        "correctAnswer": "reduce()",
+        "explanation": "reduce() executes a reducer function to produce a single output value."
+      },
+      {
+        "question": "Which concept moves variable declarations to the top of scope?",
+        "options": [
+          "Hoisting",
+          "Closure",
+          "Prototype",
+          "Inheritance"
+        ],
+        "correctAnswer": "Hoisting",
+        "explanation": "Hoisting moves variable and function declarations to the top of their scope before execution."
+      },
+      {
+        "question": "Which method schedules a function in the microtask queue?",
+        "options": [
+          "Promise.then()",
+          "setTimeout()",
+          "setInterval()",
+          "delay()"
+        ],
+        "correctAnswer": "Promise.then()",
+        "explanation": "Promise callbacks run in the microtask queue, executed before macrotasks like setTimeout."
+      },
+      {
+        "question": "Which keyword defines an asynchronous function?",
+        "options": [
+          "async",
+          "await",
+          "promise",
+          "function"
+        ],
+        "correctAnswer": "async",
+        "explanation": "The async keyword defines a function that returns a promise."
+      },
+      {
+        "question": "Which object provides browser information?",
+        "options": [
+          "navigator",
+          "window",
+          "document",
+          "screen"
+        ],
+        "correctAnswer": "navigator",
+        "explanation": "The navigator object contains information about the browser."
+      },
+      {
+        "question": "Which property returns screen width?",
+        "options": [
+          "screen.width",
+          "window.width",
+          "document.width",
+          "browser.width"
+        ],
+        "correctAnswer": "screen.width",
+        "explanation": "screen.width returns the width of the user's screen."
+      },
+      {
+        "question": "Which method executes code immediately after the current event loop?",
+        "options": [
+          "setTimeout(fn,0)",
+          "setInterval()",
+          "await",
+          "loop()"
+        ],
+        "correctAnswer": "setTimeout(fn,0)",
+        "explanation": "setTimeout(fn,0) schedules a task to run after the current call stack clears."
+      },
+      {
+        "question": "Which JavaScript object handles asynchronous HTTP requests?",
+        "options": [
+          "XMLHttpRequest",
+          "Request",
+          "Document",
+          "Browser"
+        ],
+        "correctAnswer": "XMLHttpRequest",
+        "explanation": "XMLHttpRequest allows sending HTTP requests to servers."
+      },
+      {
+        "question": "Which API replaces XMLHttpRequest for modern HTTP requests?",
+        "options": [
+          "Fetch API",
+          "HTTP API",
+          "Request API",
+          "Ajax API"
+        ],
+        "correctAnswer": "Fetch API",
+        "explanation": "Fetch API provides a modern interface for making HTTP requests."
+      },
+      {
+        "question": "Which keyword binds the value of 'this' permanently?",
+        "options": [
+          "bind()",
+          "call()",
+          "apply()",
+          "attach()"
+        ],
+        "correctAnswer": "bind()",
+        "explanation": "bind() returns a new function with 'this' permanently bound to a specified value."
+      },
+      {
+        "question": "Which method calls a function with a specific 'this' value and arguments individually?",
+        "options": [
+          "call()",
+          "apply()",
+          "bind()",
+          "execute()"
+        ],
+        "correctAnswer": "call()",
+        "explanation": "call() invokes a function immediately with a specified 'this' and arguments."
+      },
+      {
+        "question": "Which method calls a function with arguments passed as an array?",
+        "options": [
+          "apply()",
+          "call()",
+          "bind()",
+          "attach()"
+        ],
+        "correctAnswer": "apply()",
+        "explanation": "apply() invokes a function with arguments provided as an array."
+      },
+      {
+        "question": "Which concept allows objects to inherit properties from other objects?",
+        "options": [
+          "Prototype",
+          "Closure",
+          "Hoisting",
+          "Binding"
+        ],
+        "correctAnswer": "Prototype",
+        "explanation": "JavaScript uses prototypes to enable inheritance between objects."
+      },
+      {
+        "question": "Which property accesses an object's prototype?",
+        "options": [
+          "__proto__",
+          "prototype",
+          "proto",
+          "inherit"
+        ],
+        "correctAnswer": "__proto__",
+        "explanation": "__proto__ references the prototype of an object."
+      },
+      {
+        "question": "Which keyword defines classes in modern JavaScript?",
+        "options": [
+          "class",
+          "object",
+          "define",
+          "constructor"
+        ],
+        "correctAnswer": "class",
+        "explanation": "The class keyword introduced in ES6 provides syntactic sugar for prototype-based inheritance."
+      },
+      {
+        "question": "Which method converts iterable objects into arrays?",
+        "options": [
+          "Array.from()",
+          "Array.of()",
+          "Array.create()",
+          "Array.convert()"
+        ],
+        "correctAnswer": "Array.from()",
+        "explanation": "Array.from() converts iterable or array-like objects into arrays."
+      },
+      {
+        "question": "Which method prevents modification of object properties?",
+        "options": [
+          "Object.freeze()",
+          "Object.lock()",
+          "Object.seal()",
+          "Object.stop()"
+        ],
+        "correctAnswer": "Object.freeze()",
+        "explanation": "Object.freeze() makes an object immutable."
+      },
+      {
+        "question": "Which method prevents adding or removing properties but allows modification?",
+        "options": [
+          "Object.seal()",
+          "Object.freeze()",
+          "Object.lock()",
+          "Object.block()"
+        ],
+        "correctAnswer": "Object.seal()",
+        "explanation": "Object.seal() prevents adding or deleting properties but allows modification of existing ones."
+      },
+      {
+        "question": "Which concept describes JavaScript's single-threaded behavior?",
+        "options": [
+          "Event Loop",
+          "Prototype",
+          "Hoisting",
+          "Closure"
+        ],
+        "correctAnswer": "Event Loop",
+        "explanation": "The event loop handles asynchronous tasks while JavaScript runs in a single thread."
+      },
+      {
+        "question": "Which queue processes promise callbacks?",
+        "options": [
+          "Microtask Queue",
+          "Task Queue",
+          "Event Queue",
+          "Stack Queue"
+        ],
+        "correctAnswer": "Microtask Queue",
+        "explanation": "Promise callbacks run in the microtask queue, which has higher priority than macrotasks."
+      },
+      {
+        "question": "Which method removes elements from an array without modifying the original array?",
+        "options": [
+          "slice()",
+          "splice()",
+          "pop()",
+          "shift()"
+        ],
+        "correctAnswer": "slice()",
+        "explanation": "slice() returns a new array and does not modify the original array."
+      },
+      {
+        "question": "Which method modifies the original array by adding or removing elements?",
+        "options": [
+          "splice()",
+          "slice()",
+          "map()",
+          "filter()"
+        ],
+        "correctAnswer": "splice()",
+        "explanation": "splice() modifies the original array by adding or removing elements."
+      },
+      {
+        "question": "Which method returns the first element matching a condition?",
+        "options": [
+          "find()",
+          "map()",
+          "reduce()",
+          "every()"
+        ],
+        "correctAnswer": "find()",
+        "explanation": "find() returns the first array element that satisfies a condition."
+      },
+      {
+        "question": "Which method checks if all array elements satisfy a condition?",
+        "options": [
+          "every()",
+          "some()",
+          "filter()",
+          "reduce()"
+        ],
+        "correctAnswer": "every()",
+        "explanation": "every() returns true if all elements meet the specified condition."
+      },
+      {
+        "question": "Which method checks if at least one element satisfies a condition?",
+        "options": [
+          "some()",
+          "every()",
+          "filter()",
+          "reduce()"
+        ],
+        "correctAnswer": "some()",
+        "explanation": "some() returns true if at least one element meets the condition."
+      },
+      {
+        "question": "Which JavaScript object represents key-value pairs with unique keys?",
+        "options": [
+          "Map",
+          "Set",
+          "Array",
+          "List"
+        ],
+        "correctAnswer": "Map",
+        "explanation": "Map stores key-value pairs where keys can be of any type."
+      },
+      {
+        "question": "Which structure stores unique values only?",
+        "options": [
+          "Set",
+          "Map",
+          "Array",
+          "Object"
+        ],
+        "correctAnswer": "Set",
+        "explanation": "Set stores only unique values."
+      },
+      {
+        "question": "Which feature allows destructuring of arrays or objects?",
+        "options": [
+          "Destructuring Assignment",
+          "Spread Operator",
+          "Closure",
+          "Binding"
+        ],
+        "correctAnswer": "Destructuring Assignment",
+        "explanation": "Destructuring allows extracting values from arrays or objects into variables."
+      },
+      {
+        "question": "Which operator merges objects or arrays?",
+        "options": [
+          "Spread Operator",
+          "Assignment Operator",
+          "Logical Operator",
+          "Equality Operator"
+        ],
+        "correctAnswer": "Spread Operator",
+        "explanation": "The spread operator (...) expands elements from arrays or objects."
+      },
+      {
+        "question": "Which structure stores unique values only?",
+        "options": [
+          "Set",
+          "Map",
+          "Array",
+          "Object"
+        ],
+        "correctAnswer": "Set",
+        "explanation": "Set stores unique values without duplicates."
+      },
+      {
+        "question": "Which structure stores unique values only?",
+        "options": [
+          "Set",
+          "Map",
+          "Array",
+          "Object"
+        ],
+        "correctAnswer": "Set",
+        "explanation": "Set stores unique values without duplicates."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which JavaScript concept allows functions to remember variables from their lexical scope?",
+        "options": [
+          "Closure",
+          "Prototype",
+          "Binding",
+          "Hoisting"
+        ],
+        "correctAnswer": "Closure",
+        "explanation": "Closures allow functions to access variables from their outer scope even after execution."
+      },
+      {
+        "question": "Which mechanism handles asynchronous operations in JavaScript?",
+        "options": [
+          "Event Loop",
+          "Thread Pool",
+          "Scheduler",
+          "Executor"
+        ],
+        "correctAnswer": "Event Loop",
+        "explanation": "The event loop processes tasks in the call stack, microtask queue, and callback queue."
+      },
+      {
+        "question": "Which queue executes promise callbacks?",
+        "options": [
+          "Microtask Queue",
+          "Callback Queue",
+          "Task Queue",
+          "Event Queue"
+        ],
+        "correctAnswer": "Microtask Queue",
+        "explanation": "Promise callbacks are placed in the microtask queue, which executes before the callback queue."
+      },
+      {
+        "question": "Which feature allows asynchronous code to look synchronous?",
+        "options": [
+          "async/await",
+          "callbacks",
+          "setTimeout",
+          "Promises"
+        ],
+        "correctAnswer": "async/await",
+        "explanation": "async/await allows asynchronous code to be written in a synchronous style."
+      },
+      {
+        "question": "Which method schedules a microtask in JavaScript?",
+        "options": [
+          "Promise.then()",
+          "setTimeout()",
+          "setInterval()",
+          "requestAnimationFrame()"
+        ],
+        "correctAnswer": "Promise.then()",
+        "explanation": "Promise callbacks run in the microtask queue."
+      },
+      {
+        "question": "Which JavaScript feature enables inheritance between objects?",
+        "options": [
+          "Prototype chain",
+          "Closure",
+          "Scope chain",
+          "Binding"
+        ],
+        "correctAnswer": "Prototype chain",
+        "explanation": "JavaScript objects inherit properties via the prototype chain."
+      },
+      {
+        "question": "Which method creates a new object with a specified prototype?",
+        "options": [
+          "Object.create()",
+          "Object.new()",
+          "Object.make()",
+          "Object.define()"
+        ],
+        "correctAnswer": "Object.create()",
+        "explanation": "Object.create() creates a new object with a specified prototype."
+      },
+      {
+        "question": "Which method converts iterable values into arrays?",
+        "options": [
+          "Array.from()",
+          "Array.convert()",
+          "Array.map()",
+          "Array.join()"
+        ],
+        "correctAnswer": "Array.from()",
+        "explanation": "Array.from() creates arrays from iterable or array-like objects."
+      },
+      {
+        "question": "Which method ensures a function executes only once?",
+        "options": [
+          "once pattern",
+          "bind()",
+          "call()",
+          "apply()"
+        ],
+        "correctAnswer": "once pattern",
+        "explanation": "A 'once' function wrapper ensures the function runs only one time."
+      },
+      {
+        "question": "Which JavaScript object handles asynchronous HTTP requests in modern applications?",
+        "options": [
+          "Fetch API",
+          "XMLHttpRequest",
+          "Ajax",
+          "HTTPClient"
+        ],
+        "correctAnswer": "Fetch API",
+        "explanation": "Fetch API is the modern way to perform HTTP requests."
+      },
+      {
+        "question": "Which feature allows combining arrays or objects easily?",
+        "options": [
+          "Spread Operator",
+          "Rest Operator",
+          "Concat Operator",
+          "Bind Operator"
+        ],
+        "correctAnswer": "Spread Operator",
+        "explanation": "The spread operator (...) expands iterable elements."
+      },
+      {
+        "question": "Which concept describes memory leaks caused by closures retaining references?",
+        "options": [
+          "Closure Memory Leak",
+          "Prototype Leak",
+          "Event Leak",
+          "Binding Leak"
+        ],
+        "correctAnswer": "Closure Memory Leak",
+        "explanation": "Closures can unintentionally keep references to variables, causing memory leaks."
+      },
+      {
+        "question": "Which concept ensures asynchronous operations run after the call stack is empty?",
+        "options": [
+          "Event Loop",
+          "Scope Chain",
+          "Prototype Chain",
+          "Hoisting"
+        ],
+        "correctAnswer": "Event Loop",
+        "explanation": "The event loop pushes asynchronous tasks when the call stack is empty."
+      },
+      {
+        "question": "Which JavaScript feature allows creating private variables inside functions?",
+        "options": [
+          "Closure",
+          "Prototype",
+          "Binding",
+          "Scope Hoisting"
+        ],
+        "correctAnswer": "Closure",
+        "explanation": "Closures allow variables to remain private within functions."
+      },
+      {
+        "question": "Which operator returns undefined if a property doesn't exist?",
+        "options": [
+          "Optional Chaining",
+          "Spread Operator",
+          "Nullish Operator",
+          "Assignment Operator"
+        ],
+        "correctAnswer": "Optional Chaining",
+        "explanation": "Optional chaining (?.) safely accesses nested properties."
+      },
+      {
+        "question": "Which operator returns the right operand when the left is null or undefined?",
+        "options": [
+          "Nullish Coalescing",
+          "Logical OR",
+          "Logical AND",
+          "Spread Operator"
+        ],
+        "correctAnswer": "Nullish Coalescing",
+        "explanation": "The ?? operator returns the right value if the left is null or undefined."
+      },
+      {
+        "question": "Which feature allows grouping asynchronous tasks efficiently?",
+        "options": [
+          "Promise.all()",
+          "setTimeout()",
+          "setInterval()",
+          "async function"
+        ],
+        "correctAnswer": "Promise.all()",
+        "explanation": "Promise.all() executes multiple promises concurrently."
+      },
+      {
+        "question": "Which JavaScript mechanism ensures variables declared with var are function scoped?",
+        "options": [
+          "Scope chain",
+          "Prototype chain",
+          "Event loop",
+          "Closure"
+        ],
+        "correctAnswer": "Scope chain",
+        "explanation": "The scope chain determines variable accessibility within nested functions."
+      },
+      {
+        "question": "Which JavaScript feature prevents modification of an object's prototype?",
+        "options": [
+          "Object.freeze()",
+          "Object.lock()",
+          "Object.block()",
+          "Object.disable()"
+        ],
+        "correctAnswer": "Object.freeze()",
+        "explanation": "Object.freeze() makes objects immutable including their properties."
+      },
+      {
+        "question": "Which method schedules a callback to run before the next repaint in browsers?",
+        "options": [
+          "requestAnimationFrame()",
+          "setTimeout()",
+          "setInterval()",
+          "Promise.then()"
+        ],
+        "correctAnswer": "requestAnimationFrame()",
+        "explanation": "requestAnimationFrame() is used for smooth animations and runs before repaint."
+      },
+      {
+        "question": "Which concept prevents callback hell in modern JavaScript?",
+        "options": [
+          "Promises",
+          "Closures",
+          "Hoisting",
+          "Prototype"
+        ],
+        "correctAnswer": "Promises",
+        "explanation": "Promises provide structured asynchronous programming compared to nested callbacks."
+      },
+      {
+        "question": "Which queue executes tasks scheduled with setTimeout?",
+        "options": [
+          "Callback Queue",
+          "Microtask Queue",
+          "Event Stack",
+          "Task Stack"
+        ],
+        "correctAnswer": "Callback Queue",
+        "explanation": "setTimeout callbacks are placed in the callback queue."
+      },
+      {
+        "question": "Which queue has higher priority in the event loop?",
+        "options": [
+          "Microtask Queue",
+          "Callback Queue",
+          "Event Queue",
+          "Execution Queue"
+        ],
+        "correctAnswer": "Microtask Queue",
+        "explanation": "Microtasks run before macrotasks such as setTimeout."
+      },
+      {
+        "question": "Which feature allows destructuring of nested objects safely?",
+        "options": [
+          "Optional Chaining",
+          "Spread Operator",
+          "Closure",
+          "Prototype"
+        ],
+        "correctAnswer": "Optional Chaining",
+        "explanation": "Optional chaining prevents runtime errors when accessing nested properties."
+      },
+      {
+        "question": "Which object represents asynchronous iteration?",
+        "options": [
+          "AsyncIterator",
+          "Promise",
+          "Iterator",
+          "Generator"
+        ],
+        "correctAnswer": "AsyncIterator",
+        "explanation": "AsyncIterator allows asynchronous iteration over data streams."
+      },
+      {
+        "question": "Which function converts arguments object into a real array?",
+        "options": [
+          "Array.from()",
+          "Array.convert()",
+          "Array.clone()",
+          "Array.make()"
+        ],
+        "correctAnswer": "Array.from()",
+        "explanation": "Array.from() converts array-like objects into arrays."
+      },
+      {
+        "question": "Which JavaScript feature allows functions to pause and resume execution?",
+        "options": [
+          "Generator Functions",
+          "Closures",
+          "Promises",
+          "Callbacks"
+        ],
+        "correctAnswer": "Generator Functions",
+        "explanation": "Generator functions use yield to pause execution."
+      },
+      {
+        "question": "Which method schedules code after current call stack clears?",
+        "options": [
+          "setTimeout(fn,0)",
+          "setInterval()",
+          "Promise.resolve()",
+          "await"
+        ],
+        "correctAnswer": "setTimeout(fn,0)",
+        "explanation": "setTimeout(fn,0) schedules code after the current stack completes."
+      },
+      {
+        "question": "Which concept ensures variables are initialized before execution?",
+        "options": [
+          "Hoisting",
+          "Closure",
+          "Prototype",
+          "Binding"
+        ],
+        "correctAnswer": "Hoisting",
+        "explanation": "JavaScript hoists variable and function declarations."
+      },
+      {
+        "question": "Which feature allows iterating over iterable objects?",
+        "options": [
+          "for...of",
+          "for...in",
+          "while",
+          "do...while"
+        ],
+        "correctAnswer": "for...of",
+        "explanation": "for...of iterates over iterable objects like arrays."
+      },
+      {
+        "question": "Which loop iterates over object properties?",
+        "options": [
+          "for...in",
+          "for...of",
+          "while",
+          "foreach"
+        ],
+        "correctAnswer": "for...in",
+        "explanation": "for...in iterates over object keys."
+      },
+      {
+        "question": "Which method prevents extensions to an object?",
+        "options": [
+          "Object.preventExtensions()",
+          "Object.freeze()",
+          "Object.seal()",
+          "Object.lock()"
+        ],
+        "correctAnswer": "Object.preventExtensions()",
+        "explanation": "preventExtensions() stops new properties from being added."
+      },
+      {
+        "question": "Which object allows storing unique key-value pairs with arbitrary key types?",
+        "options": [
+          "Map",
+          "Object",
+          "Set",
+          "Array"
+        ],
+        "correctAnswer": "Map",
+        "explanation": "Map allows keys of any type unlike objects."
+      },
+      {
+        "question": "Which concept allows accessing variables defined in parent scopes?",
+        "options": [
+          "Lexical Scope",
+          "Prototype Scope",
+          "Object Scope",
+          "Runtime Scope"
+        ],
+        "correctAnswer": "Lexical Scope",
+        "explanation": "Lexical scope determines variable access based on code structure."
+      },
+      {
+        "question": "Which method makes an object immutable (properties cannot be changed or added)?",
+        "options": [
+          "Object.lock()",
+          "Object.block()",
+          "Object.disable()"
+        ],
+        "correctAnswer": "Object.freeze()",
+        "explanation": "Object.freeze() makes objects immutable including their properties."
+      },
+      {
+        "question": "Which method schedules a callback to run before the next repaint in browsers?",
+        "options": [
+          "requestAnimationFrame()",
+          "setTimeout()",
+          "setInterval()",
+          "Promise.then()"
+        ],
+        "correctAnswer": "requestAnimationFrame()",
+        "explanation": "requestAnimationFrame() is used for smooth animations and runs before repaint."
+      },
+      {
+        "question": "Which concept prevents callback hell in modern JavaScript?",
+        "options": [
+          "Promises",
+          "Closures",
+          "Hoisting",
+          "Prototype"
+        ],
+        "correctAnswer": "Promises",
+        "explanation": "Promises provide structured asynchronous programming compared to nested callbacks."
+      },
+      {
+        "question": "Which queue executes tasks scheduled with setTimeout?",
+        "options": [
+          "Callback Queue",
+          "Microtask Queue",
+          "Event Stack",
+          "Task Stack"
+        ],
+        "correctAnswer": "Callback Queue",
+        "explanation": "setTimeout callbacks are placed in the callback queue."
+      },
+      {
+        "question": "Which queue has higher priority in the event loop?",
+        "options": [
+          "Microtask Queue",
+          "Callback Queue",
+          "Event Queue",
+          "Execution Queue"
+        ],
+        "correctAnswer": "Microtask Queue",
+        "explanation": "Microtasks run before macrotasks such as setTimeout."
+      },
+      {
+        "question": "Which feature allows destructuring of nested objects safely?",
+        "options": [
+          "Optional Chaining",
+          "Spread Operator",
+          "Closure",
+          "Prototype"
+        ],
+        "correctAnswer": "Optional Chaining",
+        "explanation": "Optional chaining prevents runtime errors when accessing nested properties."
+      },
+      {
+        "question": "Which object represents asynchronous iteration?",
+        "options": [
+          "AsyncIterator",
+          "Promise",
+          "Iterator",
+          "Generator"
+        ],
+        "correctAnswer": "AsyncIterator",
+        "explanation": "AsyncIterator allows asynchronous iteration over data streams."
+      },
+      {
+        "question": "Which function converts arguments object into a real array?",
+        "options": [
+          "Array.from()",
+          "Array.convert()",
+          "Array.clone()",
+          "Array.make()"
+        ],
+        "correctAnswer": "Array.from()",
+        "explanation": "Array.from() converts array-like objects into arrays."
+      },
+      {
+        "question": "Which JavaScript feature allows functions to pause and resume execution?",
+        "options": [
+          "Generator Functions",
+          "Closures",
+          "Promises",
+          "Callbacks"
+        ],
+        "correctAnswer": "Generator Functions",
+        "explanation": "Generator functions use yield to pause execution."
+      },
+      {
+        "question": "Which method schedules code after current call stack clears?",
+        "options": [
+          "setTimeout(fn,0)",
+          "setInterval()",
+          "Promise.resolve()",
+          "await"
+        ],
+        "correctAnswer": "setTimeout(fn,0)",
+        "explanation": "setTimeout(fn,0) schedules code after the current stack completes."
+      },
+      {
+        "question": "Which concept ensures variables are initialized before execution?",
+        "options": [
+          "Hoisting",
+          "Closure",
+          "Prototype",
+          "Binding"
+        ],
+        "correctAnswer": "Hoisting",
+        "explanation": "JavaScript hoists variable and function declarations."
+      },
+      {
+        "question": "Which feature allows iterating over iterable objects?",
+        "options": [
+          "for...of",
+          "for...in",
+          "while",
+          "do...while"
+        ],
+        "correctAnswer": "for...of",
+        "explanation": "for...of iterates over iterable objects like arrays."
+      },
+      {
+        "question": "Which loop iterates over object properties?",
+        "options": [
+          "for...in",
+          "for...of",
+          "while",
+          "foreach"
+        ],
+        "correctAnswer": "for...in",
+        "explanation": "for...in iterates over object keys."
+      },
+      {
+        "question": "Which method prevents extensions to an object?",
+        "options": [
+          "Object.preventExtensions()",
+          "Object.freeze()",
+          "Object.seal()",
+          "Object.lock()"
+        ],
+        "correctAnswer": "Object.preventExtensions()",
+        "explanation": "preventExtensions() stops new properties from being added."
+      },
+      {
+        "question": "Which object allows storing unique key-value pairs with arbitrary key types?",
+        "options": [
+          "Map",
+          "Object",
+          "Set",
+          "Array"
+        ],
+        "correctAnswer": "Map",
+        "explanation": "Map allows keys of any type unlike objects."
+      },
+      {
+        "question": "Which concept allows accessing variables defined in parent scopes?",
+        "options": [
+          "Lexical Scope",
+          "Prototype Scope",
+          "Object Scope",
+          "Runtime Scope"
+        ],
+        "correctAnswer": "Lexical Scope",
+        "explanation": "Lexical scope determines variable access based on code structure."
+      },
+      {
+        "question": "Which JavaScript structure executes asynchronous code sequentially?",
+        "options": [
+          "async/await",
+          "Promise.all()",
+          "setTimeout()",
+          "setInterval()"
+        ],
+        "correctAnswer": "async/await",
+        "explanation": "async/await simplifies sequential asynchronous execution."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1541 @@
+{
+  "domain": "Java",
+  "phases": {
+    "easy": [
+      {
+        "question": "What will be the output of the following Java code?",
+        "code": "int x = 5;\nSystem.out.println(x++ + ++x);",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correctAnswer": "12",
+        "explanation": "x++ returns the current value (5) then increments x to 6. ++x increments first to 7 and returns 7. So the expression becomes 5 + 7 = 12."
+      },
+      {
+        "question": "What will be printed by this code?",
+        "code": "String s1 = \"Java\";\nString s2 = \"Java\";\nSystem.out.println(s1 == s2);",
+        "options": [
+          "true",
+          "false",
+          "Compilation error",
+          "Runtime exception"
+        ],
+        "correctAnswer": "true",
+        "explanation": "String literals are stored in the string pool. Both s1 and s2 reference the same object, so the == comparison returns true."
+      },
+      {
+        "question": "What will be the output?",
+        "code": "System.out.println(10 + 20 + \"Java\" + 10 + 20);",
+        "options": [
+          "30Java30",
+          "30Java1020",
+          "Java301020",
+          "Compilation error"
+        ],
+        "correctAnswer": "30Java1020",
+        "explanation": "The first two numbers are added: 10 + 20 = 30. After encountering a String, all further operations become string concatenation."
+      },
+      {
+        "question": "Which statement about Java arrays is correct?",
+        "options": [
+          "Array size can change dynamically",
+          "Arrays are objects in Java",
+          "Arrays cannot store primitives",
+          "Array elements cannot be accessed by index"
+        ],
+        "correctAnswer": "Arrays are objects in Java",
+        "explanation": "Arrays are objects in Java and are stored in heap memory. Their size is fixed after creation."
+      },
+      {
+        "question": "What will be the output?",
+        "code": "int a = 10;\nint b = 20;\nSystem.out.println(a > b ? a : b);",
+        "options": [
+          "10",
+          "20",
+          "true",
+          "false"
+        ],
+        "correctAnswer": "20",
+        "explanation": "The ternary operator returns the second operand if the condition is false. Since 10 > 20 is false, b (20) is returned."
+      },
+      {
+        "question": "What will be the output?",
+        "code": "System.out.println(\"abc\".compareTo(\"abc\"));",
+        "options": [
+          "-1",
+          "0",
+          "1",
+          "Compilation error"
+        ],
+        "correctAnswer": "0",
+        "explanation": "compareTo returns 0 when two strings are equal."
+      },
+      {
+        "question": "Which keyword prevents inheritance in Java?",
+        "options": [
+          "static",
+          "final",
+          "private",
+          "abstract"
+        ],
+        "correctAnswer": "final",
+        "explanation": "A class declared as final cannot be extended."
+      },
+      {
+        "question": "What will be the output?",
+        "code": "int[] arr = {1,2,3};\nSystem.out.println(arr.length);",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "Compilation error"
+        ],
+        "correctAnswer": "3",
+        "explanation": "The length property of arrays returns the number of elements."
+      },
+      {
+        "question": "What will be the output?",
+        "code": "String s = \"hello\";\nSystem.out.println(s.substring(1,4));",
+        "options": [
+          "ell",
+          "ello",
+          "hel",
+          "Compilation error"
+        ],
+        "correctAnswer": "ell",
+        "explanation": "substring(start,end) includes start index but excludes end index."
+      },
+      {
+        "question": "What will be printed?",
+        "code": "Integer a = 127;\nInteger b = 127;\nSystem.out.println(a == b);",
+        "options": [
+          "true",
+          "false",
+          "Compilation error",
+          "Runtime error"
+        ],
+        "correctAnswer": "true",
+        "explanation": "Integer values between -128 and 127 are cached by Java. Both variables reference the same object."
+      },
+
+      {
+        "question": "Which method is the entry point of a Java program?",
+        "options": [
+          "start()",
+          "main()",
+          "run()",
+          "init()"
+        ],
+        "correctAnswer": "main()",
+        "explanation": "The JVM starts program execution from the main method."
+      },
+
+      {
+        "question": "What will be the output?",
+        "code": "System.out.println(Math.max(10,20));",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "Compilation error"
+        ],
+        "correctAnswer": "20",
+        "explanation": "Math.max returns the greater of two numbers."
+      },
+
+      {
+        "question": "Which exception occurs when dividing by zero in Java?",
+        "options": [
+          "NullPointerException",
+          "ArithmeticException",
+          "IOException",
+          "ClassCastException"
+        ],
+        "correctAnswer": "ArithmeticException",
+        "explanation": "Division by zero causes ArithmeticException at runtime."
+      },
+
+      {
+        "question": "What will be printed?",
+        "code": "String s = \"Java\";\ns.concat(\"Programming\");\nSystem.out.println(s);",
+        "options": [
+          "JavaProgramming",
+          "Java",
+          "Programming",
+          "Compilation error"
+        ],
+        "correctAnswer": "Java",
+        "explanation": "Strings are immutable. concat returns a new string but does not modify the original."
+      },
+
+      {
+        "question": "Which keyword refers to the current object?",
+        "options": [
+          "self",
+          "current",
+          "this",
+          "object"
+        ],
+        "correctAnswer": "this",
+        "explanation": "this refers to the current instance of the class."
+      },
+      
+  {
+    "question": "What will be the output of the following code?",
+    "code": "System.out.println(\"Java\".charAt(2));",
+    "options": ["J", "a", "v", "Compilation error"],
+    "correctAnswer": "v",
+    "explanation": "String indexing starts from 0. 'J' is index 0, 'a' is index 1, and 'v' is index 2."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"Java\".length());",
+    "options": ["3", "4", "5", "Compilation error"],
+    "correctAnswer": "4",
+    "explanation": "The length() method returns the number of characters in the string."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "int x = 3;\nSystem.out.println(++x * x++);",
+    "options": ["12", "15", "16", "Compilation error"],
+    "correctAnswer": "16",
+    "explanation": "++x increments first making x=4. Then x++ uses 4 and increments afterward to 5. Expression becomes 4*4 = 16."
+  },
+  {
+    "question": "Which keyword is used to inherit a class in Java?",
+    "options": ["extends", "implements", "inherits", "super"],
+    "correctAnswer": "extends",
+    "explanation": "The extends keyword allows one class to inherit another class."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"JAVA\".toLowerCase());",
+    "options": ["java", "JAVA", "Java", "Compilation error"],
+    "correctAnswer": "java",
+    "explanation": "toLowerCase converts all characters in the string to lowercase."
+  },
+  {
+    "question": "Which collection does not allow duplicate elements?",
+    "options": ["List", "Set", "ArrayList", "Vector"],
+    "correctAnswer": "Set",
+    "explanation": "Set implementations such as HashSet do not allow duplicate elements."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "System.out.println(10 / 3);",
+    "options": ["3", "3.33", "4", "Compilation error"],
+    "correctAnswer": "3",
+    "explanation": "Both operands are integers, so integer division occurs and the decimal part is discarded."
+  },
+  {
+    "question": "Which keyword is used to handle exceptions?",
+    "options": ["try", "catch", "throw", "All of the above"],
+    "correctAnswer": "All of the above",
+    "explanation": "try, catch, and throw are all used in Java exception handling."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "boolean a = true;\nboolean b = false;\nSystem.out.println(a && b);",
+    "options": ["true", "false", "Compilation error", "Runtime error"],
+    "correctAnswer": "false",
+    "explanation": "Logical AND returns true only when both operands are true."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"Java\".indexOf('a'));",
+    "options": ["1", "2", "3", "-1"],
+    "correctAnswer": "1",
+    "explanation": "indexOf returns the index of the first occurrence of the character."
+  },
+  {
+    "question": "Which class is part of Java Collections Framework?",
+    "options": ["ArrayList", "Scanner", "String", "Thread"],
+    "correctAnswer": "ArrayList",
+    "explanation": "ArrayList is part of the java.util collections framework."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "int x = 5;\nSystem.out.println(x += 3);",
+    "options": ["5", "8", "3", "Compilation error"],
+    "correctAnswer": "8",
+    "explanation": "The += operator adds the value and assigns it to the variable."
+  },
+  {
+    "question": "Which Java keyword is used to create an object?",
+    "options": ["create", "object", "new", "class"],
+    "correctAnswer": "new",
+    "explanation": "The new keyword allocates memory for an object."
+  },
+  {
+    "question": "Which interface represents a runnable task in Java?",
+    "options": ["Runnable", "Callable", "Thread", "Task"],
+    "correctAnswer": "Runnable",
+    "explanation": "Runnable defines a single run() method representing a thread task."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"Java\".replace('a','o'));",
+    "options": ["Jovo", "Javo", "Java", "Compilation error"],
+    "correctAnswer": "Jovo",
+    "explanation": "replace replaces all occurrences of a character."
+  },
+  {
+    "question": "Which keyword allows method overriding?",
+    "options": ["static", "final", "protected", "none of these"],
+    "correctAnswer": "none of these",
+    "explanation": "Method overriding occurs automatically when a subclass defines a method with the same signature."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "System.out.println(5 + \"5\");",
+    "options": ["10", "55", "Compilation error", "Runtime error"],
+    "correctAnswer": "55",
+    "explanation": "When one operand is a string, Java performs string concatenation."
+  },
+  {
+    "question": "Which method starts a thread?",
+    "options": ["run()", "start()", "execute()", "init()"],
+    "correctAnswer": "start()",
+    "explanation": "start() begins thread execution and internally calls run()."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"abc\".equals(\"ABC\"));",
+    "options": ["true", "false", "Compilation error", "Runtime error"],
+    "correctAnswer": "false",
+    "explanation": "equals is case-sensitive when comparing strings."
+  },
+  {
+    "question": "Which keyword is used to prevent method overriding?",
+    "options": ["static", "final", "private", "abstract"],
+    "correctAnswer": "final",
+    "explanation": "A final method cannot be overridden in subclasses."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(Math.min(10, 5));",
+    "options": ["5", "10", "15", "Compilation error"],
+    "correctAnswer": "5",
+    "explanation": "Math.min returns the smaller of two values."
+  },
+  {
+    "question": "Which class is used for reading user input?",
+    "options": ["Scanner", "InputStream", "Reader", "File"],
+    "correctAnswer": "Scanner",
+    "explanation": "Scanner is commonly used for reading input from the console."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "System.out.println(\"Java\".startsWith(\"Ja\"));",
+    "options": ["true", "false", "Compilation error", "Runtime error"],
+    "correctAnswer": "true",
+    "explanation": "startsWith checks if the string begins with the specified prefix."
+  },
+  {
+    "question": "Which operator checks object equality by reference?",
+    "options": ["equals()", "==", "compare()", "equalsIgnoreCase()"],
+    "correctAnswer": "==",
+    "explanation": "== compares object references, not object values."
+  },
+  {
+    "question": "Which keyword allows access to superclass methods?",
+    "options": ["this", "parent", "super", "base"],
+    "correctAnswer": "super",
+    "explanation": "super refers to the parent class."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "System.out.println(\"hello\".contains(\"ell\"));",
+    "options": ["true", "false", "Compilation error", "Runtime error"],
+    "correctAnswer": "true",
+    "explanation": "contains checks whether a substring exists within a string."
+  },
+  {
+    "question": "Which keyword defines a constant variable?",
+    "options": ["static", "const", "final", "volatile"],
+    "correctAnswer": "final",
+    "explanation": "final variables cannot be reassigned once initialized."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(\"abc\".toUpperCase());",
+    "options": ["ABC", "abc", "Abc", "Compilation error"],
+    "correctAnswer": "ABC",
+    "explanation": "toUpperCase converts characters to uppercase."
+  },
+  {
+    "question": "Which exception occurs when accessing an invalid array index?",
+    "options": ["ArrayIndexOutOfBoundsException", "NullPointerException", "IOException", "ArithmeticException"],
+    "correctAnswer": "ArrayIndexOutOfBoundsException",
+    "explanation": "This exception occurs when accessing an array outside its bounds."
+  },
+  {
+    "question": "Which method checks string equality ignoring case?",
+    "options": ["equalsIgnoreCase()", "equals()", "compare()", "toLowerCase()"],
+    "correctAnswer": "equalsIgnoreCase()",
+    "explanation": "equalsIgnoreCase compares strings without considering letter case."
+  },
+  {
+    "question": "Which class represents a sequence of characters that is mutable?",
+    "options": ["String", "StringBuilder", "Integer", "Scanner"],
+    "correctAnswer": "StringBuilder",
+    "explanation": "StringBuilder allows modification without creating new objects."
+  },
+  {
+    "question": "Which keyword is used to create an interface?",
+    "options": ["interface", "abstract", "implements", "extends"],
+    "correctAnswer": "interface",
+    "explanation": "The interface keyword defines a contract for classes."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(Math.sqrt(16));",
+    "options": ["2", "4", "8", "16"],
+    "correctAnswer": "4",
+    "explanation": "Math.sqrt returns the square root of the given number."
+  },
+  {
+    "question": "Which method converts a string to an integer?",
+    "options": ["Integer.parseInt()", "String.toInt()", "Integer.convert()", "parse()"],
+    "correctAnswer": "Integer.parseInt()",
+    "explanation": "parseInt converts a numeric string to an integer."
+  },
+  {
+    "question": "Which access modifier allows visibility within the same package only?",
+    "options": ["private", "protected", "default", "public"],
+    "correctAnswer": "default",
+    "explanation": "Default access (no modifier) allows access within the same package."
+  }
+],
+"medium": [
+  
+  {
+    "question": "What will be the output of the following Java code?",
+    "code": "List<Integer> list = Arrays.asList(1,2,3);\nlist.set(1,5);\nSystem.out.println(list);",
+    "options": [
+      "[1,5,3]",
+      "[1,2,3]",
+      "Compilation error",
+      "UnsupportedOperationException"
+    ],
+    "correctAnswer": "[1,5,3]",
+    "explanation": "Arrays.asList returns a fixed-size list backed by the array. Elements can be modified using set(), but the size cannot change."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "Stream.of(1,2,3).map(x -> x * 2).forEach(System.out::print);",
+    "options": [
+      "123",
+      "246",
+      "224466",
+      "Compilation error"
+    ],
+    "correctAnswer": "246",
+    "explanation": "The map operation multiplies each element by 2 producing 2,4,6 which are printed sequentially."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "String s = null;\nSystem.out.println(String.valueOf(s));",
+    "options": [
+      "null",
+      "Compilation error",
+      "Runtime exception",
+      "Empty string"
+    ],
+    "correctAnswer": "null",
+    "explanation": "String.valueOf(null) safely returns the string \"null\" instead of throwing a NullPointerException."
+  },
+  {
+    "question": "Which interface must a lambda expression implement?",
+    "options": [
+      "Runnable",
+      "Functional interface",
+      "Serializable",
+      "Collection"
+    ],
+    "correctAnswer": "Functional interface",
+    "explanation": "Lambda expressions implement functional interfaces which contain exactly one abstract method."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "List<String> list = new ArrayList<>();\nlist.add(\"A\");\nlist.add(\"B\");\nSystem.out.println(list.stream().count());",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "Compilation error"
+    ],
+    "correctAnswer": "2",
+    "explanation": "The stream contains two elements so count() returns 2."
+  },
+  {
+    "question": "Which method is used to submit tasks in ExecutorService?",
+    "options": [
+      "execute()",
+      "submit()",
+      "run()",
+      "start()"
+    ],
+    "correctAnswer": "submit()",
+    "explanation": "submit() submits a task for execution and returns a Future object."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "Optional<Integer> val = Optional.ofNullable(null);\nSystem.out.println(val.orElse(10));",
+    "options": [
+      "null",
+      "10",
+      "Compilation error",
+      "Runtime exception"
+    ],
+    "correctAnswer": "10",
+    "explanation": "orElse returns the provided default value when Optional is empty."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "Map<String,Integer> map = new HashMap<>();\nmap.put(\"A\",1);\nmap.put(\"A\",2);\nSystem.out.println(map.size());",
+    "options": [
+      "1",
+      "2",
+      "Compilation error",
+      "Runtime exception"
+    ],
+    "correctAnswer": "1",
+    "explanation": "HashMap keys must be unique. The second put replaces the value."
+  },
+  {
+    "question": "Which collection maintains insertion order?",
+    "options": [
+      "HashSet",
+      "LinkedHashSet",
+      "TreeSet",
+      "PriorityQueue"
+    ],
+    "correctAnswer": "LinkedHashSet",
+    "explanation": "LinkedHashSet maintains insertion order using a linked list structure."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "Thread t = new Thread(() -> System.out.print(\"Hello\"));\nt.start();",
+    "options": [
+      "Hello",
+      "Compilation error",
+      "Runtime error",
+      "Nothing"
+    ],
+    "correctAnswer": "Hello",
+    "explanation": "The lambda implements Runnable and the thread prints Hello when started."
+  },
+  {
+    "question": "Which collection is synchronized by default?",
+    "options": [
+      "ArrayList",
+      "Vector",
+      "HashSet",
+      "HashMap"
+    ],
+    "correctAnswer": "Vector",
+    "explanation": "Vector methods are synchronized making it thread-safe by default."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "System.out.println(Stream.of(1,2,3).reduce(0, Integer::sum));",
+    "options": [
+      "3",
+      "6",
+      "0",
+      "Compilation error"
+    ],
+    "correctAnswer": "6",
+    "explanation": "reduce sums all elements: 1+2+3 = 6."
+  },
+  {
+    "question": "Which exception occurs when casting incompatible types?",
+    "options": [
+      "ClassCastException",
+      "NullPointerException",
+      "IllegalArgumentException",
+      "ArithmeticException"
+    ],
+    "correctAnswer": "ClassCastException",
+    "explanation": "ClassCastException occurs when an object is cast to an incompatible type."
+  },
+  {
+    "question": "Which method is used to convert a stream to a list?",
+    "options": [
+      "collect()",
+      "map()",
+      "reduce()",
+      "count()"
+    ],
+    "correctAnswer": "collect()",
+    "explanation": "collect(Collectors.toList()) converts a stream to a list."
+  },
+  {
+    "question": "Which collection stores elements in sorted order?",
+    "options": [
+      "HashSet",
+      "TreeSet",
+      "LinkedList",
+      "ArrayList"
+    ],
+    "correctAnswer": "TreeSet",
+    "explanation": "TreeSet stores elements in natural sorted order."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(Stream.of(\"a\",\"b\",\"c\").findFirst().get());",
+    "options": [
+      "a",
+      "b",
+      "c",
+      "Compilation error"
+    ],
+    "correctAnswer": "a",
+    "explanation": "findFirst returns the first element of the stream."
+  },
+  {
+    "question": "Which keyword ensures thread visibility of variables?",
+    "options": [
+      "volatile",
+      "final",
+      "static",
+      "transient"
+    ],
+    "correctAnswer": "volatile",
+    "explanation": "volatile ensures visibility of variable changes across threads."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "List<Integer> list = List.of(1,2,3);\nlist.add(4);",
+    "options": [
+      "Compilation error",
+      "UnsupportedOperationException",
+      "4 added",
+      "Runtime error"
+    ],
+    "correctAnswer": "UnsupportedOperationException",
+    "explanation": "List.of creates an immutable list."
+  },
+  {
+    "question": "Which method is used to filter elements in streams?",
+    "options": [
+      "filter()",
+      "map()",
+      "reduce()",
+      "collect()"
+    ],
+    "correctAnswer": "filter()",
+    "explanation": "filter selects elements matching a predicate."
+  },
+  {
+    "question": "Which class provides thread pool implementation?",
+    "options": [
+      "Executors",
+      "Thread",
+      "Runnable",
+      "Future"
+    ],
+    "correctAnswer": "Executors",
+    "explanation": "Executors provides factory methods for thread pools."
+  },
+  {
+    "question": "Which method returns an Optional in streams?",
+    "options": [
+      "findFirst()",
+      "map()",
+      "reduce()",
+      "filter()"
+    ],
+    "correctAnswer": "findFirst()",
+    "explanation": "findFirst returns Optional containing the first element."
+  },
+  {
+    "question": "Which collection allows duplicate elements?",
+    "options": [
+      "Set",
+      "List",
+      "TreeSet",
+      "HashSet"
+    ],
+    "correctAnswer": "List",
+    "explanation": "List implementations allow duplicate elements."
+  },
+  {
+    "question": "Which method shuts down ExecutorService gracefully?",
+    "options": [
+      "shutdown()",
+      "stop()",
+      "terminate()",
+      "exit()"
+    ],
+    "correctAnswer": "shutdown()",
+    "explanation": "shutdown stops accepting new tasks but finishes existing ones."
+  },
+  {
+    "question": "Which method retrieves value from Future?",
+    "options": [
+      "get()",
+      "value()",
+      "fetch()",
+      "read()"
+    ],
+    "correctAnswer": "get()",
+    "explanation": "Future.get retrieves the result of an asynchronous computation."
+  },
+  {
+    "question": "Which interface represents a stream pipeline stage?",
+    "options": [
+      "Stream",
+      "Collection",
+      "Iterable",
+      "Iterator"
+    ],
+    "correctAnswer": "Stream",
+    "explanation": "Stream represents a sequence of elements supporting aggregate operations."
+  },
+  
+  {
+    "question": "What will be the output of the following code?",
+    "code": "List<Integer> list = new ArrayList<>(Arrays.asList(1,2,3));\nlist.remove(1);\nSystem.out.println(list);",
+    "options": [
+      "[1,3]",
+      "[2,3]",
+      "[1,2]",
+      "Compilation error"
+    ],
+    "correctAnswer": "[1,3]",
+    "explanation": "remove(1) removes the element at index 1, not the value 1. The element 2 is removed."
+  },
+  {
+    "question": "Which collection provides constant time performance for basic operations like add, remove, and contains?",
+    "options": [
+      "HashSet",
+      "TreeSet",
+      "LinkedList",
+      "Vector"
+    ],
+    "correctAnswer": "HashSet",
+    "explanation": "HashSet uses hashing which provides average constant-time complexity for operations."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(Stream.of(1,2,3).map(x -> x+1).reduce(0, Integer::sum));",
+    "options": [
+      "6",
+      "9",
+      "12",
+      "Compilation error"
+    ],
+    "correctAnswer": "9",
+    "explanation": "map adds 1 to each element → 2,3,4. reduce sums them → 9."
+  },
+  {
+    "question": "Which method blocks until a thread finishes execution?",
+    "options": [
+      "sleep()",
+      "join()",
+      "wait()",
+      "yield()"
+    ],
+    "correctAnswer": "join()",
+    "explanation": "join() pauses the current thread until the specified thread finishes execution."
+  },
+  {
+    "question": "Which interface represents the result of an asynchronous computation?",
+    "options": [
+      "Future",
+      "Callable",
+      "Runnable",
+      "Thread"
+    ],
+    "correctAnswer": "Future",
+    "explanation": "Future represents the result of an asynchronous computation."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "Map<Integer,String> map = new HashMap<>();\nmap.put(1,\"A\");\nmap.put(2,\"B\");\nmap.putIfAbsent(2,\"C\");\nSystem.out.println(map.get(2));",
+    "options": [
+      "B",
+      "C",
+      "null",
+      "Compilation error"
+    ],
+    "correctAnswer": "B",
+    "explanation": "putIfAbsent only inserts when the key does not exist. Since key 2 exists, the value remains B."
+  },
+  {
+    "question": "Which class is used to create immutable collections in Java 9+?",
+    "options": [
+      "Collections",
+      "List",
+      "List.of",
+      "Arrays"
+    ],
+    "correctAnswer": "List.of",
+    "explanation": "List.of() creates immutable lists introduced in Java 9."
+  },
+  {
+    "question": "Which method checks if a stream contains elements matching a predicate?",
+    "options": [
+      "anyMatch()",
+      "map()",
+      "reduce()",
+      "limit()"
+    ],
+    "correctAnswer": "anyMatch()",
+    "explanation": "anyMatch returns true if any stream element matches the predicate."
+  },
+  {
+    "question": "Which interface represents a task returning a result?",
+    "options": [
+      "Runnable",
+      "Callable",
+      "Thread",
+      "Executor"
+    ],
+    "correctAnswer": "Callable",
+    "explanation": "Callable is similar to Runnable but returns a result and may throw exceptions."
+  },
+  {
+    "question": "Which exception occurs when a null reference is accessed?",
+    "options": [
+      "IllegalStateException",
+      "NullPointerException",
+      "IndexOutOfBoundsException",
+      "ClassCastException"
+    ],
+    "correctAnswer": "NullPointerException",
+    "explanation": "NullPointerException occurs when attempting to use a null reference."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(IntStream.range(1,5).sum());",
+    "options": [
+      "10",
+      "15",
+      "9",
+      "Compilation error"
+    ],
+    "correctAnswer": "10",
+    "explanation": "range(1,5) generates 1,2,3,4. Their sum is 10."
+  },
+  {
+    "question": "Which collection provides a sorted map implementation?",
+    "options": [
+      "HashMap",
+      "TreeMap",
+      "LinkedHashMap",
+      "Hashtable"
+    ],
+    "correctAnswer": "TreeMap",
+    "explanation": "TreeMap maintains keys in sorted order."
+  },
+  {
+    "question": "Which method retrieves the current thread object?",
+    "options": [
+      "Thread.currentThread()",
+      "Thread.getThread()",
+      "Thread.activeThread()",
+      "Thread.getCurrent()"
+    ],
+    "correctAnswer": "Thread.currentThread()",
+    "explanation": "currentThread() returns the currently executing thread."
+  },
+  {
+    "question": "Which operation converts elements of a stream into another form?",
+    "options": [
+      "map()",
+      "filter()",
+      "limit()",
+      "skip()"
+    ],
+    "correctAnswer": "map()",
+    "explanation": "map transforms each element of a stream."
+  },
+  {
+    "question": "Which method pauses the current thread for a specified time?",
+    "options": [
+      "sleep()",
+      "wait()",
+      "pause()",
+      "hold()"
+    ],
+    "correctAnswer": "sleep()",
+    "explanation": "Thread.sleep pauses execution for the specified milliseconds."
+  },
+  {
+    "question": "Which collection is best suited for LIFO operations?",
+    "options": [
+      "Queue",
+      "Stack",
+      "LinkedList",
+      "TreeSet"
+    ],
+    "correctAnswer": "Stack",
+    "explanation": "Stack follows Last-In-First-Out ordering."
+  },
+  {
+    "question": "Which method removes duplicates from a stream?",
+    "options": [
+      "distinct()",
+      "filter()",
+      "reduce()",
+      "collect()"
+    ],
+    "correctAnswer": "distinct()",
+    "explanation": "distinct removes duplicate elements from the stream."
+  },
+  {
+    "question": "Which class provides atomic operations for integers?",
+    "options": [
+      "AtomicInteger",
+      "Integer",
+      "Long",
+      "Math"
+    ],
+    "correctAnswer": "AtomicInteger",
+    "explanation": "AtomicInteger provides lock-free thread-safe operations."
+  },
+  {
+    "question": "Which stream operation limits the number of elements?",
+    "options": [
+      "limit()",
+      "filter()",
+      "map()",
+      "collect()"
+    ],
+    "correctAnswer": "limit()",
+    "explanation": "limit restricts the number of elements in a stream."
+  },
+  {
+    "question": "Which method retrieves the first element from Optional?",
+    "options": [
+      "get()",
+      "value()",
+      "retrieve()",
+      "first()"
+    ],
+    "correctAnswer": "get()",
+    "explanation": "get retrieves the contained value from Optional if present."
+  },
+  {
+    "question": "Which collection is optimized for FIFO operations?",
+    "options": [
+      "Queue",
+      "Stack",
+      "ArrayList",
+      "TreeSet"
+    ],
+    "correctAnswer": "Queue",
+    "explanation": "Queue follows First-In-First-Out ordering."
+  },
+  {
+    "question": "Which method sorts elements in streams?",
+    "options": [
+      "sorted()",
+      "filter()",
+      "map()",
+      "collect()"
+    ],
+    "correctAnswer": "sorted()",
+    "explanation": "sorted sorts elements according to natural order or comparator."
+  },
+  {
+    "question": "Which interface represents a consumer of a single input argument?",
+    "options": [
+      "Consumer",
+      "Supplier",
+      "Predicate",
+      "Function"
+    ],
+    "correctAnswer": "Consumer",
+    "explanation": "Consumer takes an input and returns no result."
+  },
+  {
+    "question": "Which method returns the number of elements in a stream?",
+    "options": [
+      "count()",
+      "size()",
+      "length()",
+      "sum()"
+    ],
+    "correctAnswer": "count()",
+    "explanation": "count returns the number of elements in a stream."
+  },
+  {
+    "question": "Which interface represents a function taking one argument and producing a result?",
+    "options": [
+      "Function",
+      "Consumer",
+      "Supplier",
+      "Predicate"
+    ],
+    "correctAnswer": "Function",
+    "explanation": "Function<T,R> accepts one input and produces a result."
+  }
+],
+"hard":[
+  {
+    "question": "What will be the output of the following code?",
+    "code": "String s1 = new String(\"Java\");\nString s2 = \"Java\";\nSystem.out.println(s1.intern() == s2);",
+    "options": [
+      "true",
+      "false",
+      "Compilation error",
+      "Runtime exception"
+    ],
+    "correctAnswer": "true",
+    "explanation": "intern() returns the reference from the string pool. Since s2 already refers to the pooled string, both references become the same."
+  },
+  {
+    "question": "Which JVM memory area stores class metadata?",
+    "options": [
+      "Heap",
+      "Stack",
+      "Metaspace",
+      "Program Counter"
+    ],
+    "correctAnswer": "Metaspace",
+    "explanation": "Metaspace stores class metadata such as class structures and methods."
+  },
+  {
+    "question": "Which keyword ensures mutual exclusion in Java?",
+    "options": [
+      "volatile",
+      "synchronized",
+      "atomic",
+      "lock"
+    ],
+    "correctAnswer": "synchronized",
+    "explanation": "synchronized ensures only one thread can execute the synchronized block or method at a time."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "System.out.println(Integer.valueOf(100) == Integer.valueOf(100));",
+    "options": [
+      "true",
+      "false",
+      "Compilation error",
+      "Runtime exception"
+    ],
+    "correctAnswer": "true",
+    "explanation": "Integer values between -128 and 127 are cached. Both references point to the same object."
+  },
+  {
+    "question": "Which interface allows objects to be serialized in Java?",
+    "options": [
+      "Serializable",
+      "Cloneable",
+      "Externalizable",
+      "Persistable"
+    ],
+    "correctAnswer": "Serializable",
+    "explanation": "Serializable is a marker interface enabling object serialization."
+  },
+  {
+    "question": "What will be printed?",
+    "code": "int x = 0;\nSystem.out.println(x++ + ++x + x++);",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Evaluation order: x++ returns 0 (x=1), ++x makes x=2, x++ returns 2 (x=3). Result = 0+2+2 = 4."
+  },
+  {
+    "question": "Which garbage collector was designed for low latency applications?",
+    "options": [
+      "Serial GC",
+      "Parallel GC",
+      "ZGC",
+      "MarkSweep GC"
+    ],
+    "correctAnswer": "ZGC",
+    "explanation": "ZGC is designed to provide extremely low pause times."
+  },
+  {
+    "question": "Which method is used to obtain a Class object during runtime?",
+    "options": [
+      "getClass()",
+      "Class.forName()",
+      "Both A and B",
+      "None"
+    ],
+    "correctAnswer": "Both A and B",
+    "explanation": "Both methods allow retrieval of Class objects for reflection."
+  },
+  {
+    "question": "What happens when finalize() is called?",
+    "options": [
+      "Object is destroyed immediately",
+      "GC always calls finalize",
+      "Finalize may run before GC collects the object",
+      "Program terminates"
+    ],
+    "correctAnswer": "Finalize may run before GC collects the object",
+    "explanation": "finalize() may execute before garbage collection but is not guaranteed."
+  },
+  {
+    "question": "Which class loader loads core Java classes?",
+    "options": [
+      "Bootstrap ClassLoader",
+      "Extension ClassLoader",
+      "Application ClassLoader",
+      "Custom ClassLoader"
+    ],
+    "correctAnswer": "Bootstrap ClassLoader",
+    "explanation": "Bootstrap ClassLoader loads core Java libraries from the JDK."
+  },
+  {
+    "question": "Which concurrency utility allows threads to exchange data?",
+    "options": [
+      "CountDownLatch",
+      "Exchanger",
+      "Semaphore",
+      "CyclicBarrier"
+    ],
+    "correctAnswer": "Exchanger",
+    "explanation": "Exchanger allows two threads to exchange objects."
+  },
+  {
+    "question": "Which JVM memory area is shared among all threads?",
+    "options": [
+      "Stack",
+      "Heap",
+      "Program Counter",
+      "Native Stack"
+    ],
+    "correctAnswer": "Heap",
+    "explanation": "Heap memory stores objects and is shared among threads."
+  },
+  {
+    "question": "Which method retrieves declared methods of a class using reflection?",
+    "options": [
+      "getMethods()",
+      "getDeclaredMethods()",
+      "getMethodList()",
+      "getClassMethods()"
+    ],
+    "correctAnswer": "getDeclaredMethods()",
+    "explanation": "getDeclaredMethods returns all declared methods regardless of visibility."
+  },
+  {
+    "question": "Which keyword prevents variable reordering by the compiler in multithreading?",
+    "options": [
+      "final",
+      "volatile",
+      "synchronized",
+      "transient"
+    ],
+    "correctAnswer": "volatile",
+    "explanation": "volatile prevents instruction reordering and ensures visibility."
+  },
+  {
+    "question": "Which method is used to force garbage collection?",
+    "options": [
+      "System.gc()",
+      "Runtime.clean()",
+      "Object.destroy()",
+      "GC.collect()"
+    ],
+    "correctAnswer": "System.gc()",
+    "explanation": "System.gc() suggests the JVM perform garbage collection."
+  },
+  {
+    "question": "Which interface supports custom serialization?",
+    "options": [
+      "Serializable",
+      "Externalizable",
+      "Cloneable",
+      "Comparable"
+    ],
+    "correctAnswer": "Externalizable",
+    "explanation": "Externalizable allows full control over serialization."
+  },
+  {
+    "question": "Which concurrency class limits access to a resource?",
+    "options": [
+      "Semaphore",
+      "Executor",
+      "ThreadLocal",
+      "AtomicInteger"
+    ],
+    "correctAnswer": "Semaphore",
+    "explanation": "Semaphore controls the number of threads accessing a resource."
+  },
+  {
+    "question": "Which method blocks until the lock becomes available?",
+    "options": [
+      "lock()",
+      "tryLock()",
+      "wait()",
+      "yield()"
+    ],
+    "correctAnswer": "lock()",
+    "explanation": "lock() blocks until the lock becomes available."
+  },
+  {
+    "question": "Which class provides non-blocking thread-safe operations?",
+    "options": [
+      "AtomicInteger",
+      "Integer",
+      "Math",
+      "Long"
+    ],
+    "correctAnswer": "AtomicInteger",
+    "explanation": "AtomicInteger uses CAS operations for thread safety."
+  },
+  {
+    "question": "Which method returns the runtime environment?",
+    "options": [
+      "Runtime.getRuntime()",
+      "System.runtime()",
+      "Environment.get()",
+      "Runtime.start()"
+    ],
+    "correctAnswer": "Runtime.getRuntime()",
+    "explanation": "Runtime.getRuntime() returns the runtime environment instance."
+  },
+  {
+    "question": "Which stream operation is terminal?",
+    "options": [
+      "map()",
+      "filter()",
+      "collect()",
+      "distinct()"
+    ],
+    "correctAnswer": "collect()",
+    "explanation": "collect is a terminal operation that produces a result."
+  },
+  {
+    "question": "Which class handles asynchronous computation results?",
+    "options": [
+      "CompletableFuture",
+      "FutureTask",
+      "ExecutorService",
+      "ThreadPool"
+    ],
+    "correctAnswer": "CompletableFuture",
+    "explanation": "CompletableFuture provides advanced asynchronous programming capabilities."
+  },
+  {
+    "question": "Which memory area stores method call frames?",
+    "options": [
+      "Heap",
+      "Stack",
+      "Metaspace",
+      "Native Memory"
+    ],
+    "correctAnswer": "Stack",
+    "explanation": "Stack memory stores method frames and local variables."
+  },
+  {
+    "question": "Which exception occurs during failed type casting?",
+    "options": [
+      "ClassCastException",
+      "IllegalAccessException",
+      "InstantiationException",
+      "IllegalStateException"
+    ],
+    "correctAnswer": "ClassCastException",
+    "explanation": "ClassCastException occurs when casting to an incompatible type."
+  },
+  {
+    "question": "Which class represents a dynamic proxy instance?",
+    "options": [
+      "Proxy",
+      "Reflect",
+      "DynamicClass",
+      "Invoker"
+    ],
+    "correctAnswer": "Proxy",
+    "explanation": "java.lang.reflect.Proxy creates dynamic proxy instances."
+  },
+  
+  {
+    "question": "What will be the output of the following code?",
+    "code": "String a = \"Java\";\nString b = new String(\"Java\");\nSystem.out.println(a.equals(b));",
+    "options": [
+      "true",
+      "false",
+      "Compilation error",
+      "Runtime error"
+    ],
+    "correctAnswer": "true",
+    "explanation": "equals() compares the content of strings rather than references. Even though a and b reference different objects, their contents are equal."
+  },
+  {
+    "question": "Which JVM component converts bytecode into machine code at runtime?",
+    "options": [
+      "Interpreter",
+      "JIT Compiler",
+      "Class Loader",
+      "Garbage Collector"
+    ],
+    "correctAnswer": "JIT Compiler",
+    "explanation": "The Just-In-Time compiler converts frequently executed bytecode into native machine code to improve performance."
+  },
+  {
+    "question": "Which happens-before guarantee ensures thread visibility in Java?",
+    "options": [
+      "Thread start rule",
+      "Thread join rule",
+      "Volatile variable rule",
+      "All of the above"
+    ],
+    "correctAnswer": "All of the above",
+    "explanation": "Java Memory Model defines several happens-before rules including thread start, thread join, and volatile variable access."
+  },
+  {
+    "question": "Which class allows thread-local variables in Java?",
+    "options": [
+      "ThreadLocal",
+      "AtomicInteger",
+      "Semaphore",
+      "Executor"
+    ],
+    "correctAnswer": "ThreadLocal",
+    "explanation": "ThreadLocal provides variables that each thread maintains its own copy of."
+  },
+  {
+    "question": "What will be the output?",
+    "code": "List<Integer> list = Arrays.asList(1,2,3);\nlist.forEach(i -> i++);\nSystem.out.println(list);",
+    "options": [
+      "[1,2,3]",
+      "[2,3,4]",
+      "Compilation error",
+      "Runtime error"
+    ],
+    "correctAnswer": "[1,2,3]",
+    "explanation": "Lambda receives a copy of each element. Incrementing i does not change the list values."
+  },
+  {
+    "question": "Which interface is used for dynamic proxy invocation handling?",
+    "options": [
+      "InvocationHandler",
+      "ProxyHandler",
+      "DynamicHandler",
+      "Callable"
+    ],
+    "correctAnswer": "InvocationHandler",
+    "explanation": "InvocationHandler intercepts method calls on proxy instances."
+  },
+  {
+    "question": "Which method retrieves declared fields of a class via reflection?",
+    "options": [
+      "getFields()",
+      "getDeclaredFields()",
+      "getAllFields()",
+      "getClassFields()"
+    ],
+    "correctAnswer": "getDeclaredFields()",
+    "explanation": "getDeclaredFields returns all fields declared in the class regardless of visibility."
+  },
+  {
+    "question": "Which garbage collector focuses on maximizing throughput?",
+    "options": [
+      "Serial GC",
+      "Parallel GC",
+      "ZGC",
+      "Shenandoah GC"
+    ],
+    "correctAnswer": "Parallel GC",
+    "explanation": "Parallel GC is designed to maximize application throughput."
+  },
+  {
+    "question": "Which exception occurs when reflection tries to access an inaccessible field?",
+    "options": [
+      "IllegalAccessException",
+      "SecurityException",
+      "IllegalArgumentException",
+      "InstantiationException"
+    ],
+    "correctAnswer": "IllegalAccessException",
+    "explanation": "IllegalAccessException occurs when reflection attempts to access a member without sufficient permissions."
+  },
+  {
+    "question": "Which keyword marks fields that should not be serialized?",
+    "options": [
+      "volatile",
+      "transient",
+      "static",
+      "final"
+    ],
+    "correctAnswer": "transient",
+    "explanation": "Transient fields are skipped during serialization."
+  },
+  {
+    "question": "Which concurrency utility allows threads to wait for others to reach a barrier?",
+    "options": [
+      "Semaphore",
+      "CyclicBarrier",
+      "ThreadLocal",
+      "Executor"
+    ],
+    "correctAnswer": "CyclicBarrier",
+    "explanation": "CyclicBarrier allows multiple threads to wait until all reach the barrier point."
+  },
+  {
+    "question": "Which class loader loads classes from the application classpath?",
+    "options": [
+      "Bootstrap ClassLoader",
+      "Extension ClassLoader",
+      "Application ClassLoader",
+      "System Loader"
+    ],
+    "correctAnswer": "Application ClassLoader",
+    "explanation": "Application ClassLoader loads classes from the classpath specified by the application."
+  },
+  {
+    "question": "Which method returns the memory currently available to the JVM?",
+    "options": [
+      "Runtime.freeMemory()",
+      "Runtime.totalMemory()",
+      "Runtime.maxMemory()",
+      "System.memory()"
+    ],
+    "correctAnswer": "Runtime.freeMemory()",
+    "explanation": "freeMemory() returns the amount of free memory within the JVM."
+  },
+  {
+    "question": "Which operation converts a sequential stream into a parallel stream?",
+    "options": [
+      "parallel()",
+      "map()",
+      "reduce()",
+      "collect()"
+    ],
+    "correctAnswer": "parallel()",
+    "explanation": "parallel() converts a sequential stream into a parallel stream."
+  },
+  {
+    "question": "Which JVM optimization compiles frequently executed code paths?",
+    "options": [
+      "Garbage collection",
+      "JIT compilation",
+      "Class loading",
+      "Reflection"
+    ],
+    "correctAnswer": "JIT compilation",
+    "explanation": "JIT compiles frequently executed bytecode into native machine code."
+  },
+  {
+    "question": "Which exception occurs when an object cannot be instantiated via reflection?",
+    "options": [
+      "InstantiationException",
+      "IllegalStateException",
+      "RuntimeException",
+      "IOException"
+    ],
+    "correctAnswer": "InstantiationException",
+    "explanation": "InstantiationException occurs when reflection tries to instantiate abstract classes or interfaces."
+  },
+  {
+    "question": "Which class represents method metadata in reflection?",
+    "options": [
+      "Method",
+      "Function",
+      "Executable",
+      "Reflection"
+    ],
+    "correctAnswer": "Method",
+    "explanation": "java.lang.reflect.Method represents a method of a class."
+  },
+  {
+    "question": "Which class allows atomic compare-and-swap operations?",
+    "options": [
+      "AtomicReference",
+      "Thread",
+      "Future",
+      "Semaphore"
+    ],
+    "correctAnswer": "AtomicReference",
+    "explanation": "AtomicReference provides atomic operations using CAS."
+  },
+  {
+    "question": "Which method stops accepting new tasks in ExecutorService?",
+    "options": [
+      "shutdown()",
+      "terminate()",
+      "stop()",
+      "close()"
+    ],
+    "correctAnswer": "shutdown()",
+    "explanation": "shutdown() stops accepting new tasks but completes existing tasks."
+  },
+  {
+    "question": "Which method attempts to acquire a lock without blocking?",
+    "options": [
+      "tryLock()",
+      "lock()",
+      "wait()",
+      "yield()"
+    ],
+    "correctAnswer": "tryLock()",
+    "explanation": "tryLock attempts to acquire a lock immediately without blocking."
+  },
+  {
+    "question": "Which class represents the Java class file structure at runtime?",
+    "options": [
+      "Class",
+      "Object",
+      "Reflection",
+      "Method"
+    ],
+    "correctAnswer": "Class",
+    "explanation": "Class objects represent metadata about classes loaded by the JVM."
+  },
+  {
+    "question": "Which concurrency class coordinates multiple threads waiting for tasks to finish?",
+    "options": [
+      "CountDownLatch",
+      "ThreadLocal",
+      "Semaphore",
+      "AtomicInteger"
+    ],
+    "correctAnswer": "CountDownLatch",
+    "explanation": "CountDownLatch allows threads to wait until a counter reaches zero."
+  },
+  {
+    "question": "Which method obtains the class loader of a class?",
+    "options": [
+      "getClassLoader()",
+      "loadClass()",
+      "getLoader()",
+      "classLoader()"
+    ],
+    "correctAnswer": "getClassLoader()",
+    "explanation": "getClassLoader returns the class loader responsible for loading the class."
+  },
+  {
+    "question": "Which method retrieves the name of the current thread?",
+    "options": [
+      "Thread.currentThread().getName()",
+      "Thread.name()",
+      "Thread.getThreadName()",
+      "Thread.getCurrentName()"
+    ],
+    "correctAnswer": "Thread.currentThread().getName()",
+    "explanation": "currentThread returns the running thread, and getName retrieves its name."
+  },
+  {
+    "question": "Which concurrency problem occurs when multiple threads wait indefinitely for resources?",
+    "options": [
+      "Deadlock",
+      "Race condition",
+      "Starvation",
+      "Livelock"
+    ],
+    "correctAnswer": "Deadlock",
+    "explanation": "Deadlock occurs when threads wait forever for locks held by each other."
+  }
+]  
+    
+  }
+}

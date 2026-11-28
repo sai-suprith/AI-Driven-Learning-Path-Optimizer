@@ -1,0 +1,1492 @@
+{
+  "topicsContent": {
+    "410": {
+      "sections": [
+        {
+          "title": "Introduction to Python",
+          "icon": "🐍",
+          "concepts": [
+            {
+              "name": "What is Python & Why Learn It",
+              "explanation": "Python is a high-level, interpreted, dynamically-typed programming language created by Guido van Rossum in 1991. It emphasises readability with significant whitespace.\n\nKey features:\n• Simple, English-like syntax\n• Interpreted — runs line by line, no compilation\n• Dynamically typed — no need to declare types\n• Multi-paradigm: procedural, OOP, functional\n• Huge ecosystem: 400,000+ packages on PyPI\n\nUsed in: Web development (Django, Flask), Data Science, AI/ML, Automation, Scripting, DevOps.\n\nFirst Python program:\nprint('Hello, World!')\n\nRun it:\npython3 hello.py\n\nPython 2 vs Python 3: Always use Python 3 (Python 2 reached end-of-life in 2020)."
+            },
+            {
+              "name": "Python Installation & Virtual Environments",
+              "explanation": "Install Python:\n1. Download from python.org (get 3.11 or 3.12)\n2. Verify: python --version\n3. pip is the package manager: pip install numpy\n\nVirtual Environment — isolate project dependencies:\n# Create virtual environment:\npython -m venv venv\n\n# Activate (Windows):\nvenv\\Scripts\\activate\n\n# Activate (macOS/Linux):\nsource venv/bin/activate\n\n# Install packages:\npip install requests pandas\n\n# Save dependencies:\npip freeze > requirements.txt\n\n# Install from requirements:\npip install -r requirements.txt\n\n# Deactivate:\ndeactivate\n\nIDEs: PyCharm (full-featured), VS Code + Python extension, Jupyter Notebook (data science).\n\nInteractive REPL (Read-Eval-Print Loop):\nType 'python' in terminal to get interactive shell:\n>>> 2 + 3\n5\n>>> print('Hello')\nHello"
+            },
+            {
+              "name": "Basic Syntax & Indentation",
+              "explanation": "Python uses INDENTATION (spaces/tabs) instead of braces {} to define code blocks.\n\n# Comments use the # symbol\n\n# If statement:\nage = 20\nif age >= 18:\n    print('Adult')      # 4 spaces indent\n    print('Can vote')   # same block\nelse:\n    print('Minor')\n\n# Indentation MUST be consistent:\nif True:\n    print('Correct')    # ✔\n  print('Wrong')       # ✗ IndentationError!\n\nMultiple statements on one line (discouraged):\nx = 1; y = 2; z = 3\n\nLine continuation:\ntotal = 100 + 200 + \\\n        300 + 400    # backslash continues the line\n\n# Or use parentheses (preferred):\ntotal = (100 + 200 +\n         300 + 400)\n\nPrint function:\nprint('Hello', 'World', sep=', ')   # Hello, World\nprint('Loading', end='...')          # no newline\nprint(f'Name: {name}, Age: {age}')  # f-string (Python 3.6+)"
+            }
+          ]
+        },
+        {
+          "title": "Variables & Data Types",
+          "icon": "📦",
+          "concepts": [
+            {
+              "name": "Variables & Dynamic Typing",
+              "explanation": "Python variables are dynamically typed — the type is inferred from the value.\n\n# No type declaration needed:\nname    = 'Ravi'       # str\nage     = 25           # int\ngpa     = 9.1          # float\nis_pass = True         # bool\n\n# Type can change:\nx = 10          # x is int\nx = 'hello'     # x is now str (valid in Python!)\n\n# Check type:\nprint(type(age))    # <class 'int'>\nprint(type(name))   # <class 'str'>\n\n# isinstance() — preferred check:\nif isinstance(age, int):\n    print('age is an integer')\n\n# Multiple assignment:\na, b, c = 1, 2, 3\nprint(a, b, c)  # 1 2 3\n\n# Swap (no temp variable needed!):\na, b = b, a\nprint(a, b)  # 2 1\n\n# Augmented assignment:\ncount = 0\ncount += 1   # count = count + 1\ncount *= 2   # count = count * 2\n\n# Constants (convention — ALL_CAPS):\nMAX_SIZE = 100\nPI = 3.14159"
+            },
+            {
+              "name": "Numbers, Strings & Booleans",
+              "explanation": "NUMBERS:\n# Integer (unlimited precision):\na = 1_000_000    # underscores for readability\nb = 0xFF         # hex = 255\nc = 0b1010       # binary = 10\nd = 2 ** 10      # power = 1024\n10 / 3           # 3.3333... (true division)\n10 // 3          # 3 (floor division)\n10 % 3           # 1 (modulo/remainder)\nabs(-5)          # 5\nround(3.7)       # 4\n\n# Float:\npi = 3.14159\nimport math\nmath.sqrt(16)    # 4.0\nmath.floor(3.9)  # 3\nmath.ceil(3.1)   # 4\n\nSTRINGS (immutable):\nname = 'Alice'\ngreeting = \"Hello, World!\"\nmultiline = '''This spans\nmultiple lines'''\n\n# Indexing & slicing:\nname[0]       # 'A'    (first)\nname[-1]      # 'e'    (last)\nname[1:3]     # 'li'   (index 1 to 2)\nname[::-1]    # 'ecilA' (reversed)\n\n# String methods:\n'hello'.upper()          # 'HELLO'\n'  hello  '.strip()      # 'hello'\n'a,b,c'.split(',')       # ['a','b','c']\n','.join(['a','b','c'])  # 'a,b,c'\n'hello'.replace('l','r') # 'herro'\n'hello'.startswith('he') # True\nlen('hello')             # 5\n\n# f-strings (Python 3.6+):\nf'Hi {name}, you are {age} years old'  # best way\nf'Pi = {math.pi:.2f}'                  # Pi = 3.14\n\nBOOLEANS:\nprint(True and False)  # False\nprint(True or False)   # True\nprint(not True)        # False\n# Truthy: any non-zero, non-empty value\n# Falsy: 0, '', [], {}, None, False"
+            },
+            {
+              "name": "Lists, Tuples, Sets & Dictionaries",
+              "explanation": "LIST — ordered, mutable, allows duplicates:\nfruits = ['apple', 'banana', 'cherry']\nfruits.append('date')        # add end\nfruits.insert(1, 'avocado')  # insert at index\nfruits.remove('banana')      # remove by value\nfruits.pop()                 # remove & return last\nfruits.pop(0)                # remove & return index 0\nfruits.sort()                # sort in-place\nlen(fruits)                  # length\n2 in fruits                  # check membership\n\n# List slicing:\nnums = [0,1,2,3,4,5]\nnums[1:4]    # [1,2,3]\nnums[::2]    # [0,2,4] every 2nd\nnums[::-1]   # [5,4,3,2,1,0] reversed\n\nTUPLE — ordered, IMMUTABLE:\ncoords = (10, 20)\nx, y = coords             # unpacking\npoint = (3,)              # single-element tuple (note comma)\n\nSET — unordered, unique elements:\nunique = {1, 2, 3, 2, 1}  # {1, 2, 3}\nunique.add(4)\nunique.discard(2)\n{1,2,3} & {2,3,4}         # intersection {2,3}\n{1,2,3} | {2,3,4}         # union {1,2,3,4}\n\nDICTIONARY — key-value pairs:\nperson = {'name': 'Ravi', 'age': 25, 'city': 'Chennai'}\nperson['name']              # 'Ravi'\nperson.get('email', 'N/A')  # safe get with default\nperson['email'] = 'r@e.com' # add/update\ndel person['city']          # delete\n'name' in person            # True\nperson.keys()               # dict_keys\nperson.values()             # dict_values\nperson.items()              # dict_items — (key,value) pairs\n\nfor k, v in person.items():\n    print(f'{k}: {v}')"
+            }
+          ]
+        },
+        {
+          "title": "Control Flow",
+          "icon": "🔀",
+          "concepts": [
+            {
+              "name": "if / elif / else",
+              "explanation": "score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelif score >= 70:\n    grade = 'C'\nelse:\n    grade = 'F'\nprint(f'Grade: {grade}')  # Grade: B\n\nTernary (one-liner if-else):\nstatus = 'Pass' if score >= 50 else 'Fail'\n\nMatch statement (Python 3.10+):\nday = 'Monday'\nmatch day:\n    case 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday':\n        print('Weekday')\n    case 'Saturday' | 'Sunday':\n        print('Weekend')\n    case _:\n        print('Unknown')  # default\n\nComparison operators:\n==  !=  <  >  <=  >=\nis    # identity (same object)\nis not\nin    # membership\nnot in\n\nLogical operators: and, or, not\n\nChained comparisons (unique to Python):\nif 0 <= score <= 100:\n    print('Valid score')"
+            },
+            {
+              "name": "Loops – for & while",
+              "explanation": "FOR LOOP — iterate over any iterable:\n# Range:\nfor i in range(5):        # 0 1 2 3 4\n    print(i)\n\nfor i in range(1, 6):     # 1 2 3 4 5\n    print(i)\n\nfor i in range(0, 10, 2): # 0 2 4 6 8 (step 2)\n    print(i)\n\n# List:\nfor fruit in ['apple','banana','cherry']:\n    print(fruit)\n\n# String:\nfor char in 'Python':\n    print(char)\n\n# enumerate — index + value:\nfor i, fruit in enumerate(['apple','banana']):\n    print(f'{i}: {fruit}')  # 0: apple, 1: banana\n\n# zip — iterate two lists together:\nnames = ['Ravi', 'Priya']\nscores = [85, 92]\nfor name, score in zip(names, scores):\n    print(f'{name}: {score}')\n\nWHILE LOOP — repeat while condition true:\nn = 10\nwhile n > 0:\n    print(n)\n    n -= 2\n\n# while with break:\nwhile True:\n    data = input('Enter (q to quit): ')\n    if data == 'q':\n        break\n    print(f'You entered: {data}')\n\n# continue — skip to next iteration:\nfor i in range(10):\n    if i % 2 == 0:\n        continue  # skip evens\n    print(i)      # prints 1 3 5 7 9\n\n# for-else / while-else (unique to Python):\nfor n in [2, 3, 5]:\n    if n == 4:\n        break\nelse:\n    print('No 4 found')  # runs if loop didn't break"
+            }
+          ]
+        },
+        {
+          "title": "Functions",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "Defining Functions, Arguments & Return",
+              "explanation": "def greet(name):\n    '''Greet a person by name.'''  # docstring\n    return f'Hello, {name}!'\n\nprint(greet('Ravi'))  # Hello, Ravi!\n\nDefault parameters:\ndef greet(name, greeting='Hello'):\n    return f'{greeting}, {name}!'\ngreet('Ravi')              # Hello, Ravi!\ngreet('Priya', 'Welcome')  # Welcome, Priya!\n\nKeyword arguments:\ndef create_user(name, age, city):\n    return f'{name},{age},{city}'\ncreate_user(age=25, city='Delhi', name='Kiran')  # order doesn't matter\n\n*args — variable positional arguments (tuple):\ndef total(*numbers):\n    return sum(numbers)\ntotal(1, 2, 3, 4, 5)  # 15\n\n**kwargs — variable keyword arguments (dict):\ndef describe(**attrs):\n    for key, val in attrs.items():\n        print(f'{key} = {val}')\ndescribe(name='Ravi', age=25, city='Mumbai')\n\nMultiple returns:\ndef min_max(nums):\n    return min(nums), max(nums)  # returns tuple\nlo, hi = min_max([3,1,5,2,4])\nprint(lo, hi)  # 1 5\n\nLambda (anonymous function):\nsquare = lambda x: x ** 2\nsquare(5)  # 25\ndouble = lambda x: x * 2\nadd = lambda a, b: a + b"
+            },
+            {
+              "name": "Scope, Closures & Recursion",
+              "explanation": "SCOPE (LEGB rule):\n# Local → Enclosing → Global → Built-in\n\nx = 'global'\n\ndef outer():\n    x = 'enclosing'\n    def inner():\n        x = 'local'\n        print(x)   # 'local'\n    inner()\n    print(x)       # 'enclosing'\n\nouter()\nprint(x)           # 'global'\n\n# global keyword:\ncount = 0\ndef increment():\n    global count   # modify global\n    count += 1\n\nCLOSURES — inner function captures outer variables:\ndef make_multiplier(factor):\n    def multiply(number):\n        return number * factor  # captures 'factor'\n    return multiply\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(double(5))  # 10\nprint(triple(5))  # 15\n\nRECURSION:\ndef factorial(n):\n    if n == 0 or n == 1:\n        return 1          # base case\n    return n * factorial(n - 1)  # recursive case\n\nprint(factorial(5))  # 120\n\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\n# sys.setrecursionlimit(2000) to increase limit"
+            }
+          ]
+        }
+      ]
+    },
+    "411": {
+      "sections": [
+        {
+          "title": "Object-Oriented Programming",
+          "icon": "🏗️",
+          "concepts": [
+            {
+              "name": "Classes, Objects & Methods",
+              "explanation": "class Student:\n    school = 'Python Academy'  # class variable (shared)\n\n    def __init__(self, name, age, gpa):\n        '''Constructor — runs when object created'''\n        self.name = name   # instance variable\n        self.age  = age\n        self.gpa  = gpa\n\n    def study(self, subject):\n        return f'{self.name} is studying {subject}'\n\n    def __str__(self):\n        '''Called by print() or str()'''\n        return f'Student({self.name}, GPA={self.gpa})'\n\n    def __repr__(self):\n        return f'Student(name={self.name!r}, age={self.age}, gpa={self.gpa})'\n\n    def __eq__(self, other):\n        return self.name == other.name and self.gpa == other.gpa\n\n# Create objects:\ns1 = Student('Ravi', 20, 9.1)\ns2 = Student('Priya', 21, 9.5)\nprint(s1)              # Student(Ravi, GPA=9.1)\nprint(s1.study('Math'))  # Ravi is studying Math\nprint(Student.school)    # Python Academy\n\n# Properties:\nclass Circle:\n    def __init__(self, radius):\n        self._radius = radius\n\n    @property\n    def radius(self):\n        return self._radius\n\n    @radius.setter\n    def radius(self, value):\n        if value <= 0:\n            raise ValueError('Radius must be positive')\n        self._radius = value\n\n    @property\n    def area(self):\n        import math\n        return math.pi * self._radius ** 2\n\nc = Circle(5)\nprint(c.area)   # 78.54\nc.radius = 10   # uses setter\nprint(c.area)   # 314.16"
+            },
+            {
+              "name": "Inheritance & Polymorphism",
+              "explanation": "class Animal:\n    def __init__(self, name, sound):\n        self.name  = name\n        self.sound = sound\n\n    def speak(self):\n        return f'{self.name} says {self.sound}'\n\n    def __str__(self):\n        return f'{self.__class__.__name__}({self.name})'\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name, 'Woof!')  # call parent __init__\n        self.breed = breed\n\n    def fetch(self):\n        return f'{self.name} fetches the ball!'\n\nclass Cat(Animal):\n    def __init__(self, name):\n        super().__init__(name, 'Meow!')\n\n    def speak(self):\n        return f'{self.name} purrs... {self.sound}'\n\n# Polymorphism:\nanimals = [Dog('Buddy','Labrador'), Cat('Whiskers'), Animal('Parrot','Hello!')]\nfor a in animals:\n    print(a.speak())  # each calls its OWN speak()\n\n# Multiple Inheritance:\nclass Flyable:\n    def fly(self): return 'Flying!'\n\nclass Swimmable:\n    def swim(self): return 'Swimming!'\n\nclass Duck(Animal, Flyable, Swimmable):\n    pass\n\nd = Duck('Donald', 'Quack!')\nprint(d.fly())   # Flying!\nprint(d.swim())  # Swimming!\nprint(d.speak()) # Donald says Quack!\n\n# isinstance / issubclass:\nprint(isinstance(d, Animal))    # True\nprint(issubclass(Dog, Animal))  # True"
+            }
+          ]
+        },
+        {
+          "title": "Exception Handling & File I/O",
+          "icon": "⚠️",
+          "concepts": [
+            {
+              "name": "Exception Handling",
+              "explanation": "try:\n    x = int(input('Enter number: '))\n    result = 100 / x\n    print(f'Result: {result}')\nexcept ValueError:\n    print('Not a valid number!')\nexcept ZeroDivisionError:\n    print('Cannot divide by zero!')\nexcept (TypeError, RuntimeError) as e:\n    print(f'Error: {e}')\nexcept Exception as e:\n    print(f'Unexpected: {e}')\nelse:\n    print('No exception occurred!')   # runs if NO exception\nfinally:\n    print('Always runs — cleanup here')\n\nCustom Exceptions:\nclass InsufficientFundsError(Exception):\n    def __init__(self, amount, balance):\n        self.amount  = amount\n        self.balance = balance\n        super().__init__(f'Need ₹{amount}, have ₹{balance}')\n\nclass BankAccount:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            raise InsufficientFundsError(amount, self.balance)\n        self.balance -= amount\n        return self.balance\n\nacc = BankAccount(1000)\ntry:\n    acc.withdraw(1500)\nexcept InsufficientFundsError as e:\n    print(e)  # Need ₹1500, have ₹1000\n\n# Re-raise:\ntry:\n    risky_operation()\nexcept ValueError:\n    log_error()\n    raise  # re-raise same exception"
+            },
+            {
+              "name": "File Handling",
+              "explanation": "# Context manager — auto-closes file:\nwith open('students.txt', 'w') as f:\n    f.write('Ravi Kumar, 85\\n')\n    f.write('Priya Sharma, 92\\n')\n    f.writelines(['Kiran Reddy, 78\\n', 'Asha Singh, 95\\n'])\n\n# Read entire file:\nwith open('students.txt', 'r') as f:\n    content = f.read()          # entire file as string\n\n# Read line by line (memory efficient):\nwith open('students.txt', 'r') as f:\n    for line in f:\n        name, score = line.strip().split(', ')\n        print(f'{name}: {score}')\n\n# Read all lines as list:\nwith open('students.txt') as f:\n    lines = f.readlines()\n\n# Append mode:\nwith open('students.txt', 'a') as f:\n    f.write('New Student, 88\\n')\n\n# CSV files:\nimport csv\n\n# Write CSV:\nwith open('scores.csv', 'w', newline='') as f:\n    writer = csv.writer(f)\n    writer.writerow(['Name', 'Score', 'Grade'])\n    writer.writerows([['Ravi',85,'B'],['Priya',92,'A']])\n\n# Read CSV as dicts:\nwith open('scores.csv') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        print(row['Name'], row['Score'])\n\n# JSON files:\nimport json\ndata = {'name': 'Ravi', 'scores': [85, 92, 78]}\n\nwith open('data.json', 'w') as f:\n    json.dump(data, f, indent=2)\n\nwith open('data.json') as f:\n    loaded = json.load(f)\nprint(loaded['name'])  # Ravi"
+            }
+          ]
+        },
+        {
+          "title": "Python Power Features",
+          "icon": "🔬",
+          "concepts": [
+            {
+              "name": "List Comprehensions, Generators & Decorators",
+              "explanation": "LIST COMPREHENSIONS — concise list creation:\n# Basic:\nsquares = [x**2 for x in range(10)]\n# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n\n# With condition:\nevens = [x for x in range(20) if x % 2 == 0]\n\n# Nested:\nmatrix = [[i*j for j in range(1,4)] for i in range(1,4)]\n\n# Dict comprehension:\nword_len = {word: len(word) for word in ['Python','Java','Rust']}\n# {'Python': 6, 'Java': 4, 'Rust': 4}\n\n# Set comprehension:\nunique_lengths = {len(w) for w in ['hi','hello','hey','world']}\n\nGENERATORS — lazy iteration, memory efficient:\ndef count_up(limit):\n    n = 0\n    while n < limit:\n        yield n      # yield pauses & returns value\n        n += 1\n\nfor num in count_up(5):\n    print(num)     # 0 1 2 3 4\n\n# Generator expression (like list comprehension but lazy):\ngen = (x**2 for x in range(1_000_000))  # no memory used yet\nnext(gen)   # 0\nnext(gen)   # 1\n\nDECORATORS — wrap functions to add behaviour:\nfrom functools import wraps\nimport time\n\ndef timer(func):\n    @wraps(func)   # preserves function name/docstring\n    def wrapper(*args, **kwargs):\n        start  = time.perf_counter()\n        result = func(*args, **kwargs)\n        end    = time.perf_counter()\n        print(f'{func.__name__} took {end-start:.4f}s')\n        return result\n    return wrapper\n\n@timer\ndef slow_function():\n    time.sleep(0.5)\n    return 'done'\n\nslow_function()  # slow_function took 0.5001s"
+            },
+            {
+              "name": "Itertools, Collections & Regular Expressions",
+              "explanation": "ITERTOOLS — functional iteration:\nimport itertools\n\n# chain — combine iterables:\nlist(itertools.chain([1,2], [3,4], [5]))  # [1,2,3,4,5]\n\n# product — cartesian product:\nlist(itertools.product('AB', [1,2]))\n# [('A',1),('A',2),('B',1),('B',2)]\n\n# combinations & permutations:\nlist(itertools.combinations([1,2,3], 2))\n# [(1,2),(1,3),(2,3)]\n\n# groupby:\nimport itertools\ndata = [('A', 1),('A', 2),('B', 3),('B', 4)]\nfor key, group in itertools.groupby(data, key=lambda x: x[0]):\n    print(key, list(group))\n\nCOLLECTIONS module:\nfrom collections import Counter, defaultdict, OrderedDict, namedtuple, deque\n\n# Counter — count occurrences:\nwords = ['apple','banana','apple','cherry','banana','apple']\nc = Counter(words)\nprint(c.most_common(2))  # [('apple',3),('banana',2)]\n\n# defaultdict — default value for missing keys:\ndd = defaultdict(list)\ndd['fruits'].append('apple')  # no KeyError!\ndd['fruits'].append('banana')\n\n# deque — fast append/pop from both ends:\nd = deque([1,2,3])\nd.appendleft(0)  # [0,1,2,3]\nd.popleft()      # 0\nd.rotate(1)      # [3,1,2]\n\n# namedtuple — tuple with names:\nPoint = namedtuple('Point', ['x','y'])\np = Point(3, 4)\nprint(p.x, p.y)  # 3 4\n\nREGULAR EXPRESSIONS:\nimport re\ntext = 'Call us at 9876543210 or 9123456789'\nphones = re.findall(r'\\d{10}', text)  # ['9876543210','9123456789']\n\nemail = 'user@example.com'\nif re.match(r'^[\\w.-]+@[\\w.-]+\\.\\w+$', email):\n    print('Valid email')\n\ncleaned = re.sub(r'\\s+', ' ', 'too   many   spaces')  # 'too many spaces'"
+            }
+          ]
+        },
+        {
+          "title": "Modules & Packages",
+          "icon": "📦",
+          "concepts": [
+            {
+              "name": "Modules, Packages & Standard Library",
+              "explanation": "MODULE — any .py file:\n# math_utils.py\ndef add(a, b): return a + b\ndef square(n): return n ** 2\nPI = 3.14159\n\n# Import in another file:\nimport math_utils\nprint(math_utils.add(2, 3))       # 5\n\nfrom math_utils import square, PI\nprint(square(4))                   # 16\n\nimport math_utils as mu\nprint(mu.PI)                       # 3.14159\n\nPACKAGE — directory with __init__.py:\nmypackage/\n├── __init__.py\n├── utils.py\n└── models.py\n\nfrom mypackage.utils import helper\n\nKEY STANDARD LIBRARY MODULES:\nimport os\nos.getcwd()           # current directory\nos.listdir('.')       # list files\nos.path.join('.','data','file.txt')  # path joining\nos.makedirs('new/dir', exist_ok=True)\n\nimport sys\nsys.argv[1]           # command line argument 1\nsys.exit(0)           # exit program\n\nimport datetime\nnow = datetime.datetime.now()\nprint(now.strftime('%Y-%m-%d %H:%M:%S'))\ntomorrow = now + datetime.timedelta(days=1)\n\nimport random\nrandom.randint(1, 6)            # dice roll\nrandom.choice(['a','b','c'])    # random pick\nrandom.shuffle(my_list)        # shuffle in-place\nrandom.sample(range(100), 10)  # 10 unique random numbers\n\nimport pathlib\np = pathlib.Path('data') / 'file.txt'\np.write_text('Hello!')\np.read_text()    # 'Hello!'"
+            }
+          ]
+        }
+      ]
+    },
+    "412": {
+      "sections": [
+        {
+          "title": "Async Programming & Concurrency",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "async / await & asyncio",
+              "explanation": "Async programming enables concurrency without threads — ideal for I/O-heavy code.\n\nimport asyncio\nimport aiohttp  # pip install aiohttp\n\nasync def fetch_url(session, url):\n    async with session.get(url) as response:\n        return await response.text()\n\nasync def main():\n    urls = [\n        'https://httpbin.org/get',\n        'https://api.github.com',\n        'https://jsonplaceholder.typicode.com/users',\n    ]\n    async with aiohttp.ClientSession() as session:\n        # Fetch ALL concurrently (much faster than sequential):\n        tasks = [fetch_url(session, url) for url in urls]\n        results = await asyncio.gather(*tasks)\n        for url, result in zip(urls, results):\n            print(f'{url}: {len(result)} chars')\n\nasyncio.run(main())\n\nAsync generators:\nasync def async_range(n):\n    for i in range(n):\n        await asyncio.sleep(0.1)  # simulate async I/O\n        yield i\n\nasync def consume():\n    async for value in async_range(5):\n        print(value)\n\nEvent loop tasks:\nasync def worker(name, delay):\n    print(f'{name} started')\n    await asyncio.sleep(delay)\n    print(f'{name} done after {delay}s')\n\nasync def main():\n    t1 = asyncio.create_task(worker('Task A', 2))\n    t2 = asyncio.create_task(worker('Task B', 1))\n    await t1\n    await t2\n    # B finishes before A (shorter delay)"
+            },
+            {
+              "name": "Threading, Multiprocessing & concurrent.futures",
+              "explanation": "THREADING — best for I/O-bound tasks (GIL prevents true CPU parallelism):\nimport threading\n\nresults = []\nlock = threading.Lock()\n\ndef fetch_data(url):\n    data = requests.get(url).json()\n    with lock:                 # thread-safe access\n        results.append(data)\n\nthreads = []\nfor url in urls:\n    t = threading.Thread(target=fetch_data, args=(url,))\n    threads.append(t)\n    t.start()\n\nfor t in threads:\n    t.join()  # wait for all threads\n\nMULTIPROCESSING — true parallelism for CPU-bound tasks:\nfrom multiprocessing import Pool, cpu_count\n\ndef heavy_compute(n):\n    return sum(i**2 for i in range(n))\n\nif __name__ == '__main__':\n    nums = [1_000_000] * 8\n    with Pool(processes=cpu_count()) as pool:\n        results = pool.map(heavy_compute, nums)\n    print(results)\n\nconcurrent.futures — unified API:\nfrom concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed\n\n# Thread pool (I/O):\nwith ThreadPoolExecutor(max_workers=5) as executor:\n    futures = {executor.submit(fetch, url): url for url in urls}\n    for future in as_completed(futures):\n        url = futures[future]\n        try:\n            data = future.result()\n        except Exception as e:\n            print(f'{url} failed: {e}')\n\n# Process pool (CPU):\nwith ProcessPoolExecutor() as executor:\n    results = list(executor.map(heavy_compute, nums))"
+            }
+          ]
+        },
+        {
+          "title": "Metaclasses & Advanced OOP",
+          "icon": "🔬",
+          "concepts": [
+            {
+              "name": "Metaclasses, Descriptors & Context Managers",
+              "explanation": "METACLASS — class of a class (controls class creation):\nclass SingletonMeta(type):\n    _instances = {}\n\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instances:\n            cls._instances[cls] = super().__call__(*args, **kwargs)\n        return cls._instances[cls]\n\nclass Database(metaclass=SingletonMeta):\n    def __init__(self, url):\n        self.url = url\n\nd1 = Database('postgres://localhost/db')\nd2 = Database('different_url')\nprint(d1 is d2)   # True — same object!\n\nDESCRIPTOR — control attribute access:\nclass Validated:\n    def __set_name__(self, owner, name):\n        self.name = f'_v_{name}'\n\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name, None)\n\n    def __set__(self, obj, value):\n        if not isinstance(value, (int, float)) or value < 0:\n            raise ValueError(f'{self.name} must be non-negative number')\n        setattr(obj, self.name, value)\n\nclass Product:\n    price = Validated()\n    quantity = Validated()\n\np = Product()\np.price = 99.9    # OK\np.price = -10     # ValueError!\n\nCONTEXT MANAGER:\nclass DatabaseConnection:\n    def __init__(self, url):\n        self.url = url\n\n    def __enter__(self):\n        print(f'Connecting to {self.url}')\n        self.conn = connect(self.url)\n        return self.conn\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        self.conn.close()\n        print('Connection closed')\n        return False  # don't suppress exceptions\n\nwith DatabaseConnection('postgres://localhost') as conn:\n    conn.execute('SELECT * FROM users')"
+            },
+            {
+              "name": "Type Hints & Design Patterns",
+              "explanation": "TYPE HINTS (Python 3.5+):\nfrom typing import Optional, Union, List, Dict, Tuple, Any, Callable\n\ndef greet(name: str) -> str:\n    return f'Hello, {name}'\n\ndef process_scores(\n    scores: List[float],\n    threshold: float = 60.0,\n    callback: Optional[Callable[[str], None]] = None\n) -> Dict[str, Union[float, bool]]:\n    avg = sum(scores) / len(scores)\n    passed = avg >= threshold\n    if callback:\n        callback(f'Average: {avg:.1f}')\n    return {'average': avg, 'passed': passed}\n\n# Python 3.10+ simplified:\ndef handle(value: int | str | None) -> str:\n    match value:\n        case None:  return 'empty'\n        case int(): return f'integer: {value}'\n        case str(): return f'string: {value}'\n\nDataclasses:\nfrom dataclasses import dataclass, field\nfrom typing import List\n\n@dataclass\nclass Student:\n    name: str\n    age: int\n    gpa: float = 0.0\n    courses: List[str] = field(default_factory=list)\n\n    def __post_init__(self):\n        if self.gpa < 0 or self.gpa > 10:\n            raise ValueError('GPA must be 0-10')\n\ns = Student('Ravi', 20, 9.1, ['Math', 'CS'])\nprint(s)  # Student(name='Ravi', age=20, gpa=9.1, courses=['Math','CS'])\n\n# Dataclass auto-generates __init__, __repr__, __eq__"
+            }
+          ]
+        },
+        {
+          "title": "Networking & Web Services",
+          "icon": "🌐",
+          "concepts": [
+            {
+              "name": "HTTP Requests with requests & aiohttp",
+              "explanation": "Connecting to APIs is a core Python skill.\n\n# Synchronous (requests):\nimport requests\nresp = requests.get('https://api.github.com/users/python')\ndata = resp.json()\nprint(data['name'])  # 'Python'\n\n# POST request:\nrequests.post('https://httpbin.org/post', json={'key': 'value'})\n\n# Asynchronous (aiohttp):\nimport aiohttp\nimport asyncio\nasync def fetch():\n    async with aiohttp.ClientSession() as session:\n        async with session.get('https://python.org') as r:\n            return await r.text()"
+            },
+            {
+              "name": "Building Web APIs with FastAPI",
+              "explanation": "FastAPI is the modern standard for high-performance Python APIs.\n\nfrom fastapi import FastAPI\napp = FastAPI()\n\n@app.get('/')\ndef read_root():\n    return {'Hello': 'World'}\n\n@app.get('/items/{item_id}')\ndef read_item(item_id: int):\n    return {'item_id': item_id}\n\n# Run with: uvicorn main:app --reload"
+            }
+          ]
+        },
+        {
+          "title": "Python Security & Best Practices",
+          "icon": "🛡️",
+          "concepts": [
+            {
+              "name": "Security Fundamentals (SQLi, XSS, Secret Management)",
+              "explanation": "Writing secure Python code is critical.\n\n# ❌ BAD: SQL Injection vulnerable\ncursor.execute(f'SELECT * FROM users WHERE name = \"{user_input}\"')\n\n# ✅ GOOD: Parameterized query\ncursor.execute('SELECT * FROM users WHERE name = %s', (user_input,))\n\n# Environment variables for secrets:\nimport os\ndb_pass = os.getenv('DB_PASSWORD')  # Never hardcode secrets!\n\n# Hashing passwords:\nimport bcrypt\npwd = b'secret'\nsalt = bcrypt.gensalt()\nhash = bcrypt.hashpw(pwd, salt)"
+            },
+            {
+              "name": "PEP 8 & Clean Code Principles",
+              "explanation": "Follow PEP 8 for readability.\n\n• Indentation: 4 spaces\n• Variable names: snake_case\n• Class names: PascalCase\n• Line length: 79 characters\n• Docstrings: Use triple quotes \"\"\"doc\"\"\"\n\nTools:\n• Black: Deterministic code formatter\n• Flake8/Pylint: Linting\n• MyPy: Static type checking"
+            }
+          ]
+        },
+        {
+          "title": "Cloud & DevOps with Python",
+          "icon": "☁️",
+          "concepts": [
+            {
+              "name": "Dockerizing Python Applications",
+              "explanation": "Containerize your app for consistent deployment.\n\n# Dockerfile example:\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]"
+            },
+            {
+              "name": "AWS SDK (Boto3) Basics",
+              "explanation": "Interacting with cloud services like S3.\n\nimport boto3\ns3 = boto3.client('s3')\ns3.upload_file('local.txt', 'my-bucket', 'remote.txt')\n\n# List buckets:\nresp = s3.list_buckets()\nfor b in resp['Buckets']:\n    print(b['Name'])"
+            }
+          ]
+        }
+      ]
+    },
+    "413": {
+      "sections": [
+        {
+          "title": "Introduction to Java",
+          "icon": "☕",
+          "concepts": [
+            {
+              "name": "What is Java",
+              "explanation": "Java is a high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. It follows the principle of 'Write Once, Run Anywhere' (WORA), meaning compiled Java code runs on all platforms that support Java without recompilation. Java is strongly typed, robust, secure, and portable."
+            },
+            {
+              "name": "History of Java",
+              "explanation": "Java was created by James Gosling at Sun Microsystems and released in 1995. It was originally designed for interactive television. The language evolved through versions: Java 1.0 (1996), Java 5 (generics, 2004), Java 8 (lambda expressions, 2014), Java 11 (LTS, 2018), Java 17 (LTS, 2021), and Java 21 (LTS, 2023). Oracle acquired Sun Microsystems in 2010 and now maintains Java."
+            },
+            {
+              "name": "Features of Java",
+              "explanation": "Java has 11 core features:\n1. Simple – Easy to learn, familiar C/C++ syntax\n2. Object-Oriented – Everything is an object, supports OOP principles\n3. Platform Independent – Bytecode runs on any JVM\n4. Secure – No explicit pointers, bytecode verifier, security manager\n5. Robust – Strong memory management, exception handling\n6. Multithreaded – Built-in thread support\n7. Architecture Neutral – .class files run on any architecture\n8. Portable – Same data types across platforms\n9. High Performance – JIT compiler optimizes execution\n10. Distributed – Supports RMI, sockets, URLs\n11. Dynamic – Loads classes dynamically at runtime"
+            },
+            {
+              "name": "Java Architecture (JVM, JRE, JDK)",
+              "explanation": "JDK (Java Development Kit): Complete toolkit for developers — includes JRE + compiler (javac) + debugger + tools. Used to write and compile Java programs.\n\nJRE (Java Runtime Environment): Runtime platform — includes JVM + core libraries. Used to run Java programs without developing.\n\nJVM (Java Virtual Machine): The engine that executes Java bytecode. Performs class loading, bytecode verification, memory management (Heap, Stack, Method Area), and garbage collection. JVM is platform-specific but bytecode is platform-independent."
+            },
+            {
+              "name": "Java Program Structure",
+              "explanation": "Every Java program has this structure:\n\npublic class MyClass {        // Class declaration\n    public static void main(String[] args) {  // Entry point\n        // Your code here\n    }\n}\n\nRules: File name must match the public class name. Every application needs exactly one main() method. Statements end with semicolons. Curly braces define code blocks."
+            },
+            {
+              "name": "Compilation and Execution Process",
+              "explanation": "Java uses a 2-step process:\n\n1. Compilation: javac Hello.java → produces Hello.class (bytecode)\n2. Execution: java Hello → JVM loads Hello.class, interprets/JIT-compiles to native machine code\n\nSource Code (.java) → [javac compiler] → Bytecode (.class) → [JVM] → Machine Code → Output\n\nThe JIT (Just-In-Time) compiler optimizes hot code paths during execution for high performance."
+            }
+          ]
+        },
+        {
+          "title": "Java Setup & Environment",
+          "icon": "⚙️",
+          "concepts": [
+            {
+              "name": "Installing JDK",
+              "explanation": "Steps to install JDK:\n1. Visit https://www.oracle.com/java/technologies/downloads/ or use OpenJDK\n2. Download the installer for your OS (Windows/macOS/Linux)\n3. Run the installer with default settings\n4. Verify: open terminal and run 'java -version' and 'javac -version'\n\nRecommended: Use JDK 17 or 21 (Long Term Support versions) for new projects."
+            },
+            {
+              "name": "Setting Environment Variables",
+              "explanation": "Windows Setup:\n1. Find JDK path: C:\\Program Files\\Java\\jdk-17\n2. Open System Properties → Advanced → Environment Variables\n3. Add JAVA_HOME = C:\\Program Files\\Java\\jdk-17\n4. Append to PATH: %JAVA_HOME%\\bin\n\nVerify in terminal:\n> echo %JAVA_HOME%\n> java -version\n> javac -version\n\nLinux/macOS: Add to ~/.bashrc or ~/.zshrc:\nexport JAVA_HOME=/usr/lib/jvm/java-17\nexport PATH=$PATH:$JAVA_HOME/bin"
+            },
+            {
+              "name": "Running Java Programs",
+              "explanation": "Command Line:\n1. Create Hello.java with your code\n2. Compile: javac Hello.java\n3. Run: java Hello\n\nWith packages:\njavac com/example/Hello.java\njava com.example.Hello\n\nWith classpath:\njavac -cp . Hello.java\njava -cp . Hello\n\nModern: Java 11+ supports running single-file programs directly:\njava Hello.java (no compilation step needed)"
+            },
+            {
+              "name": "Using IDEs (VS Code / IntelliJ / Eclipse)",
+              "explanation": "IntelliJ IDEA (Recommended):\n- Download from jetbrains.com/idea\n- Community Edition is free\n- Auto-detects JDK, provides smart completion, refactoring, debugger\n\nVS Code:\n- Install 'Extension Pack for Java' from Microsoft\n- Supports Maven, Gradle, debugging\n- Lightweight, good for beginners\n\nEclipse:\n- Download Eclipse IDE for Java Developers\n- Classic enterprise IDE\n- Powerful plugin ecosystem\n\nBest practice: Use IntelliJ for professional development, VS Code for quick scripts."
+            }
+          ]
+        },
+        {
+          "title": "Basic Syntax",
+          "icon": "📝",
+          "concepts": [
+            {
+              "name": "Java Program Structure",
+              "explanation": "A Java program is organized into packages, classes, and methods:\n\npackage com.example;      // Optional: organize into packages\nimport java.util.Scanner; // Import external classes\n\npublic class MyProgram {  // Public class (matches filename)\n    // Fields (class-level variables)\n    int count = 0;\n    \n    // Methods\n    public void greet() {\n        System.out.println(\"Hello!\");\n    }\n    \n    // Main entry point\n    public static void main(String[] args) {\n        MyProgram p = new MyProgram();\n        p.greet();\n    }\n}"
+            },
+            {
+              "name": "Main Method",
+              "explanation": "The main() method is the entry point of every Java application:\n\npublic static void main(String[] args)\n\nBreaking it down:\n• public – accessible from anywhere (JVM calls it)\n• static – belongs to class, not an instance (no object needed)\n• void – returns nothing\n• main – the specific name the JVM looks for\n• String[] args – command-line arguments array\n\nExample with args:\npublic static void main(String[] args) {\n    System.out.println(\"Args: \" + args.length);\n    for (String arg : args) {\n        System.out.println(arg);\n    }\n}"
+            },
+            {
+              "name": "Comments in Java",
+              "explanation": "Java supports 3 types of comments:\n\n1. Single-line comment:\n// This is a single-line comment\nint x = 5; // inline comment\n\n2. Multi-line comment:\n/* This is a \n   multi-line comment */\n\n3. Javadoc comment (for documentation):\n/**\n * This method calculates the sum.\n * @param a first number\n * @param b second number\n * @return the sum of a and b\n */\npublic int sum(int a, int b) {\n    return a + b;\n}\n\nBest practice: Use comments to explain WHY, not WHAT. Code should be self-documenting."
+            },
+            {
+              "name": "Print Statements (System.out.println)",
+              "explanation": "Java provides several print methods:\n\n1. println() – prints with newline:\nSystem.out.println(\"Hello, World!\");\nSystem.out.println(42);\nSystem.out.println(3.14);\n\n2. print() – prints WITHOUT newline:\nSystem.out.print(\"Hello \");\nSystem.out.print(\"World\"); // Output: Hello World\n\n3. printf() – formatted output:\nSystem.out.printf(\"Name: %s, Age: %d, Score: %.2f%n\", \"Alice\", 25, 98.5);\n\nFormat specifiers: %s (String), %d (int), %f (float), %c (char), %b (boolean), %n (newline)\n\n4. String.format() – create formatted strings:\nString msg = String.format(\"Hello, %s!\", \"World\");"
+            }
+          ]
+        },
+        {
+          "title": "Variables",
+          "icon": "📦",
+          "concepts": [
+            {
+              "name": "What are Variables",
+              "explanation": "A variable is a named memory location that stores data. In Java, every variable has:\n• A data type (what kind of data it holds)\n• A name (identifier)\n• A value (the actual data)\n• A scope (where in code it's accessible)\n\nJava is statically typed — the type of a variable is fixed at compile time and cannot change. This prevents many runtime errors.\n\nExample: int age = 25;\nHere 'int' is the type, 'age' is the name, and '25' is the value stored in memory."
+            },
+            {
+              "name": "Declaring Variables",
+              "explanation": "Variable declaration syntax: type variableName;\n\nSimple declaration:\nint count;\ndouble salary;\nString name;\nboolean isActive;\n\nDeclaration with initialization:\nint count = 0;\ndouble salary = 75000.50;\nString name = \"Alice\";\nboolean isActive = true;\n\nMultiple declarations:\nint x = 1, y = 2, z = 3;\n\nNaming rules:\n• Must start with letter, $ or _\n• Cannot use Java keywords (int, class, if, etc.)\n• Case-sensitive (age ≠ Age)\n• Convention: camelCase (myVariableName)"
+            },
+            {
+              "name": "Variable Initialization",
+              "explanation": "Initialization assigns an initial value to a variable:\n\nDirect initialization:\nint score = 100;\n\nLater initialization:\nint score;\nscore = 100; // initialized later\n\nImportant rules:\n• Local variables MUST be initialized before use (compiler error)\n• Instance variables get default values: int→0, double→0.0, boolean→false, String→null\n• final variables (constants) can only be assigned once:\n  final double PI = 3.14159;\n\nExample:\npublic void calculate() {\n    int result; // declared but not initialized\n    result = 42; // initialized before use\n    System.out.println(result); // OK\n}"
+            },
+            {
+              "name": "Variable Scope",
+              "explanation": "Scope defines where a variable is accessible:\n\n1. Local Variables – inside a method/block:\nvoid method() {\n    int local = 10; // only accessible inside method\n}\n\n2. Instance Variables – inside a class, outside methods:\npublic class Car {\n    String brand; // accessible throughout the class\n}\n\n3. Class/Static Variables – shared across all instances:\npublic class Counter {\n    static int count = 0; // shared by all Counter objects\n}\n\n4. Block Scope:\nif (true) {\n    int x = 5; // only accessible inside this if block\n}\n// x is NOT accessible here\n\nBest practice: Limit scope to the smallest block needed. Declare variables as close to their usage as possible."
+            }
+          ]
+        },
+        {
+          "title": "Data Types",
+          "icon": "🗂️",
+          "concepts": [
+            {
+              "name": "Primitive Data Types – int",
+              "explanation": "int stores whole numbers (integers).\n\nSize: 32-bit signed integer\nRange: -2,147,483,648 to 2,147,483,647 (about ±2.1 billion)\nDefault value: 0\n\nExamples:\nint age = 25;\nint population = 1_000_000; // underscores for readability (Java 7+)\nint negative = -500;\nint maxVal = Integer.MAX_VALUE; // 2147483647\nint minVal = Integer.MIN_VALUE; // -2147483648\n\nOperations:\nint sum = 10 + 20;     // 30\nint diff = 100 - 45;   // 55\nint product = 6 * 7;   // 42\nint quotient = 17 / 5; // 3 (integer division truncates)\nint remainder = 17 % 5;// 2 (modulus)"
+            },
+            {
+              "name": "Primitive Data Types – float & double",
+              "explanation": "For decimal (floating-point) numbers:\n\nfloat:\n• Size: 32-bit IEEE 754\n• Precision: ~6-7 decimal digits\n• Suffix 'f' required\nfloat price = 9.99f;\nfloat pi = 3.14159f;\n\ndouble (preferred):\n• Size: 64-bit IEEE 754\n• Precision: ~15-16 decimal digits\n• Default for decimal literals\ndouble precise = 3.141592653589793;\ndouble salary = 75_000.50;\n\nImportant: Never use float/double for money! Use BigDecimal:\nBigDecimal amount = new BigDecimal(\"9.99\");\n\nPrecision issue example:\ndouble result = 0.1 + 0.2; // 0.30000000000000004 (not 0.3!)"
+            },
+            {
+              "name": "Primitive Data Types – char & boolean",
+              "explanation": "char – single character:\n• Size: 16-bit Unicode (UTF-16)\n• Range: 0 to 65,535\n• Use single quotes\nchar letter = 'A';\nchar digit = '5';\nchar newline = '\\n'; // escape character\nchar unicode = '\\u0041'; // 'A' in Unicode\n\n// char is numeric — arithmetic works:\nchar ch = 'A';\nSystem.out.println(ch + 1); // prints 66 (not 'B')\nSystem.out.println((char)(ch + 1)); // prints 'B'\n\nboolean – true/false only:\n• Size: 1 bit (stored as int internally)\nboolean isJavaFun = true;\nboolean isHard = false;\nboolean result = (5 > 3); // true\n\n// Used in conditionals:\nif (isJavaFun) {\n    System.out.println(\"Yes, Java is fun!\");\n}"
+            },
+            {
+              "name": "Non-Primitive – String, Arrays, Objects",
+              "explanation": "String:\n• Sequence of characters, immutable object\nString name = \"Alice\";\nString greeting = \"Hello, \" + name; // concatenation\nint len = name.length();             // 5\nString upper = name.toUpperCase();   // \"ALICE\"\nboolean eq = name.equals(\"Alice\");   // true (use equals, not ==)\n\nArrays:\n• Fixed-size collection of same-type elements\nint[] numbers = {1, 2, 3, 4, 5};\nString[] names = new String[3];\nnames[0] = \"Alice\";\nSystem.out.println(numbers.length); // 5\n\nObjects:\n• Instances of classes, stored in heap memory\nScanner sc = new Scanner(System.in);\nArrayList<String> list = new ArrayList<>();\nlist.add(\"Java\");\n\nKey difference: Primitive variables store values directly. Reference variables store the memory address of the object."
+            }
+          ]
+        },
+        {
+          "title": "Operators",
+          "icon": "🔧",
+          "concepts": [
+            {
+              "name": "Arithmetic Operators",
+              "explanation": "Used for mathematical calculations:\n\nint a = 10, b = 3;\n\n+ Addition:       a + b  = 13\n- Subtraction:    a - b  = 7\n* Multiplication: a * b  = 30\n/ Division:       a / b  = 3  (integer division!)\n% Modulus:        a % b  = 1  (remainder)\n\nFloat division:\ndouble result = 10.0 / 3; // 3.3333... (use double for precise division)\n\nString concatenation with +:\nString s = \"Hello\" + \" \" + \"World\"; // \"Hello World\"\nString mixed = \"Age: \" + 25;        // \"Age: 25\" (int auto-converted)\n\nOrder of precedence (BODMAS): *, /, % before +, -\nint x = 2 + 3 * 4; // 14, not 20\nint y = (2 + 3) * 4; // 20"
+            },
+            {
+              "name": "Assignment Operators",
+              "explanation": "Assign values to variables:\n\n= Basic assignment:  int x = 10;\n+= Add and assign:   x += 5;  // x = x + 5  → 15\n-= Subtract:         x -= 3;  // x = x - 3  → 12\n*= Multiply:         x *= 2;  // x = x * 2  → 24\n/= Divide:           x /= 4;  // x = x / 4  → 6\n%= Modulus:          x %= 4;  // x = x % 4  → 2\n\nExample:\nint score = 100;\nscore += 50;  // score is now 150\nscore -= 20;  // score is now 130\nscore *= 2;   // score is now 260\n\nCompound operators are a shorthand and are slightly more efficient than writing x = x + 5."
+            },
+            {
+              "name": "Comparison Operators",
+              "explanation": "Compare two values — always return boolean (true/false):\n\nint a = 10, b = 20;\n\n== Equal to:            a == b  → false\n!= Not equal to:        a != b  → true\n>  Greater than:        a > b   → false\n<  Less than:           a < b   → true\n>= Greater or equal:    a >= 10 → true\n<= Less or equal:       b <= 20 → true\n\nWARNING — == for objects:\nString s1 = new String(\"hello\");\nString s2 = new String(\"hello\");\ns1 == s2;      // FALSE (compares memory addresses)\ns1.equals(s2); // TRUE  (compares content)\n\nAlways use .equals() for String and object comparison!"
+            },
+            {
+              "name": "Logical Operators",
+              "explanation": "Combine multiple boolean conditions:\n\n&& AND: both conditions must be true\n|| OR:  at least one condition must be true\n!  NOT: inverts the boolean\n\nExamples:\nint age = 25;\nboolean hasLicense = true;\n\n// Both must be true:\nif (age >= 18 && hasLicense) {\n    System.out.println(\"Can drive!\");\n}\n\n// At least one true:\nif (age < 13 || age > 65) {\n    System.out.println(\"Special pricing\");\n}\n\n// NOT:\nif (!hasLicense) {\n    System.out.println(\"Get a license first!\");\n}\n\nShort-circuit evaluation:\n• && stops if first is false (no need to evaluate right side)\n• || stops if first is true\nif (obj != null && obj.getValue() > 0) // Safe: won't call getValue() if obj is null"
+            },
+            {
+              "name": "Unary Operators",
+              "explanation": "Operate on a single operand:\n\n+  Unary plus (rarely used): +5\n-  Unary minus (negate):     -5\n++ Increment (add 1)\n-- Decrement (subtract 1)\n!  Logical NOT\n\nPre-increment vs Post-increment:\nint a = 5;\n\nint b = ++a; // Pre: a becomes 6 FIRST, then b = 6\nint c = a++; // Post: c = 6 (current a), then a becomes 7\n\nSystem.out.println(a); // 7\nSystem.out.println(b); // 6\nSystem.out.println(c); // 6\n\nIn loops:\nfor (int i = 0; i < 5; i++) { // i++ is most common\n    System.out.println(i);\n}\n\nBest practice: Avoid complex expressions with ++ to prevent confusion:\nresult = a++ + ++b; // Confusing — break it into steps!"
+            },
+            {
+              "name": "Ternary Operator",
+              "explanation": "The ternary operator is a concise if-else shorthand:\n\nSyntax: condition ? valueIfTrue : valueIfFalse\n\nExample:\nint age = 20;\nString status = (age >= 18) ? \"Adult\" : \"Minor\";\nSystem.out.println(status); // \"Adult\"\n\n// Equivalent if-else:\nString status;\nif (age >= 18) {\n    status = \"Adult\";\n} else {\n    status = \"Minor\";\n}\n\nMore examples:\nint max = (a > b) ? a : b;  // maximum of two numbers\nint abs = (x < 0) ? -x : x; // absolute value\nString grade = (score >= 90) ? \"A\" : (score >= 80) ? \"B\" : \"C\"; // nested (avoid deep nesting)\n\nBest use: Simple, readable expressions. Avoid nesting more than 2 levels deep — use if-else instead for clarity."
+            }
+          ]
+        }
+      ]
+    },
+    "414": {
+      "sections": [
+        {
+          "title": "Advanced OOP Concepts",
+          "icon": "🏗️",
+          "concepts": [
+            {
+              "name": "Constructor Types (Default & Parameterized)",
+              "explanation": "A constructor is a special method that runs when an object is created. It has the same name as the class and no return type.\n\nDefault Constructor (no parameters):\npublic class Student {\n    String name;\n    int age;\n\n    // Default constructor\n    public Student() {\n        this.name = \"Unknown\";\n        this.age = 0;\n    }\n}\n// Usage:\nStudent s = new Student(); // calls default constructor\n\nParameterized Constructor (with parameters):\npublic class Student {\n    String name;\n    int age;\n\n    // Parameterized constructor\n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n}\n// Usage:\nStudent s = new Student(\"Ravi\", 20);\n\nIf you define any constructor, Java does NOT auto-create the default one."
+            },
+            {
+              "name": "Constructor Overloading",
+              "explanation": "Constructor overloading means having multiple constructors with different parameter lists. Java chooses which to call based on arguments.\n\nExample:\npublic class Box {\n    double length, width, height;\n\n    // No argument\n    public Box() {\n        length = width = height = 1.0;\n    }\n\n    // One argument (cube)\n    public Box(double side) {\n        length = width = height = side;\n    }\n\n    // Three arguments\n    public Box(double l, double w, double h) {\n        length = l; width = w; height = h;\n    }\n\n    double volume() { return length * width * height; }\n}\n\n// Usage:\nBox b1 = new Box();          // 1x1x1 = 1.0\nBox b2 = new Box(4.0);       // 4x4x4 = 64.0\nBox b3 = new Box(2, 3, 5);   // 2x3x5 = 30.0"
+            },
+            {
+              "name": "this keyword",
+              "explanation": "this refers to the current object instance. Used to:\n1. Distinguish between instance variable and parameter with same name\n2. Call another constructor from the same class (constructor chaining)\n3. Pass current object as argument\n\nExample 1 — Resolve naming conflict:\npublic class Person {\n    String name;\n    int age;\n\n    public Person(String name, int age) {\n        this.name = name;  // this.name = field, name = parameter\n        this.age  = age;\n    }\n}\n\nExample 2 — Constructor chaining:\npublic class Person {\n    String name;\n    int age;\n    String city;\n\n    public Person(String name) {\n        this(name, 0, \"Unknown\"); // calls 3-param constructor\n    }\n\n    public Person(String name, int age, String city) {\n        this.name = name;\n        this.age  = age;\n        this.city = city;\n    }\n}\n// this() call must be FIRST statement in the constructor."
+            },
+            {
+              "name": "super keyword",
+              "explanation": "super refers to the parent (superclass) object. Used to:\n1. Access parent class fields or methods\n2. Call parent constructor\n\nExample — Calling parent constructor:\nclass Animal {\n    String name;\n    public Animal(String name) {\n        this.name = name;\n        System.out.println(\"Animal created: \" + name);\n    }\n    public void makeSound() {\n        System.out.println(name + \" makes a sound\");\n    }\n}\n\nclass Dog extends Animal {\n    String breed;\n\n    public Dog(String name, String breed) {\n        super(name);      // calls Animal(String name)\n        this.breed = breed;\n    }\n\n    public void makeSound() {\n        super.makeSound();        // call parent method\n        System.out.println(name + \" barks: Woof!\");\n    }\n}\n\nDog d = new Dog(\"Buddy\", \"Labrador\");\nd.makeSound();\n// Output: Animal created: Buddy\n//         Buddy makes a sound\n//         Buddy barks: Woof!\n\nsuper() must be the FIRST statement in a subclass constructor."
+            },
+            {
+              "name": "Method Overriding & Runtime Polymorphism",
+              "explanation": "Method Overriding: A subclass provides its own implementation of a method defined in the parent class.\n\nRules:\n• Same method name, same parameters, same return type\n• Use @Override annotation (optional but recommended)\n• Access modifier cannot be more restrictive than parent\n\nExample:\nclass Shape {\n    public double area() {\n        return 0;\n    }\n    public void display() {\n        System.out.println(\"Area = \" + area());\n    }\n}\n\nclass Circle extends Shape {\n    double radius;\n    public Circle(double r) { radius = r; }\n\n    @Override\n    public double area() {\n        return Math.PI * radius * radius; // override parent\n    }\n}\n\nclass Rectangle extends Shape {\n    double w, h;\n    public Rectangle(double w, double h) { this.w=w; this.h=h; }\n\n    @Override\n    public double area() { return w * h; }\n}\n\n// Runtime Polymorphism — Dynamic Method Dispatch:\nShape s1 = new Circle(5);      // parent ref, child object\nShape s2 = new Rectangle(4,6);\n\ns1.display(); // calls Circle.area()    → 78.54\ns2.display(); // calls Rectangle.area() → 24.0\n// Java decides which area() to call at RUNTIME based on actual object type."
+            },
+            {
+              "name": "Abstract Classes",
+              "explanation": "An abstract class cannot be instantiated directly. It can have both abstract methods (no body) and concrete methods (with body). Used as a common base template.\n\nSyntax:\nabstract class Vehicle {\n    String brand;        // regular field\n\n    public Vehicle(String brand) {\n        this.brand = brand;\n    }\n\n    // Abstract method — subclass MUST implement this\n    public abstract double fuelEfficiency();\n\n    // Concrete method — inherited as is\n    public void displayInfo() {\n        System.out.println(brand + \" efficiency: \" + fuelEfficiency() + \" km/L\");\n    }\n}\n\nclass Car extends Vehicle {\n    double kmPerLitre;\n    public Car(String brand, double kpl) {\n        super(brand); this.kmPerLitre = kpl;\n    }\n\n    @Override\n    public double fuelEfficiency() { return kmPerLitre; }\n}\n\nVehicle v = new Car(\"Toyota\", 18.5);\nv.displayInfo(); // Toyota efficiency: 18.5 km/L\n\nKey points:\n• abstract class can have constructor (called via super())\n• Can have both abstract and non-abstract methods\n• Subclass MUST implement all abstract methods (or be abstract itself)\n• Cannot instantiate: new Vehicle() → compile error"
+            },
+            {
+              "name": "Interfaces & Multiple Inheritance",
+              "explanation": "An interface is a 100% abstract contract — it defines what a class must do, not how.\n\nSyntax:\ninterface Flyable {\n    void fly();    // implicitly public abstract\n    default void land() {\n        System.out.println(\"Landing...\"); // default method (Java 8+)\n    }\n}\n\ninterface Swimmable {\n    void swim();\n}\n\n// Implement multiple interfaces — Multiple Inheritance of type:\nclass Duck implements Flyable, Swimmable {\n    @Override\n    public void fly()  { System.out.println(\"Duck is flying\"); }\n    @Override\n    public void swim() { System.out.println(\"Duck is swimming\"); }\n}\n\nDuck d = new Duck();\nd.fly();   // Duck is flying\nd.swim();  // Duck is swimming\nd.land();  // Landing...\n\n// Interface as type:\nFlyable f = new Duck();  // reference to interface\nf.fly();\n\nAbstract Class vs Interface:\n• Abstract class: partial implementation, 'is-a' relationship\n• Interface: pure contract, 'can-do' relationship\n• A class can extend only 1 class but implement MANY interfaces"
+            }
+          ]
+        },
+        {
+          "title": "Access Modifiers & Encapsulation",
+          "icon": "🔒",
+          "concepts": [
+            {
+              "name": "Access Modifiers (public, private, protected, default)",
+              "explanation": "Access modifiers control the visibility of classes, variables, and methods.\n\nModifier    | Same Class | Same Package | Subclass | Other Package\npublic      |    YES     |     YES      |   YES    |     YES\nprotected   |    YES     |     YES      |   YES    |      NO\ndefault     |    YES     |     YES      |    NO    |      NO\nprivate     |    YES     |      NO      |    NO    |      NO\n\nExamples:\npublic class Bank {            // accessible everywhere\n    public String name;        // anyone can read/write\n    protected double reserve;  // subclasses + same package\n    String code;               // default — same package only\n    private String secretKey;  // this class only\n\n    public String getKey() { return secretKey; }  // controlled access\n}\n\nBest practices:\n• Fields → always private (encapsulation)\n• Methods → public if part of API, private if internal helper\n• Keep least visibility needed: private > default > protected > public"
+            },
+            {
+              "name": "Getter and Setter Methods",
+              "explanation": "Since fields should be private, getters and setters provide controlled read/write access.\n\nGetter — read the value:\npublic String getName() { return name; }\n\nSetter — write with validation:\npublic void setAge(int age) {\n    if (age >= 0 && age <= 120) {\n        this.age = age;\n    } else {\n        System.out.println(\"Invalid age: \" + age);\n    }\n}\n\nFull Example:\npublic class Student {\n    private String name;\n    private double gpa;\n\n    // Getter\n    public String getName() { return name; }\n    public double getGpa()  { return gpa; }\n\n    // Setter with validation\n    public void setName(String name) {\n        if (name != null && !name.isBlank()) this.name = name;\n    }\n    public void setGpa(double gpa) {\n        if (gpa >= 0.0 && gpa <= 10.0) this.gpa = gpa;\n    }\n}\n\nStudent s = new Student();\ns.setName(\"Priya\");\ns.setGpa(9.1);\nSystem.out.println(s.getName() + \" GPA: \" + s.getGpa());\n// Priya GPA: 9.1"
+            },
+            {
+              "name": "Encapsulation & Data Hiding",
+              "explanation": "Encapsulation = binding data (fields) and methods that operate on the data into a single unit (class), and restricting external access to internal details.\n\nFormula: Encapsulation = Data + Methods + Access Control\n\nBenefits:\n1. Data integrity — validate before setting\n2. Security — hide sensitive internal state\n3. Flexibility — change internals without breaking users\n4. Maintainability — changes isolated to one class\n\nFull Example:\npublic class BankAccount {\n    private double balance;       // hidden\n    private String accountId;    // hidden\n\n    public BankAccount(String id, double initial) {\n        this.accountId = id;\n        this.balance   = (initial >= 0) ? initial : 0;\n    }\n\n    // Read-only access to balance\n    public double getBalance() { return balance; }\n\n    // Controlled operations\n    public void deposit(double amount) {\n        if (amount > 0) balance += amount;\n    }\n\n    public boolean withdraw(double amount) {\n        if (amount > 0 && amount <= balance) {\n            balance -= amount;\n            return true;  // success\n        }\n        return false;  // insufficient funds\n    }\n}\n\nBankAccount acc = new BankAccount(\"12345\", 10000);\nacc.deposit(5000);\nacc.withdraw(2000);\nSystem.out.println(acc.getBalance()); // 13000.0\n// Direct balance access not possible: acc.balance → compile error"
+            }
+          ]
+        },
+        {
+          "title": "Static & Final Keywords",
+          "icon": "🔧",
+          "concepts": [
+            {
+              "name": "static Variable & static Method",
+              "explanation": "static members belong to the CLASS, not to any individual object. All instances share one copy of static variables.\n\nStatic Variable — shared counter:\nclass Student {\n    String name;\n    static int totalStudents = 0;  // shared among ALL Students\n\n    public Student(String name) {\n        this.name = name;\n        totalStudents++;  // increments ONE shared variable\n    }\n\n    public static int getTotal() { return totalStudents; }\n}\n\nStudent s1 = new Student(\"Ravi\");\nStudent s2 = new Student(\"Priya\");\nStudent s3 = new Student(\"Kiran\");\nSystem.out.println(Student.getTotal()); // 3\n\nStatic Method — call without object:\nclass MathUtils {\n    public static int square(int n) { return n * n; }\n    public static double circleArea(double r) {\n        return Math.PI * r * r;\n    }\n}\nSystem.out.println(MathUtils.square(7));        // 49\nSystem.out.println(MathUtils.circleArea(5.0));  // 78.54\n\nRules for static methods:\n• Can access only static members (not instance fields)\n• Cannot use 'this' or 'super'\n• Called via ClassName.method() (no object needed)"
+            },
+            {
+              "name": "static Block",
+              "explanation": "A static block runs ONCE when the class is first loaded into memory, before any object is created or any static method is called. Used for one-time class initialization.\n\nSyntax:\nstatic {\n    // initialization code\n}\n\nExample:\nclass DatabaseConfig {\n    static String url;\n    static int port;\n    static boolean initialized;\n\n    // Static block — runs ONCE when class loads\n    static {\n        System.out.println(\"Loading DB configuration...\");\n        url = \"jdbc:postgresql://localhost\";\n        port = 5432;\n        initialized = true;\n        System.out.println(\"DB config loaded.\");\n    }\n\n    public static void connect() {\n        if (initialized) {\n            System.out.println(\"Connecting to \" + url + \":\" + port);\n        }\n    }\n}\n\n// Output when first class usage:\n// Loading DB configuration...\n// DB config loaded.\nDatabaseConfig.connect(); // Connecting to jdbc:postgresql://localhost:5432\n\nExecution order: static block → static methods → constructors"
+            },
+            {
+              "name": "final Variables, Methods & Classes",
+              "explanation": "final prevents change — applied to variables, methods, or classes.\n\n1. FINAL VARIABLE — value cannot change (constant):\npublic static final double PI    = 3.14159;\npublic static final int MAX_SIZE = 100;\npublic static final String APP   = \"JavaApp\";\n// PI = 4.0; → compile error!\n\nConvention: UPPER_SNAKE_CASE for constants.\n\n2. FINAL METHOD — cannot be overridden by subclass:\nclass BankAccount {\n    // Algorithm must not be changed by subclasses\n    public final void processTransaction(double amount) {\n        validate(amount);\n        execute(amount);\n        logTransaction(amount);\n    }\n    protected void validate(double amount) { ... }\n    protected void execute(double amount)  { ... }\n    protected void logTransaction(double amount) { ... }\n}\n// Subclass CANNOT override processTransaction()\n\n3. FINAL CLASS — cannot be extended (subclassed):\nfinal class ImmutablePoint {\n    private final int x, y;\n    public ImmutablePoint(int x, int y) { this.x=x; this.y=y; }\n    public int getX() { return x; }\n    public int getY() { return y; }\n}\n// class Point3D extends ImmutablePoint { } → compile error!\n\nJava's String, Integer, and all wrapper classes are final classes."
+            }
+          ]
+        },
+        {
+          "title": "Exception Handling (Advanced)",
+          "icon": "⚠️",
+          "concepts": [
+            {
+              "name": "Checked vs Unchecked Exceptions",
+              "explanation": "Exception Hierarchy:\nThrowable\n├── Error              (JVM-level: OutOfMemoryError — don't catch)\n└── Exception\n    ├── Checked         (must handle at compile time)\n    └── RuntimeException (Unchecked — detected at runtime)\n\nCHECKED Exceptions — compiler forces you to handle them:\n• IOException, SQLException, FileNotFoundException\n• Must use try-catch OR throws declaration\n\nExample (Checked):\npublic void readFile(String path) throws IOException {\n    BufferedReader reader = new BufferedReader(new FileReader(path));\n    String line;\n    while ((line = reader.readLine()) != null) {\n        System.out.println(line);\n    }\n    reader.close();\n}\n\nUNCHECKED (RuntimeException) — optional to handle:\n• NullPointerException — calling method on null object\n• ArrayIndexOutOfBoundsException — invalid array index\n• NumberFormatException — invalid string to number conversion\n• ArithmeticException — divide by zero\n• ClassCastException — invalid type cast\n\nExample (Unchecked):\nString s = null;\ns.length(); // NullPointerException at runtime\n\nint[] arr = {1, 2, 3};\narr[10]; // ArrayIndexOutOfBoundsException"
+            },
+            {
+              "name": "try-catch-finally & Multiple Catch Blocks",
+              "explanation": "try — wraps code that might throw exception\ncatch — handles a specific exception type\nfinally — ALWAYS executes (cleanup)\n\nMultiple Catch Blocks:\ntry {\n    String[] data = {\"10\", \"abc\", \"0\"};\n    int index = 5;                           // might throw ArrayIndexOutOfBoundsException\n    String raw  = data[index];\n    int value   = Integer.parseInt(raw);     // might throw NumberFormatException\n    int result  = 100 / value;               // might throw ArithmeticException\n    System.out.println(\"Result: \" + result);\n\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println(\"Index error: \" + e.getMessage());\n} catch (NumberFormatException e) {\n    System.out.println(\"Parse error: \" + e.getMessage());\n} catch (ArithmeticException e) {\n    System.out.println(\"Math error: \" + e.getMessage());\n} catch (Exception e) {\n    System.out.println(\"Unknown error: \" + e.getMessage());\n} finally {\n    System.out.println(\"Cleanup: always runs\");\n}\n\nRules:\n• Catch most specific exception FIRST, general last\n• finally always runs — even if exception occurs or return happens\n• Multi-catch (Java 7+): catch (IOException | SQLException e)"
+            },
+            {
+              "name": "Nested Try-Catch",
+              "explanation": "Try-catch blocks can be nested — inner handles specific cases, outer catches anything the inner misses.\n\nReal-world Example — Database + File:\npublic void saveDataToFile(String dbQuery, String filePath) {\n    try {\n        // Outer try: database operation\n        System.out.println(\"Connecting to database...\");\n        if (dbQuery == null) throw new IllegalArgumentException(\"Query is null\");\n\n        String data = executeQuery(dbQuery);\n\n        try {\n            // Inner try: file operation\n            FileWriter writer = new FileWriter(filePath);\n            writer.write(data);\n            writer.close();\n            System.out.println(\"Data saved successfully!\");\n        } catch (IOException e) {\n            System.out.println(\"File error: \" + e.getMessage());\n            // Don't rethrow — we still want outer to complete\n        }\n\n    } catch (IllegalArgumentException e) {\n        System.out.println(\"Invalid query: \" + e.getMessage());\n    } catch (Exception e) {\n        System.out.println(\"Database error: \" + e.getMessage());\n    } finally {\n        System.out.println(\"Connection closed\"); // always runs\n    }\n}"
+            },
+            {
+              "name": "throw, throws & Custom Exceptions",
+              "explanation": "throw — manually throw an exception:\nthrow new IllegalArgumentException(\"Age cannot be negative\");\nthrow new NullPointerException(\"Object is null\");\n\nthrows — declare that a method may throw checked exception:\npublic void connect(String url) throws IOException, SQLException {\n    // caller MUST handle these exceptions\n}\n\nCustom Exception:\n// Checked custom exception\nclass InsufficientFundsException extends Exception {\n    private double amount;\n    public InsufficientFundsException(double amount) {\n        super(\"Insufficient funds! Need: ₹\" + amount);\n        this.amount = amount;\n    }\n    public double getAmount() { return amount; }\n}\n\n// Unchecked custom exception\nclass InvalidAgeException extends RuntimeException {\n    public InvalidAgeException(int age) {\n        super(\"Age \" + age + \" is invalid. Must be 0-120.\");\n    }\n}\n\n// Usage:\npublic void setAge(int age) {\n    if (age < 0 || age > 120) {\n        throw new InvalidAgeException(age); // always throw, never return\n    }\n    this.age = age;\n}\n\npublic void withdraw(double amount) throws InsufficientFundsException {\n    if (amount > balance) throw new InsufficientFundsException(amount - balance);\n    balance -= amount;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Java Collections Framework",
+          "icon": "📦",
+          "concepts": [
+            {
+              "name": "List Interface – ArrayList & LinkedList",
+              "explanation": "List: ordered collection, allows duplicates, index-based access.\n\nArrayList — backed by dynamic array (fast read O(1), slow insert/delete in middle):\nimport java.util.*;\nList<String> list = new ArrayList<>();\nlist.add(\"Java\");            // append end\nlist.add(0, \"Python\");       // insert at index 0\nlist.get(1);                  // \"Java\" — O(1) access\nlist.remove(\"Python\");        // remove by value\nlist.size();                  // size\nlist.contains(\"Java\");        // true\nCollections.sort(list);       // sort alphabetically\n\nLinkedList — backed by doubly-linked list (fast insert/delete O(1), slow random access O(n)):\nLinkedList<Integer> ll = new LinkedList<>();\nll.add(10);\nll.addFirst(5);     // add at front\nll.addLast(20);     // add at end\nll.removeFirst();   // remove front\nll.offer(30);       // enqueue (for Queue usage)\nll.poll();          // dequeue (removes head)\nll.peek();          // look at head without removing\n\nWhen to use:\n• ArrayList → read-heavy, random access, most common choice\n• LinkedList → frequent insert/delete at start/end, queue operations\n\nVector: Thread-safe ArrayList (used in legacy code)."
+            },
+            {
+              "name": "Set Interface – HashSet, LinkedHashSet, TreeSet",
+              "explanation": "Set: NO duplicates allowed. Adding a duplicate does nothing.\n\nHashSet — no ordering, O(1) add/remove/contains:\nSet<String> set = new HashSet<>();\nset.add(\"Java\"); set.add(\"Python\"); set.add(\"Java\"); // duplicate ignored\nSystem.out.println(set); // [Python, Java] — any order\nset.contains(\"Java\");  // true\nset.remove(\"Python\");\nset.size();            // 1\n\nLinkedHashSet — insertion order preserved:\nSet<String> linked = new LinkedHashSet<>();\nlinked.add(\"C\"); linked.add(\"Java\"); linked.add(\"Python\");\nSystem.out.println(linked); // [C, Java, Python] — insertion order\n\nTreeSet — sorted (natural order), O(log n):\nSet<Integer> tree = new TreeSet<>();\ntree.add(5); tree.add(1); tree.add(9); tree.add(3);\nSystem.out.println(tree); // [1, 3, 5, 9] — always sorted\n\nTreeSet ts = (TreeSet<Integer>) new TreeSet<>(Arrays.asList(1,3,5,7,9));\nts.first();          // 1\nts.last();           // 9\nts.headSet(5);       // [1, 3] — less than 5\nts.tailSet(5);       // [5, 7, 9] — >= 5"
+            },
+            {
+              "name": "Map Interface – HashMap, LinkedHashMap, TreeMap",
+              "explanation": "Map: key-value pairs. Keys are unique. Values can duplicate.\n\nHashMap — no order, O(1) get/put:\nMap<String, Integer> scores = new HashMap<>();\nscores.put(\"Ravi\", 85);\nscores.put(\"Priya\", 92);\nscores.put(\"Ravi\", 90);   // duplicate key → overwrites!\nscores.get(\"Ravi\");        // 90\nscores.containsKey(\"Priya\"); // true\nscores.getOrDefault(\"Kiran\", 0); // 0 — safe get\n\n// Iterate entries:\nfor (Map.Entry<String, Integer> e : scores.entrySet()) {\n    System.out.println(e.getKey() + \" → \" + e.getValue());\n}\n\n// Functional iterate (Java 8+):\nscores.forEach((name, score) -> System.out.println(name + \": \" + score));\n\nLinkedHashMap — preserves insertion order:\nMap<String, String> capitals = new LinkedHashMap<>();\ncapitals.put(\"India\", \"New Delhi\");\ncapitals.put(\"USA\", \"Washington D.C.\");\n// iterates in put order\n\nTreeMap — sorted by key, O(log n):\nMap<String, Integer> sorted = new TreeMap<>(scores);\n// Keys in alphabetical order"
+            },
+            {
+              "name": "Iterators & Sorting – Comparable vs Comparator",
+              "explanation": "Iterator — safe way to traverse and remove from a collection:\nList<String> list = new ArrayList<>(Arrays.asList(\"A\",\"B\",\"C\",\"D\"));\nIterator<String> it = list.iterator();\nwhile (it.hasNext()) {\n    String s = it.next();\n    if (s.equals(\"B\")) it.remove(); // safe removal during iteration\n}\nSystem.out.println(list); // [A, C, D]\n\nComparable — natural ordering (inside the class):\nclass Employee implements Comparable<Employee> {\n    String name; int salary;\n\n    @Override\n    public int compareTo(Employee other) {\n        return Integer.compare(this.salary, other.salary); // sort by salary\n    }\n}\nList<Employee> emps = ...;\nCollections.sort(emps); // uses compareTo()\n\nComparator — external/custom ordering:\n// By name:\nemps.sort(Comparator.comparing(e -> e.name));\n\n// By salary descending:\nemps.sort(Comparator.comparingInt((Employee e) -> e.salary).reversed());\n\n// Chain multiple sorts:\nemps.sort(Comparator.comparingInt((Employee e) -> e.salary)\n                    .thenComparing(e -> e.name));\n\nComparable = natural order (one way, inside class)\nComparator = custom order (flexible, external, multiple ways)"
+            }
+          ]
+        },
+        {
+          "title": "Generics",
+          "icon": "🔬",
+          "concepts": [
+            {
+              "name": "Why Generics? Type Safety",
+              "explanation": "Generics allow classes and methods to work with ANY type while providing compile-time type checking.\n\nWithout generics (old, unsafe way):\nList list = new ArrayList();      // raw type\nlist.add(\"Hello\");\nlist.add(100);                    // can mix types!\nString s = (String) list.get(1); // ClassCastException at runtime!\n\nWith generics (type-safe):\nList<String> list = new ArrayList<>(); // parameterized type\nlist.add(\"Hello\");\n// list.add(100); → compile ERROR — Java catches it early!\nString s = list.get(0);              // no casting needed!\n\nCommon generic types:\nList<String>         → list of strings\nList<Integer>        → list of integers\nMap<String, Integer> → string keys, integer values\nMap<Integer, List<String>> → maps to list of strings\n\nType Parameters (standard conventions):\nT — Type (general)\nE — Element (in collections)\nK, V — Key, Value (in Maps)\nN — Number\nR — Return type"
+            },
+            {
+              "name": "Generic Classes & Generic Methods",
+              "explanation": "Generic Class — works with any type:\npublic class Box<T> {\n    private T value;\n\n    public Box(T value) { this.value = value; }\n    public T getValue()  { return value; }\n    public void setValue(T val) { this.value = val; }\n\n    @Override\n    public String toString() {\n        return \"Box[\" + value + \" (\" + value.getClass().getSimpleName() + \")]\"; \n    }\n}\n\n// Usage:\nBox<String>  strBox = new Box<>(\"Hello\");\nBox<Integer> intBox = new Box<>(42);\nBox<Double>  dblBox = new Box<>(3.14);\nSystem.out.println(strBox); // Box[Hello (String)]\nSystem.out.println(intBox); // Box[42 (Integer)]\n\nGeneric Method — works with any type:\npublic static <T> void swap(T[] arr, int i, int j) {\n    T temp = arr[i];\n    arr[i] = arr[j];\n    arr[j] = temp;\n}\n\npublic static <T extends Comparable<T>> T findMax(List<T> list) {\n    T max = list.get(0);\n    for (T item : list) {\n        if (item.compareTo(max) > 0) max = item;\n    }\n    return max;\n}\n\n// Usage:\nInteger[] nums = {3, 1, 4, 1, 5};\nswap(nums, 0, 4);\nSystem.out.println(findMax(Arrays.asList(10, 3, 7, 15, 8))); // 15"
+            },
+            {
+              "name": "Bounded Types",
+              "explanation": "Bounded types restrict which types can be used as the type parameter.\n\nUpper Bound (<T extends Type>) — T must be Type or a subclass:\npublic class NumberBox<T extends Number> {\n    private T value;\n    public NumberBox(T value) { this.value = value; }\n\n    public double doubled() {\n        return value.doubleValue() * 2; // works because T extends Number\n    }\n}\n\nNumberBox<Integer> ib = new NumberBox<>(10);    // ✔\nNumberBox<Double>  db = new NumberBox<>(3.14);   // ✔\n// NumberBox<String>  sb = new NumberBox<>(\"hi\"); // ✗ compile error\n\nSystem.out.println(ib.doubled()); // 20.0\nSystem.out.println(db.doubled()); // 6.28\n\nBounded method — only numbers:\npublic static <T extends Number & Comparable<T>> T min(T a, T b) {\n    return a.compareTo(b) <= 0 ? a : b;\n}\nSystem.out.println(min(10, 7));       // 7\nSystem.out.println(min(3.14, 2.71));  // 2.71\n\nWildcards:\nList<?> any          → list of any type (read-only)\nList<? extends Number> → list of Number or subtype (read)\nList<? super Integer>  → list of Integer or supertype (write)"
+            }
+          ]
+        },
+        {
+          "title": "File Handling",
+          "icon": "📁",
+          "concepts": [
+            {
+              "name": "File Class & File Operations",
+              "explanation": "The File class represents a file or directory path. It can check existence, create files, list directories.\n\nimport java.io.*;\n\nFile file = new File(\"data/students.txt\");\n\n// Check properties:\nfile.exists();       // true/false\nfile.isFile();       // true if it's a file\nfile.isDirectory();  // true if it's a directory\nfile.length();       // file size in bytes\nfile.getName();      // \"students.txt\"\nfile.getParent();    // \"data\"\nfile.getAbsolutePath();\n\n// Create:\nfile.createNewFile();  // throws IOException\nnew File(\"data\").mkdirs(); // create directory (and parents)\n\n// Delete:\nfile.delete();            // returns true/false\n\n// List directory:\nFile dir = new File(\"data\");\nFile[] contents = dir.listFiles();\nif (contents != null) {\n    for (File f : contents) {\n        System.out.println(f.getName() + (f.isDirectory() ? \"/\" : \"\"));\n    }\n}\n\nNote: File class only represents paths — it does NOT read/write content. Use streams for actual I/O."
+            },
+            {
+              "name": "Writing Files – FileWriter & BufferedWriter",
+              "explanation": "FileWriter — write characters to a file:\ntry (FileWriter fw = new FileWriter(\"output.txt\")) {\n    fw.write(\"Hello, World!\\n\");\n    fw.write(\"Java File Handling\");\n} catch (IOException e) {\n    e.printStackTrace();\n}\n// try-with-resources auto-closes the stream!\n\nFileWriter in APPEND mode:\ntry (FileWriter fw = new FileWriter(\"output.txt\", true)) { // true = append\n    fw.write(\"\\nAppended line\");\n}\n\nBufferedWriter — more efficient (buffers writes):\ntry (BufferedWriter bw = new BufferedWriter(new FileWriter(\"students.txt\"))) {\n    bw.write(\"Name: Ravi Kumar\");\n    bw.newLine();             // OS-independent newline (\\n or \\r\\n)\n    bw.write(\"Name: Priya Sharma\");\n    bw.newLine();\n    bw.flush();               // flush buffer to disk\n}\n\nPrintWriter — formatted output:\ntry (PrintWriter pw = new PrintWriter(new FileWriter(\"scores.csv\"))) {\n    pw.println(\"Name,Score,Grade\");  // println adds newline\n    pw.printf(\"%-12s,%3d,%s%n\", \"Ravi Kumar\", 85, \"A\");\n    pw.printf(\"%-12s,%3d,%s%n\", \"Priya Sharma\", 92, \"A+\");\n}\n\nReal-world use: Saving quiz results, generating reports, logging."
+            },
+            {
+              "name": "Reading Files – FileReader & BufferedReader",
+              "explanation": "FileReader — read characters one by one (inefficient alone):\ntry (FileReader fr = new FileReader(\"output.txt\")) {\n    int ch;\n    while ((ch = fr.read()) != -1) {  // -1 = end of file\n        System.out.print((char) ch);\n    }\n}\n\nBufferedReader — efficient line-by-line reading:\ntry (BufferedReader br = new BufferedReader(new FileReader(\"students.txt\"))) {\n    String line;\n    int lineNum = 1;\n    while ((line = br.readLine()) != null) { // null = end of file\n        System.out.println(lineNum++ + \": \" + line);\n    }\n} catch (FileNotFoundException e) {\n    System.out.println(\"File not found!\");\n} catch (IOException e) {\n    System.out.println(\"Read error: \" + e.getMessage());\n}\n\nReading CSV file and parsing:\ntry (BufferedReader br = new BufferedReader(new FileReader(\"scores.csv\"))) {\n    String header = br.readLine(); // skip header\n    String line;\n    while ((line = br.readLine()) != null) {\n        String[] parts = line.split(\",\");\n        String name  = parts[0].trim();\n        int    score = Integer.parseInt(parts[1].trim());\n        System.out.println(name + \" scored \" + score);\n    }\n}\n\nFileInputStream/FileOutputStream: For binary files (images, PDFs):\ntry (FileInputStream fis = new FileInputStream(\"source.pdf\");\n     FileOutputStream fos = new FileOutputStream(\"copy.pdf\")) {\n    byte[] buffer = new byte[1024];\n    int bytesRead;\n    while ((bytesRead = fis.read(buffer)) != -1) {\n        fos.write(buffer, 0, bytesRead);\n    }\n}"
+            }
+          ]
+        },
+        {
+          "title": "Multithreading",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "Thread class & Runnable interface",
+              "explanation": "A thread is the smallest unit of execution. Multithreading runs multiple threads concurrently for better performance.\n\nMETHOD 1 — Extend Thread class:\nclass DownloadTask extends Thread {\n    String fileName;\n    public DownloadTask(String file) { this.fileName = file; }\n\n    @Override\n    public void run() {\n        System.out.println(\"Downloading: \" + fileName);\n        // simulate download...\n        System.out.println(\"Done: \" + fileName);\n    }\n}\n// Usage:\nDownloadTask t = new DownloadTask(\"video.mp4\");\nt.start(); // creates NEW thread and calls run()\n// t.run(); // WRONG — runs in current thread, no multithreading!\n\nMETHOD 2 — Implement Runnable (PREFERRED):\nclass DataProcessor implements Runnable {\n    String task;\n    public DataProcessor(String task) { this.task = task; }\n\n    @Override\n    public void run() {\n        System.out.println(Thread.currentThread().getName() + \": \" + task);\n    }\n}\n// Usage:\nThread t1 = new Thread(new DataProcessor(\"Process A\"), \"Worker-1\");\nThread t2 = new Thread(new DataProcessor(\"Process B\"), \"Worker-2\");\nt1.start();\nt2.start();\n\n// Lambda shorthand:\nThread t3 = new Thread(() -> System.out.println(\"Lambda thread!\"), \"Lambda-T\");\nt3.start();\n\nRunnable is preferred because your class can still extend another class."
+            },
+            {
+              "name": "Thread Lifecycle & Key Methods",
+              "explanation": "Thread lifecycle states:\nNEW → RUNNABLE → RUNNING → BLOCKED/WAITING → TERMINATED\n\nNEW       : Thread created, start() not called yet\nRUNNABLE  : start() called, waiting for CPU\nRUNNING   : CPU executing run()\nBLOCKED   : Waiting for monitor lock (synchronization)\nWAITING   : Waiting for notify() or join()\nTERMINATED: run() completed or exception thrown\n\nKey Methods:\nThread.sleep(ms)  — pause current thread for ms milliseconds:\ntry {\n    System.out.println(\"Sleeping...\");\n    Thread.sleep(2000); // sleep 2 seconds\n    System.out.println(\"Awake!\");\n} catch (InterruptedException e) {\n    Thread.currentThread().interrupt(); // restore interrupt flag\n}\n\njoin() — wait for another thread to finish:\nThread t = new Thread(() -> { /* long task */ });\nt.start();\nt.join(); // main thread waits here until t finishes\nSystem.out.println(\"Thread t is done\");\n\nThread info:\nThread.currentThread().getName();     // thread name\nThread.currentThread().getId();       // thread ID\nThread.currentThread().getPriority(); // 1-10, default 5\nThread.activeCount();                  // active thread count"
+            },
+            {
+              "name": "Synchronization & Thread Communication",
+              "explanation": "PROBLEM — Race Condition (without synchronization):\nclass Counter {\n    int count = 0;\n    void increment() { count++; } // NOT thread-safe!\n}\n// Two threads calling increment() simultaneously can corrupt count.\n\nSOLUTION — synchronized keyword:\nclass Counter {\n    int count = 0;\n    synchronized void increment() { count++; } // only one thread at a time\n    synchronized int getCount()   { return count; }\n}\n\nSynchronized bank account:\nclass BankAccount {\n    private double balance = 10000;\n\n    public synchronized boolean withdraw(double amount) {\n        if (balance >= amount) {\n            balance -= amount;\n            return true; // success\n        }\n        return false; // insufficient funds\n    }\n}\n\nThread Communication — wait() & notify():\n// Producer-Consumer Pattern:\nclass SharedBuffer {\n    private int value;\n    private boolean hasData = false;\n\n    public synchronized void produce(int val) {\n        while (hasData) wait(); // wait if already has data\n        value   = val;\n        hasData = true;\n        System.out.println(\"Produced: \" + val);\n        notify(); // wake up consumer\n    }\n\n    public synchronized int consume() {\n        while (!hasData) wait(); // wait until data available\n        hasData = false;\n        System.out.println(\"Consumed: \" + value);\n        notify(); // wake up producer\n        return value;\n    }\n}"
+            }
+          ]
+        },
+        {
+          "title": "Lambda Expressions (Java 8)",
+          "icon": "🔷",
+          "concepts": [
+            {
+              "name": "Lambda Syntax & Functional Interfaces",
+              "explanation": "Lambda = anonymous function. Concise alternative to anonymous inner classes.\n\nSyntax:\n(parameters) -> expression\n(parameters) -> { statements; return value; }\n\nFunctional Interface = interface with exactly ONE abstract method.\n@FunctionalInterface enforces this rule.\n\nExample — before Java 8 (verbose):\n@FunctionalInterface\ninterface Greet {\n    String greet(String name);\n}\n\n// Anonymous class (old way):\nGreet g = new Greet() {\n    public String greet(String name) { return \"Hello, \" + name; }\n};\n\n// Lambda (Java 8+):\nGreet g = name -> \"Hello, \" + name;\nSystem.out.println(g.greet(\"Ravi\")); // Hello, Ravi\n\nCustom functional interface:\n@FunctionalInterface\ninterface MathOp {\n    double compute(double a, double b);\n}\n\nMathOp add      = (a, b) -> a + b;\nMathOp multiply = (a, b) -> a * b;\nMathOp power    = (a, b) -> Math.pow(a, b);\n\nSystem.out.println(add.compute(10, 3));      // 13.0\nSystem.out.println(multiply.compute(4, 5));  // 20.0\nSystem.out.println(power.compute(2, 8));     // 256.0"
+            },
+            {
+              "name": "Built-in Functional Interfaces",
+              "explanation": "Java provides ready-to-use functional interfaces in java.util.function:\n\nPredicate<T> — takes T, returns boolean:\nPredicate<Integer> isEven     = n -> n % 2 == 0;\nPredicate<String>  isLong     = s -> s.length() > 5;\nPredicate<Integer> isSmallEven= isEven.and(n -> n < 100); // compose\nSystem.out.println(isEven.test(4));     // true\nSystem.out.println(isLong.test(\"Hi\")); // false\n\nFunction<T,R> — takes T, returns R:\nFunction<String, Integer> length    = String::length;\nFunction<Integer, String> intToStr  = n -> \"Value: \" + n;\nFunction<String, String>  composed  = intToStr.compose(length);\nSystem.out.println(length.apply(\"Hello\"));  // 5\nSystem.out.println(composed.apply(\"Java\")); // Value: 4\n\nConsumer<T> — takes T, returns nothing:\nConsumer<String> print   = System.out::println;\nConsumer<String> upper   = s -> System.out.println(s.toUpperCase());\nprint.accept(\"Hello\");  // Hello\nupper.accept(\"Hello\"); // HELLO\n\nSupplier<T> — no input, returns T:\nSupplier<String>       greeting = () -> \"Hello World!\";\nSupplier<List<String>> factory  = ArrayList::new;\nSystem.out.println(greeting.get());   // Hello World!\n\nBiFunction<T,U,R>:\nBiFunction<String, Integer, String> repeat = (s, n) -> s.repeat(n);\nSystem.out.println(repeat.apply(\"ha\", 3)); // hahaha"
+            },
+            {
+              "name": "Method References",
+              "explanation": "Method references are a shorthand for simple lambdas that call an existing method.\n\nSyntax: ClassName::methodName or object::methodName\n\n4 Types:\n\n1. Static method reference:\n// Lambda:         s -> Integer.parseInt(s)\n// Method ref:  Integer::parseInt\nFunction<String, Integer> parse = Integer::parseInt;\nSystem.out.println(parse.apply(\"42\")); // 42\n\n2. Instance method reference (on specific object):\n// Lambda:     s -> System.out.println(s)\n// Method ref: System.out::println\nConsumer<String> print = System.out::println;\nprint.accept(\"Hello!\"); // Hello!\n\n3. Instance method reference (on any instance of type):\n// Lambda:     s -> s.toUpperCase()\n// Method ref: String::toUpperCase\nFunction<String, String> upper = String::toUpperCase;\nSystem.out.println(upper.apply(\"java\")); // JAVA\n\n4. Constructor reference:\n// Lambda:     () -> new ArrayList<>()\n// Method ref: ArrayList::new\nSupplier<List<String>> factory = ArrayList::new;\nList<String> list = factory.get();\n\nUsing method references with collections:\nList<String> names = Arrays.asList(\"Ravi\", \"Priya\", \"Kiran\");\nnames.stream()\n     .map(String::toUpperCase)   // method ref\n     .forEach(System.out::println); // method ref"
+            }
+          ]
+        },
+        {
+          "title": "Stream API (Java 8)",
+          "icon": "🌊",
+          "concepts": [
+            {
+              "name": "Stream Creation & Pipeline",
+              "explanation": "Stream = sequence of elements supporting functional operations. Streams DON'T store data — they process it.\n\nStream Pipeline:\nSource → [Intermediate Ops (lazy)] → Terminal Op (triggers processing)\n\nStream Creation:\nimport java.util.stream.*;\nimport java.util.*;\n\n// From Collection:\nList<String> list = Arrays.asList(\"Java\", \"Python\", \"Go\");\nStream<String> s1 = list.stream();\n\n// From Array:\nString[] arr = {\"A\", \"B\", \"C\"};\nStream<String> s2 = Arrays.stream(arr);\n\n// Stream.of():\nStream<Integer> s3 = Stream.of(1, 2, 3, 4, 5);\n\n// Stream.iterate() — infinite, use limit:\nStream<Integer> evens = Stream.iterate(0, n -> n+2).limit(5);\nevens.forEach(System.out::print); // 0 2 4 6 8\n\n// IntStream range:\nIntStream.range(1, 6).forEach(System.out::print); // 1 2 3 4 5\n\nKey rule: A stream can only be consumed ONCE. Create a new stream for each operation chain.\nKey rule: Intermediate operations are LAZY — nothing runs until a terminal op is called."
+            },
+            {
+              "name": "filter() & map()",
+              "explanation": "filter(Predicate) — keep elements that match the condition:\nList<Integer> numbers = Arrays.asList(1,2,3,4,5,6,7,8,9,10);\n\n// Keep only even numbers:\nList<Integer> evens = numbers.stream()\n    .filter(n -> n % 2 == 0)\n    .collect(Collectors.toList());\nSystem.out.println(evens); // [2, 4, 6, 8, 10]\n\n// Multiple filters:\nList<String> names = Arrays.asList(\"Ravi\",\"Priya\",\"Kiran\",\"Asha\");\nList<String> filtered = names.stream()\n    .filter(n -> n.length() > 4)    // length > 4\n    .filter(n -> n.startsWith(\"P\")) // starts with P\n    .collect(Collectors.toList());\nSystem.out.println(filtered); // [Priya]\n\nmap(Function) — transform each element:\n// Convert names to uppercase:\nList<String> upper = names.stream()\n    .map(String::toUpperCase)\n    .collect(Collectors.toList());\nSystem.out.println(upper); // [RAVI, PRIYA, KIRAN, ASHA]\n\n// Get string lengths:\nList<Integer> lengths = names.stream()\n    .map(String::length)\n    .collect(Collectors.toList());\nSystem.out.println(lengths); // [4, 5, 5, 4]\n\n// Map to objects — extract field:\nList<Employee> emps = ...;\nList<String> empNames = emps.stream()\n    .map(e -> e.getName())\n    .collect(Collectors.toList());\n\n// mapToInt — for aggregate stats:\nIntSummaryStatistics stats = numbers.stream()\n    .mapToInt(Integer::intValue)\n    .summaryStatistics();\nSystem.out.println(\"Min=\" + stats.getMin() + \" Max=\" + stats.getMax()\n    + \" Avg=\" + stats.getAverage());"
+            },
+            {
+              "name": "reduce(), collect() & Sorting",
+              "explanation": "reduce() — combine all elements into one value:\nList<Integer> nums = Arrays.asList(1, 2, 3, 4, 5);\n\n// Sum:\nint sum = nums.stream().reduce(0, Integer::sum);\nSystem.out.println(sum); // 15\n\n// Product:\nlong product = nums.stream().reduce(1, (a, b) -> a * b);\nSystem.out.println(product); // 120\n\n// String join via reduce:\nList<String> words = Arrays.asList(\"Java\", \"is\", \"awesome\");\nString sentence = words.stream()\n    .reduce(\"\", (a, b) -> a.isEmpty() ? b : a + \" \" + b);\nSystem.out.println(sentence); // Java is awesome\n\ncollect() — gather results using Collectors:\nimport java.util.stream.Collectors;\n\n// To List:\nList<String> list = stream.collect(Collectors.toList());\n\n// Join strings:\nString joined = names.stream().collect(Collectors.joining(\", \", \"[\", \"]\"));\nSystem.out.println(joined); // [Ravi, Priya, Kiran, Asha]\n\n// Group by department:\nMap<String, List<Employee>> byDept = emps.stream()\n    .collect(Collectors.groupingBy(Employee::getDepartment));\n\n// Count per group:\nMap<String, Long> countByDept = emps.stream()\n    .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));\n\nsorted(), distinct(), limit(), skip():\nnumbers.stream()\n    .distinct()    // remove duplicates\n    .sorted()      // natural ascending order\n    .limit(5)      // take only 5\n    .forEach(System.out::println);\n\n// Sorted by custom comparator:\nemps.stream()\n    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())\n    .forEach(e -> System.out.println(e.getName() + \" ₹\" + e.getSalary()));\n\nfindFirst(), anyMatch(), count():\nOptional<Integer> first = nums.stream().filter(n->n>3).findFirst();\nfirst.ifPresent(System.out::println); // 4\nboolean anyNeg  = nums.stream().anyMatch(n -> n < 0); // false\nlong count      = nums.stream().filter(n -> n%2==0).count(); // 2"
+            }
+          ]
+        }
+      ]
+    },
+    "415": {
+      "sections": [
+        {
+          "title": "Java Concurrency & Multithreading (Advanced)",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "Thread Pools & Executor Framework",
+              "explanation": "Creating new threads manually is expensive. Thread pools reuse a fixed number of threads to execute many tasks.\n\nExecutorService — the standard way to manage thread pools:\nimport java.util.concurrent.*;\n\n// Fixed pool — exactly N threads:\nExecutorService pool = Executors.newFixedThreadPool(4);\n\n// Submit tasks:\nfor (int i = 1; i <= 10; i++) {\n    final int taskId = i;\n    pool.submit(() -> {\n        System.out.println(Thread.currentThread().getName() + \" → Task \" + taskId);\n        Thread.sleep(500); // simulate work\n    });\n}\n\npool.shutdown();         // stop accepting new tasks\npool.awaitTermination(30, TimeUnit.SECONDS); // wait for completion\n\nTypes of thread pools:\n// 1. Fixed — stable, bounded:\nExecutorService fixed = Executors.newFixedThreadPool(4);\n\n// 2. Cached — grows as needed, recycles idle threads:\nExecutorService cached = Executors.newCachedThreadPool();\n\n// 3. Single — exactly one background thread:\nExecutorService single = Executors.newSingleThreadExecutor();\n\n// 4. Scheduled — run tasks after delay or periodically:\nScheduledExecutorService sched = Executors.newScheduledThreadPool(2);\nsched.scheduleAtFixedRate(() -> System.out.println(\"Heartbeat\"),\n    0, 1, TimeUnit.SECONDS); // every 1 second\n\nFuture<T> — get result from async task:\nFuture<Integer> future = pool.submit(() -> {\n    Thread.sleep(1000);\n    return 42;\n});\nSystem.out.println(\"Working...\");\nint result = future.get(); // blocks until done\nSystem.out.println(\"Result: \" + result); // Result: 42"
+            },
+            {
+              "name": "CompletableFuture",
+              "explanation": "CompletableFuture enables non-blocking asynchronous programming with chaining, combining, and error handling.\n\nBasic usage:\nimport java.util.concurrent.CompletableFuture;\n\n// Async task:\nCompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {\n    Thread.sleep(1000); // simulate API call\n    return \"Data from API\";\n});\n\n// Chain transformation (non-blocking):\nCompletableFuture<Integer> lengthFuture = future\n    .thenApply(data -> data.length());\n\n// Side effect on result:\nfuture.thenAccept(data -> System.out.println(\"Got: \" + data));\n\n// Blocking wait for result:\nString result = future.get();\n\nChaining multiple async steps:\nCompletableFuture.supplyAsync(() -> fetchUser(userId))           // step 1\n    .thenApply(user -> enrichWithProfile(user))                  // step 2\n    .thenApply(user -> convertToDto(user))                       // step 3\n    .thenAccept(dto -> sendResponse(dto))                        // step 4\n    .exceptionally(ex -> { handleError(ex); return null; });     // error\n\nCombining futures:\nCompletableFuture<String> apiA = CompletableFuture.supplyAsync(() -> callApiA());\nCompletableFuture<String> apiB = CompletableFuture.supplyAsync(() -> callApiB());\n\n// Wait for both:\nCompletableFuture<Void> both = CompletableFuture.allOf(apiA, apiB);\nboth.join();\nString combined = apiA.join() + apiB.join();\n\n// Use whichever finishes first:\nCompletableFuture<Object> fastest = CompletableFuture.anyOf(apiA, apiB);\nSystem.out.println(fastest.get());"
+            },
+            {
+              "name": "Locks, Deadlocks & Concurrent Collections",
+              "explanation": "ReentrantLock — more flexible than synchronized:\nimport java.util.concurrent.locks.*;\n\nReentrantLock lock = new ReentrantLock();\n\npublic void transfer(double amount) {\n    lock.lock();      // acquire lock\n    try {\n        // critical section\n        balance -= amount;\n    } finally {\n        lock.unlock(); // ALWAYS unlock in finally!\n    }\n}\n\n// tryLock — acquire without blocking:\nif (lock.tryLock(500, TimeUnit.MILLISECONDS)) {\n    try { doWork(); }\n    finally { lock.unlock(); }\n} else {\n    System.out.println(\"Could not acquire lock\");\n}\n\nReadWriteLock — multiple readers OR one writer:\nReadWriteLock rwLock = new ReentrantReadWriteLock();\ncache.get → rwLock.readLock().lock()   // many threads read\ncache.put → rwLock.writeLock().lock()  // only one writes\n\nDeadlock — two threads each hold a lock the other needs:\n// Thread 1: locks A then waits for B\n// Thread 2: locks B then waits for A → DEADLOCK!\n// Prevention: always acquire locks in the same order.\n\nConcurrent Collections (thread-safe, no sync needed):\nConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();\nmap.put(\"key\", 1);\nmap.computeIfAbsent(\"key2\", k -> 0);\nmap.merge(\"key\", 1, Integer::sum);  // atomic increment\n\nCopyOnWriteArrayList<String> cowList = new CopyOnWriteArrayList<>();\n// Safe for concurrent iteration + writes\n\nBlockingQueue<Task> queue = new LinkedBlockingQueue<>(100);\nqueue.put(task);  // blocks if full\nqueue.take();     // blocks if empty — used in producer-consumer"
+            },
+            {
+              "name": "Fork/Join Framework",
+              "explanation": "Fork/Join splits a large task into smaller subtasks and runs them in parallel using work-stealing.\n\nRecursiveTask<V> — returns a result:\nimport java.util.concurrent.*;\n\nclass SumTask extends RecursiveTask<Long> {\n    long[] arr;\n    int from, to;\n    static final int THRESHOLD = 10_000;\n\n    SumTask(long[] arr, int from, int to) {\n        this.arr = arr; this.from = from; this.to = to;\n    }\n\n    @Override\n    protected Long compute() {\n        if (to - from <= THRESHOLD) {\n            // Small enough — compute directly:\n            long sum = 0;\n            for (int i = from; i < to; i++) sum += arr[i];\n            return sum;\n        }\n        // Fork — split into two halves:\n        int mid = (from + to) / 2;\n        SumTask left  = new SumTask(arr, from, mid);\n        SumTask right = new SumTask(arr, mid, to);\n        left.fork();                    // async execute left\n        long rightResult = right.compute(); // compute right directly\n        long leftResult  = left.join(); // wait for left\n        return leftResult + rightResult;\n    }\n}\n\n// Run:\nlong[] data = new long[1_000_000];\nArrays.fill(data, 1L);\n\nForkJoinPool fjPool = new ForkJoinPool();\nlong total = fjPool.invoke(new SumTask(data, 0, data.length));\nSystem.out.println(\"Sum: \" + total); // 1000000\n\nParallel Streams use Fork/Join internally:\nlong sum = LongStream.rangeClosed(1, 1_000_000)\n    .parallel()      // uses ForkJoinPool.commonPool()\n    .sum();\nSystem.out.println(sum); // 500000500000"
+            }
+          ]
+        },
+        {
+          "title": "JVM Internals & Memory Management",
+          "icon": "🧠",
+          "concepts": [
+            {
+              "name": "JVM Architecture & Runtime Areas",
+              "explanation": "The JVM (Java Virtual Machine) executes Java bytecode. It has these key components:\n\n1. CLASS LOADER SUBSYSTEM:\n   • Loading   — reads .class files from disk/JAR\n   • Linking   — verification, preparation, resolution\n   • Initialization — runs static blocks and initializers\n\n   Hierarchy:\n   Bootstrap ClassLoader → Extension ClassLoader → Application ClassLoader\n\n2. RUNTIME DATA AREAS:\n\n   Heap (shared by all threads):\n   • Where all objects live\n   • Divided: Young Generation → Survivor → Old Generation\n   • Garbage Collector runs here\n\n   Stack (per thread):\n   • Stores stack frames (local variables, method calls)\n   • LIFO — frame pushed on method call, popped on return\n   • StackOverflowError = too deep recursion\n\n   Method Area (Metaspace in Java 8+):\n   • Class metadata, static variables, constant pool\n\n   PC Register:\n   • Current instruction pointer per thread\n\n3. EXECUTION ENGINE:\n   • Interpreter — executes bytecode line by line (slow)\n   • JIT Compiler — compiles hot methods to native machine code (fast)\n   • GC — frees unused heap memory\n\nExample — class loading:\nClass<?> clazz = Class.forName(\"com.example.MyClass\"); // triggers loading\nSystem.out.println(clazz.getClassLoader()); // AppClassLoader"
+            },
+            {
+              "name": "Heap, Stack & Memory Leak Prevention",
+              "explanation": "HEAP MEMORY — object storage:\n\nYoung Generation:\n  Eden Space   — all new objects start here\n  Survivor S0/S1 — objects that survived one GC\n  ↓ after N GC cycles\nOld Generation (Tenured):\n  Long-living objects (cached data, static state)\n  ↓ when full → Full GC (stop the world)\n\nHeap sizing JVM flags:\n-Xms512m   — initial heap size\n-Xmx2g     — maximum heap size\n-Xmn256m   — young generation size\n\nSTACK MEMORY — per-thread execution:\nEach method call = one stack frame containing:\n• Local primitive variables (stored directly)\n• References to heap objects\n• Return address\n\nStack size:\n-Xss512k   — thread stack size\n\nMEMORY LEAKS in Java — common causes:\n\n1. Static collections holding references:\nstatic Map<String, Object> cache = new HashMap<>();\n// Objects never removed → grows forever → OutOfMemoryError\n\n2. Unclosed resources:\nConnection conn = DriverManager.getConnection(url);\n// conn never closed → connection leak!\n// Fix: use try-with-resources\n\n3. Inner class holding outer reference:\nclass Outer {\n    class Inner { } // holds implicit ref to Outer!\n    // Fix: use static inner class\n    static class StaticInner { } // no implicit ref\n}\n\n4. Listeners not removed:\nbutton.addActionListener(listener);\n// listener not removed → listener + its refs leaked\n// Fix: button.removeActionListener(listener) when done"
+            },
+            {
+              "name": "Class Loader System & Bytecode",
+              "explanation": "Java uses a hierarchical, delegation-model class loading:\n\nBootstrap ClassLoader (JVM built-in, written in C++):\n• Loads: java.lang.*, java.util.*, java.io.*\n• Returns null when asked its identity\n\nExtension/Platform ClassLoader:\n• Loads: javax.*, jdk extensions\n• Located in $JAVA_HOME/lib/ext\n\nApplication ClassLoader:\n• Loads: your classes from classpath\n• Most commonly used\n\nDelegation Model:\nWhen loading class X:\n1. AppLoader → delegates to ExtLoader\n2. ExtLoader → delegates to BootstrapLoader\n3. BootstrapLoader loads if found, else returns to ExtLoader\n4. ExtLoader loads if found, else returns to AppLoader\n5. AppLoader loads from classpath, throws ClassNotFoundException if missing\n\nCustom ClassLoader example:\nclass HotReloadClassLoader extends ClassLoader {\n    @Override\n    protected Class<?> findClass(String name) throws ClassNotFoundException {\n        byte[] bytes = loadBytesFromDisk(name); // read .class file\n        return defineClass(name, bytes, 0, bytes.length);\n    }\n}\n// Used in: Spring DevTools, Tomcat multi-app isolation, OSGi\n\nBytecode inspection:\njavap -c MyClass.class          // disassemble bytecode\njavap -verbose MyClass.class    // full constant pool + flags"
+            }
+          ]
+        },
+        {
+          "title": "Garbage Collection Deep Dive",
+          "icon": "♻️",
+          "concepts": [
+            {
+              "name": "GC Algorithms – Mark & Sweep, Generational GC",
+              "explanation": "Garbage Collection automatically reclaims heap memory of unreachable objects.\n\nMARK & SWEEP:\nPhase 1 — Mark: traverse all live objects from GC roots (stack refs, static fields, JNI refs)\nPhase 2 — Sweep: reclaim memory of unmarked (dead) objects\nPhase 3 — Compact: move live objects together (some GCs)\n\nGC ROOTS — starting points for reachability:\n• Local variables in stack frames\n• Static variables\n• Active thread objects\n• JNI global references\n\nGENERATIONAL HYPOTHESIS: most objects die young.\n\nMinor GC (fast, ~ms):\n• Cleans Eden + Survivor spaces\n• Surviving objects age up\n\nMajor/Full GC (slow, STW — Stop The World):\n• Cleans Old Generation\n• Pauses ALL application threads\n• Bad for latency-sensitive apps\n\nGenerational layout:\n|← Young Gen (Eden + S0/S1) →|← Old Gen →|← Metaspace →|\n\nObject lifecycle:\nEden (new) → [Minor GC] → Survivor S0 → [Minor GC] → Survivor S1\n→ [after threshold age, default 15] → Old Gen\n→ [Full GC] → freed\n\nMaking object eligible for GC:\nSomeClass obj = new SomeClass();\nobj = null;           // eligible now (if no other refs)\nSystem.gc();          // suggest GC (not guaranteed!)"
+            },
+            {
+              "name": "G1, ZGC & GC Tuning",
+              "explanation": "SERIAL GC (default for small apps):\n• Single-threaded, stop-the-world\n• Flag: -XX:+UseSerialGC\n• Use: single-core, small heap (<4GB)\n\nPARALLEL GC (throughput focused):\n• Multi-threaded minor GC\n• Flag: -XX:+UseParallelGC\n• Use: batch processing, throughput-first apps\n\nG1 GC (Garbage First — recommended default Java 9+):\n• Splits heap into equal-sized regions (512KB–32MB)\n• Collects regions with most garbage first\n• Aims to meet pause time target\n• Flag: -XX:+UseG1GC -XX:MaxGCPauseMillis=200\n• Use: large heaps (>4GB), balanced throughput + latency\n\nZGC (Java 11+ — ultra-low latency):\n• Concurrent — runs mostly while app runs, <10ms pauses\n• Handles multi-terabyte heaps\n• Flag: -XX:+UseZGC\n• Use: latency-critical (trading, real-time, microservices)\n\nShenandoah GC:\n• Like ZGC — concurrent, ultra-low pause\n• Flag: -XX:+UseShenandoahGC\n\nGC TUNING FLAGS:\n# Heap sizes:\n-Xms2g -Xmx4g\n\n# Young generation:\n-XX:NewRatio=3        # Old:Young = 3:1\n-XX:SurvivorRatio=8   # Eden:Survivor = 8:1\n\n# G1 specific:\n-XX:MaxGCPauseMillis=200   # pause target\n-XX:G1HeapRegionSize=16m   # region size\n\n# GC logging (Java 11+):\n-Xlog:gc*:file=gc.log:time,uptime:filecount=5,filesize=20m\n\nMEMORY PROFILING tools:\n• jconsole, jvisualvm, JMC (Java Mission Control)\n• -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=heap.hprof"
+            }
+          ]
+        },
+        {
+          "title": "Design Patterns (Enterprise Level)",
+          "icon": "🏛️",
+          "concepts": [
+            {
+              "name": "Creational Patterns – Singleton, Factory, Builder",
+              "explanation": "SINGLETON — one instance globally:\npublic class DatabasePool {\n    private static volatile DatabasePool instance;\n    private final List<Connection> connections = new ArrayList<>();\n\n    private DatabasePool() { /* private — no direct instantiation */ }\n\n    public static DatabasePool getInstance() {\n        if (instance == null) {\n            synchronized (DatabasePool.class) {\n                if (instance == null)         // double-checked locking\n                    instance = new DatabasePool();\n            }\n        }\n        return instance;\n    }\n}\nDatabasePool pool = DatabasePool.getInstance();\n\nFACTORY — create objects without specifying exact class:\ninterface Notification {\n    void send(String msg);\n}\nclass EmailNotification  implements Notification { public void send(String m) { System.out.println(\"Email: \" + m); } }\nclass SMSNotification    implements Notification { public void send(String m) { System.out.println(\"SMS: \" + m); } }\nclass PushNotification   implements Notification { public void send(String m) { System.out.println(\"Push: \" + m); } }\n\nclass NotificationFactory {\n    public static Notification create(String type) {\n        return switch (type.toLowerCase()) {\n            case \"email\" -> new EmailNotification();\n            case \"sms\"   -> new SMSNotification();\n            case \"push\"  -> new PushNotification();\n            default      -> throw new IllegalArgumentException(\"Unknown: \" + type);\n        };\n    }\n}\nNotification n = NotificationFactory.create(\"email\");\nn.send(\"Hello!\"); // Email: Hello!\n\nBUILDER — construct complex objects step by step:\npublic class HttpRequest {\n    private final String url, method, body;\n    private final Map<String, String> headers;\n    private final int timeout;\n\n    private HttpRequest(Builder b) {\n        this.url = b.url; this.method = b.method;\n        this.body = b.body; this.headers = b.headers; this.timeout = b.timeout;\n    }\n\n    public static class Builder {\n        private String url, method = \"GET\", body = \"\";\n        private Map<String, String> headers = new HashMap<>();\n        private int timeout = 30;\n\n        public Builder url(String url)            { this.url = url; return this; }\n        public Builder method(String method)      { this.method = method; return this; }\n        public Builder body(String body)          { this.body = body; return this; }\n        public Builder header(String k, String v) { headers.put(k,v); return this; }\n        public Builder timeout(int secs)          { this.timeout = secs; return this; }\n        public HttpRequest build()                { return new HttpRequest(this); }\n    }\n}\n\n// Usage:\nHttpRequest req = new HttpRequest.Builder()\n    .url(\"https://api.example.com/users\")\n    .method(\"POST\")\n    .header(\"Content-Type\", \"application/json\")\n    .body(\"{\\\"name\\\":\\\"Ravi\\\"}\")\n    .timeout(60)\n    .build();"
+            },
+            {
+              "name": "Behavioral Patterns – Observer, Strategy, Decorator",
+              "explanation": "OBSERVER — subscribe to events (publish-subscribe):\ninterface EventListener { void onEvent(String event, Object data); }\n\nclass EventBus {\n    private Map<String, List<EventListener>> listeners = new HashMap<>();\n\n    public void subscribe(String event, EventListener l) {\n        listeners.computeIfAbsent(event, k -> new ArrayList<>()).add(l);\n    }\n    public void publish(String event, Object data) {\n        listeners.getOrDefault(event, List.of()).forEach(l -> l.onEvent(event, data));\n    }\n}\n// Usage:\nEventBus bus = new EventBus();\nbus.subscribe(\"ORDER_PLACED\", (e,d) -> System.out.println(\"Email sent for: \" + d));\nbus.subscribe(\"ORDER_PLACED\", (e,d) -> System.out.println(\"Stock updated: \" + d));\nbus.publish(\"ORDER_PLACED\", \"Order#1001\"); // both listeners fire\n\nSTRATEGY — swap algorithm at runtime:\ninterface SortStrategy {\n    void sort(int[] data);\n}\nclass BubbleSort   implements SortStrategy { public void sort(int[] d) { /* bubble */ } }\nclass QuickSort    implements SortStrategy { public void sort(int[] d) { /* quick  */ } }\nclass MergeSort    implements SortStrategy { public void sort(int[] d) { /* merge  */ } }\n\nclass DataSorter {\n    private SortStrategy strategy;\n    public void setStrategy(SortStrategy s) { this.strategy = s; }\n    public void sort(int[] data) { strategy.sort(data); }\n}\nDataSorter sorter = new DataSorter();\nsorter.setStrategy(new QuickSort());     // swap at runtime\nsorter.sort(arr);\n\nDECORATOR — add behaviour without changing class:\ninterface Coffee { String getDescription(); double getCost(); }\nclass SimpleCoffee implements Coffee {\n    public String getDescription() { return \"Coffee\"; }\n    public double getCost() { return 30.0; }\n}\nabstract class CoffeeDecorator implements Coffee {\n    protected Coffee coffee;\n    CoffeeDecorator(Coffee c) { this.coffee = c; }\n}\nclass MilkDecorator extends CoffeeDecorator {\n    MilkDecorator(Coffee c) { super(c); }\n    public String getDescription() { return coffee.getDescription() + \", Milk\"; }\n    public double getCost() { return coffee.getCost() + 10.0; }\n}\nclass SugarDecorator extends CoffeeDecorator {\n    SugarDecorator(Coffee c) { super(c); }\n    public String getDescription() { return coffee.getDescription() + \", Sugar\"; }\n    public double getCost() { return coffee.getCost() + 5.0; }\n}\n// Usage:\nCoffee c = new SugarDecorator(new MilkDecorator(new SimpleCoffee()));\nSystem.out.println(c.getDescription() + \" = ₹\" + c.getCost());\n// Coffee, Milk, Sugar = ₹45.0"
+            },
+            {
+              "name": "Structural Patterns – Adapter, MVC",
+              "explanation": "ADAPTER — make incompatible interfaces work together:\n// Legacy payment system:\nclass LegacyPayment {\n    public boolean processPayment(String cardNum, int amount, String currency) {\n        System.out.println(\"Legacy: charging \" + amount + \" \" + currency);\n        return true;\n    }\n}\n\n// Modern interface your app expects:\ninterface PaymentGateway {\n    boolean charge(PaymentRequest request);\n}\n\n// Adapter bridges the two:\nclass LegacyPaymentAdapter implements PaymentGateway {\n    private LegacyPayment legacy = new LegacyPayment();\n\n    @Override\n    public boolean charge(PaymentRequest req) {\n        return legacy.processPayment(\n            req.getCardNumber(), (int) req.getAmount(), req.getCurrency()\n        );\n    }\n}\n\n// Use adapter with modern interface:\nPaymentGateway gateway = new LegacyPaymentAdapter();\ngateway.charge(new PaymentRequest(\"4111111111111111\", 500.0, \"INR\"));\n\nMVC PATTERN — separate concerns:\n// Model — business data and logic:\nclass Product {\n    private String name; private double price; private int stock;\n    // getters, setters, business methods\n    public boolean isAvailable() { return stock > 0; }\n}\n\n// View — display (UI layer):\nclass ProductView {\n    public void displayProduct(Product p) {\n        System.out.printf(\"%-20s ₹%.2f  %s%n\",\n            p.getName(), p.getPrice(),\n            p.isAvailable() ? \"In Stock\" : \"Out of Stock\");\n    }\n}\n\n// Controller — handles requests, updates model, chooses view:\nclass ProductController {\n    private Product model;\n    private ProductView view;\n\n    ProductController(Product m, ProductView v) { model=m; view=v; }\n\n    public void updatePrice(double price) { model.setPrice(price); }\n    public void render() { view.displayProduct(model); }\n}\n\n// Used heavily in Spring MVC, Android, desktop apps."
+            }
+          ]
+        },
+        {
+          "title": "Java Reflection API",
+          "icon": "🔍",
+          "concepts": [
+            {
+              "name": "Inspecting Classes at Runtime",
+              "explanation": "Reflection allows inspecting and manipulating classes, methods, and fields at runtime — even private ones.\n\nimport java.lang.reflect.*;\n\nClass<?> clazz = Class.forName(\"com.example.Employee\");\n// OR:\nClass<Employee> clazz = Employee.class;\n// OR:\nEmployee emp = new Employee();\nClass<?> clazz = emp.getClass();\n\n// Class info:\nSystem.out.println(clazz.getName());         // com.example.Employee\nSystem.out.println(clazz.getSimpleName());   // Employee\nSystem.out.println(clazz.getSuperclass());   // class java.lang.Object\nSystem.out.println(Arrays.toString(clazz.getInterfaces())); // [Serializable]\n\n// Fields:\nField[] publicFields = clazz.getFields();          // public only\nField[] allFields    = clazz.getDeclaredFields();   // all, incl. private\nfor (Field f : allFields) {\n    System.out.println(f.getName() + \" : \" + f.getType().getSimpleName());\n}\n\n// Methods:\nMethod[] methods = clazz.getDeclaredMethods();\nfor (Method m : methods) {\n    System.out.println(m.getName() + \"(\" +\n        Arrays.stream(m.getParameterTypes())\n              .map(Class::getSimpleName)\n              .collect(Collectors.joining(\", \")) + \")\");\n}\n\n// Constructors:\nConstructor<?>[] ctors = clazz.getDeclaredConstructors();\nfor (Constructor<?> c : ctors) {\n    System.out.println(\"Constructor: \" + c.getParameterCount() + \" params\");\n}"
+            },
+            {
+              "name": "Dynamic Object Creation & Private Access",
+              "explanation": "DYNAMIC OBJECT CREATION — create instances without knowing class at compile time:\n// Load class by name (used in frameworks, plugins):\nClass<?> clazz = Class.forName(\"com.example.Dog\");\n\n// Create instance (calls no-arg constructor):\nObject dog = clazz.getDeclaredConstructor().newInstance();\n\n// Invoke method on the created object:\nMethod speak = clazz.getMethod(\"speak\");\nspeak.invoke(dog); // prints whatever Dog.speak() does\n\n// Constructor with arguments:\nConstructor<?> ctor = clazz.getConstructor(String.class, int.class);\nObject dog2 = ctor.newInstance(\"Buddy\", 3);\n\nACCESSING PRIVATE MEMBERS — bypassing access control:\nclass BankAccount {\n    private double balance = 10000.0;\n    private String pin = \"1234\";\n    private boolean verifyPin(String input) { return pin.equals(input); }\n}\n\n// Read private field:\nBankAccount acc = new BankAccount();\nField balanceField = BankAccount.class.getDeclaredField(\"balance\");\nbalanceField.setAccessible(true);   // bypass private!\ndouble bal = (double) balanceField.get(acc);\nSystem.out.println(\"Balance: \" + bal); // Balance: 10000.0\n\n// Modify private field:\nbalanceField.set(acc, 99999.0);\n\n// Invoke private method:\nMethod verifyMethod = BankAccount.class.getDeclaredMethod(\"verifyPin\", String.class);\nverifyMethod.setAccessible(true);\nboolean ok = (boolean) verifyMethod.invoke(acc, \"1234\");\nSystem.out.println(\"Pin valid: \" + ok); // true\n\nAnnotation inspection (used by Spring, JUnit, Hibernate):\nAnnotation[] annotations = method.getAnnotations();\nif (method.isAnnotationPresent(Override.class)) { ... }\nOverride ann = method.getAnnotation(Override.class);"
+            }
+          ]
+        },
+        {
+          "title": "Java Networking",
+          "icon": "🌐",
+          "concepts": [
+            {
+              "name": "Socket Programming – TCP Client-Server",
+              "explanation": "Sockets enable network communication between processes over TCP/IP.\n\nTCP SERVER (accepts connections):\nimport java.net.*;\nimport java.io.*;\n\nclass ChatServer {\n    public static void main(String[] args) throws IOException {\n        ServerSocket server = new ServerSocket(8080);\n        System.out.println(\"Server listening on port 8080...\");\n\n        while (true) {\n            Socket client = server.accept(); // blocks until client connects\n            System.out.println(\"Client connected: \" + client.getInetAddress());\n\n            // Handle each client in its own thread:\n            new Thread(() -> handleClient(client)).start();\n        }\n    }\n\n    static void handleClient(Socket socket) {\n        try (BufferedReader reader = new BufferedReader(\n                 new InputStreamReader(socket.getInputStream()));\n             PrintWriter writer = new PrintWriter(\n                 socket.getOutputStream(), true)) {\n\n            String line;\n            while ((line = reader.readLine()) != null) {\n                System.out.println(\"Received: \" + line);\n                writer.println(\"Echo: \" + line); // send back\n            }\n        } catch (IOException e) { e.printStackTrace(); }\n    }\n}\n\nTCP CLIENT (connects to server):\nclass ChatClient {\n    public static void main(String[] args) throws IOException {\n        Socket socket = new Socket(\"localhost\", 8080);\n        PrintWriter  out = new PrintWriter(socket.getOutputStream(), true);\n        BufferedReader in = new BufferedReader(\n            new InputStreamReader(socket.getInputStream()));\n\n        out.println(\"Hello, Server!\");\n        System.out.println(in.readLine()); // Echo: Hello, Server!\n\n        socket.close();\n    }\n}"
+            },
+            {
+              "name": "UDP & HTTP Connections",
+              "explanation": "UDP — connectionless, fast, no delivery guarantee:\nimport java.net.*;\n\n// UDP Server:\nDatagramSocket server = new DatagramSocket(9090);\nbyte[] buf = new byte[1024];\nDatagramPacket packet = new DatagramPacket(buf, buf.length);\nserver.receive(packet);  // blocks\nString msg = new String(packet.getData(), 0, packet.getLength());\nSystem.out.println(\"UDP received: \" + msg);\n\n// UDP Client:\nDatagramSocket client = new DatagramSocket();\nbyte[] data = \"Hello UDP\".getBytes();\nInetAddress addr = InetAddress.getByName(\"localhost\");\nDatagramPacket send = new DatagramPacket(data, data.length, addr, 9090);\nclient.send(send);\nclient.close();\n\nHTTP Connection (Java built-in HttpClient — Java 11+):\nimport java.net.http.*;\nimport java.net.URI;\n\nHttpClient client = HttpClient.newHttpClient();\n\n// GET request:\nHttpRequest request = HttpRequest.newBuilder()\n    .uri(URI.create(\"https://api.github.com/users/torvalds\"))\n    .header(\"Accept\", \"application/json\")\n    .GET()\n    .build();\n\nHttpResponse<String> response = client.send(\n    request, HttpResponse.BodyHandlers.ofString()\n);\nSystem.out.println(\"Status: \" + response.statusCode());\nSystem.out.println(\"Body:   \" + response.body());\n\n// Async GET:\nclient.sendAsync(request, HttpResponse.BodyHandlers.ofString())\n    .thenApply(HttpResponse::body)\n    .thenAccept(System.out::println)\n    .join();\n\n// POST request:\nHttpRequest post = HttpRequest.newBuilder()\n    .uri(URI.create(\"https://api.example.com/users\"))\n    .header(\"Content-Type\", \"application/json\")\n    .POST(HttpRequest.BodyPublishers.ofString(\"{\\\"name\\\":\\\"Ravi\\\"}\"))\n    .build();"
+            }
+          ]
+        },
+        {
+          "title": "Java NIO (Non-Blocking IO)",
+          "icon": "🚀",
+          "concepts": [
+            {
+              "name": "Channels, Buffers & Selectors",
+              "explanation": "NIO (New IO) provides higher-performance, non-blocking IO compared to classic java.io streams.\n\nKey concepts:\n• Channel — two-way data connection (vs Stream's one-way)\n• Buffer  — data container (always read from/written to a buffer)\n• Selector — monitor multiple channels with one thread\n\nFILE CHANNEL — read file with Buffer:\nimport java.nio.*;\nimport java.nio.channels.*;\nimport java.nio.file.*;\n\n// Read entire file:\nbyte[] bytes = Files.readAllBytes(Path.of(\"students.txt\"));\nString content = Files.readString(Path.of(\"students.txt\"));  // Java 11+\n\n// Write file:\nFiles.writeString(Path.of(\"output.txt\"), \"Hello NIO!\");\nFiles.write(Path.of(\"output.txt\"), \"Appended\".getBytes(),\n    StandardOpenOption.APPEND);\n\n// Copy files:\nFiles.copy(Path.of(\"src.txt\"), Path.of(\"dst.txt\"),\n    StandardCopyOption.REPLACE_EXISTING);\n\n// FileChannel with ByteBuffer:\ntry (FileChannel channel = FileChannel.open(Path.of(\"data.bin\"),\n        StandardOpenOption.READ)) {\n    ByteBuffer buf = ByteBuffer.allocate(1024);\n    while (channel.read(buf) != -1) {\n        buf.flip();      // switch to read mode\n        while (buf.hasRemaining()) {\n            System.out.print((char) buf.get());\n        }\n        buf.clear();     // switch back to write mode\n    }\n}\n\nSELECTOR — single thread managing multiple connections:\nSelector selector = Selector.open();\nServerSocketChannel serverCh = ServerSocketChannel.open();\nserverCh.bind(new InetSocketAddress(8080));\nserverCh.configureBlocking(false);  // non-blocking!\nserverCh.register(selector, SelectionKey.OP_ACCEPT);\n\nwhile (true) {\n    selector.select(); // blocks until at least one channel ready\n    Set<SelectionKey> keys = selector.selectedKeys();\n    for (SelectionKey key : keys) {\n        if (key.isAcceptable()) { /* accept new connection */ }\n        if (key.isReadable())   { /* read data from channel */ }\n    }\n    keys.clear();\n}"
+            },
+            {
+              "name": "Asynchronous IO (AsynchronousFileChannel)",
+              "explanation": "Asynchronous IO operations complete in the background and notify via callbacks or Futures.\n\nAsynchronousFileChannel — non-blocking file reads/writes:\nimport java.nio.channels.*;\nimport java.nio.file.*;\n\n// Async READ with CompletionHandler callback:\nAsynchronousFileChannel channel = AsynchronousFileChannel.open(\n    Path.of(\"bigfile.dat\"), StandardOpenOption.READ);\n\nByteBuffer buffer = ByteBuffer.allocate(1024);\n\nchannel.read(buffer, 0, buffer, new CompletionHandler<Integer, ByteBuffer>() {\n    @Override\n    public void completed(Integer bytesRead, ByteBuffer attachment) {\n        System.out.println(\"Read \" + bytesRead + \" bytes\");\n        attachment.flip();\n        // process data in attachment...\n    }\n    @Override\n    public void failed(Throwable exc, ByteBuffer attachment) {\n        System.err.println(\"Read failed: \" + exc.getMessage());\n    }\n});\n\n// Async READ with Future:\nFuture<Integer> future = channel.read(buffer, 0);\nSystem.out.println(\"Doing other work while reading...\");\nint bytesRead = future.get(); // block only when result needed\n\n// Async WRITE:\nByteBuffer writeBuffer = ByteBuffer.wrap(\"Hello Async!\".getBytes());\nFuture<Integer> writeFuture = channel.write(writeBuffer, 0);\nwriteFuture.get(); // wait for write to complete\n\nWhen to use NIO:\n• Thousands of concurrent connections (web servers, chat)\n• Large file transfers\n• Network proxies and gateways\n• High-throughput batch file processing"
+            }
+          ]
+        },
+        {
+          "title": "Java Security",
+          "icon": "🛡️",
+          "concepts": [
+            {
+              "name": "Cryptography – Hashing & Encryption",
+              "explanation": "Java provides javax.crypto and java.security for cryptographic operations.\n\nHASHING (one-way, cannot decrypt — used for passwords):\nimport java.security.*;\nimport java.util.HexFormat;\n\npublic static String sha256(String input) throws NoSuchAlgorithmException {\n    MessageDigest md = MessageDigest.getInstance(\"SHA-256\");\n    byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));\n    return HexFormat.of().formatHex(hash); // Java 17+\n}\nSystem.out.println(sha256(\"password123\")); // deterministic hex string\n\n// Password storage (use BCrypt in production, not SHA):\n// Use Spring Security's BCryptPasswordEncoder or PassLib\n\nSYMMETRIC ENCRYPTION — AES (same key for encrypt & decrypt):\nimport javax.crypto.*;\nimport javax.crypto.spec.*;\n\n// Key generation:\nKeyGenerator keyGen = KeyGenerator.getInstance(\"AES\");\nkeyGen.init(256);\nSecretKey key = keyGen.generateKey();\n\n// Encrypt:\nCipher cipher = Cipher.getInstance(\"AES/GCM/NoPadding\");\nbyte[] iv = new byte[12]; new SecureRandom().nextBytes(iv); // random IV\ncipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));\nbyte[] ciphertext = cipher.doFinal(\"Sensitive data\".getBytes());\n\n// Decrypt:\ncipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(128, iv));\nbyte[] plaintext = cipher.doFinal(ciphertext);\nSystem.out.println(new String(plaintext)); // Sensitive data\n\nSecureRandom — cryptographically strong random:\nSecureRandom sr = new SecureRandom();\nbyte[] token = new byte[32];\nsr.nextBytes(token); // use for session tokens, OTPs"
+            },
+            {
+              "name": "Digital Signatures & Secure Communication",
+              "explanation": "ASYMMETRIC ENCRYPTION — RSA (public key encrypts, private key decrypts):\nimport java.security.*;\n\n// Generate key pair:\nKeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");\nkpg.initialize(2048);\nKeyPair pair   = kpg.generateKeyPair();\nPublicKey  pub = pair.getPublic();\nPrivateKey prv = pair.getPrivate();\n\n// Encrypt with public key:\nCipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\");\ncipher.init(Cipher.ENCRYPT_MODE, pub);\nbyte[] encrypted = cipher.doFinal(\"Secret message\".getBytes());\n\n// Decrypt with private key:\ncipher.init(Cipher.DECRYPT_MODE, prv);\nbyte[] decrypted = cipher.doFinal(encrypted);\nSystem.out.println(new String(decrypted)); // Secret message\n\nDIGITAL SIGNATURE — verify identity and data integrity:\n// Sign (sender uses PRIVATE key):\nSignature signer = Signature.getInstance(\"SHA256withRSA\");\nsigner.initSign(prv);\nsigner.update(\"Bank transfer: ₹50000\".getBytes());\nbyte[] signature = signer.sign();\n\n// Verify (receiver uses PUBLIC key):\nSignature verifier = Signature.getInstance(\"SHA256withRSA\");\nverifier.initVerify(pub);\nverifier.update(\"Bank transfer: ₹50000\".getBytes());\nboolean valid = verifier.verify(signature);\nSystem.out.println(\"Signature valid: \" + valid); // true\n\nHTTPS (SSL/TLS) — use SSLContext:\nSSLContext ctx = SSLContext.getInstance(\"TLS\");\n// Use Java's HttpClient — handles TLS automatically:\nHttpClient client = HttpClient.newBuilder()\n    .sslContext(SSLContext.getDefault())\n    .build();\n// All HTTPS requests are automatically encrypted"
+            }
+          ]
+        },
+        {
+          "title": "Reactive Programming (Project Reactor)",
+          "icon": "⚛️",
+          "concepts": [
+            {
+              "name": "Reactive Streams – Mono & Flux",
+              "explanation": "Reactive Programming handles asynchronous data streams with non-blocking back-pressure.\n\nProject Reactor (used by Spring WebFlux) provides:\n• Mono<T>   — 0 or 1 element (like Optional but async)\n• Flux<T>   — 0 to N elements (like Stream but async)\n\nimport reactor.core.publisher.*;\n\n// MONO — single value:\nMono<String> mono = Mono.just(\"Hello Reactive!\");\nmono.subscribe(System.out::println); // Hello Reactive!\n\nMono<String> async = Mono.fromSupplier(() -> fetchUserFromDB(userId));\nasync\n    .map(user -> user.toUpperCase())\n    .doOnSuccess(u -> log.info(\"Got: \" + u))\n    .subscribe(System.out::println);\n\n// FLUX — multiple values:\nFlux<Integer> flux = Flux.range(1, 10);\nflux\n    .filter(n -> n % 2 == 0)      // keep even\n    .map(n -> n * n)               // square\n    .take(3)                       // take first 3\n    .subscribe(System.out::println); // 4 16 36\n\n// Flux from various sources:\nFlux<String> names = Flux.just(\"Ravi\", \"Priya\", \"Kiran\");\nFlux<Integer> nums = Flux.fromIterable(Arrays.asList(1,2,3));\nFlux<Long>    tick = Flux.interval(Duration.ofSeconds(1)); // infinite\n\n// Error handling:\nMono<String> safe = Mono.just(\"data\")\n    .map(s -> { if (true) throw new RuntimeException(); return s; })\n    .onErrorReturn(\"default value\")\n    .onErrorResume(e -> Mono.just(\"fallback\"));"
+            },
+            {
+              "name": "Operators, Back-Pressure & Spring WebFlux",
+              "explanation": "COMMON OPERATORS:\n// Merge streams:\nFlux<String> merged = Flux.merge(flux1, flux2); // interleaved\nFlux<String> concat = Flux.concat(flux1, flux2); // sequential\n\n// FlatMap — map to Flux and flatten (async):\nFlux<User> users = Flux.just(1, 2, 3)\n    .flatMap(id -> fetchUserAsync(id));  // concurrent calls\n\n// Zip two streams:\nFlux.zip(nameFlux, scoreFlux)\n    .map(tuple -> tuple.getT1() + \": \" + tuple.getT2())\n    .subscribe(System.out::println);\n\n// Buffer — collect N items at a time:\nFlux.range(1,10).buffer(3)\n    .subscribe(batch -> System.out.println(\"Batch: \" + batch));\n// [1,2,3]  [4,5,6]  [7,8,9]  [10]\n\nBACK-PRESSURE — subscriber controls the rate:\nFlux.range(1, 1000)\n    .onBackpressureBuffer(100)   // buffer up to 100\n    .subscribe(new BaseSubscriber<Integer>() {\n        protected void hookOnSubscribe(Subscription sub) {\n            request(10); // request only 10 at a time\n        }\n        protected void hookOnNext(Integer value) {\n            process(value);\n            request(1); // ask for 1 more\n        }\n    });\n\nSPRING WEBFLUX example:\n@RestController\n@RequestMapping(\"/api\")\npublic class UserController {\n    @Autowired UserRepository repo; // Reactive R2DBC repo\n\n    @GetMapping(\"/users\")\n    public Flux<User> getAll() {\n        return repo.findAll();  // returns Flux — non-blocking!\n    }\n\n    @GetMapping(\"/users/{id}\")\n    public Mono<User> getOne(@PathVariable Long id) {\n        return repo.findById(id)\n            .switchIfEmpty(Mono.error(new NotFoundException()));\n    }\n}"
+            }
+          ]
+        },
+        {
+          "title": "Advanced Collections & Performance Optimization",
+          "icon": "📊",
+          "concepts": [
+            {
+              "name": "ConcurrentHashMap, WeakHashMap & IdentityHashMap",
+              "explanation": "ConcurrentHashMap — thread-safe HashMap without full locking:\nimport java.util.concurrent.*;\n\nConcurrentHashMap<String, Integer> wordCount = new ConcurrentHashMap<>();\n\n// Thread-safe operations:\nwordCount.put(\"Java\", 1);\nwordCount.computeIfAbsent(\"Python\", k -> 0);       // init if missing\nwordCount.merge(\"Java\", 1, Integer::sum);            // atomic increment!\nwordCount.compute(\"Java\", (k, v) -> v == null ? 1 : v + 1);\n\n// Read while writing is safe — no ConcurrentModificationException:\nwordCount.forEach((word, count) ->\n    System.out.println(word + \" = \" + count));\n\n// Java 8+ bulk operations:\nwordCount.forEachValue(1, System.out::println);\nlong total = wordCount.reduceValues(1, Long::sum);\n\nWeakHashMap — entries removed when key has no other references:\nMap<Object, String> weak = new WeakHashMap<>();\nObject key = new Object();\nweak.put(key, \"Data\");\nSystem.out.println(weak.size()); // 1\nkey = null;            // key has no other strong ref\nSystem.gc();           // suggest GC\nSystem.out.println(weak.size()); // 0 — entry removed!\n// Use cases: caches, listeners, metadata attached to objects\n\nIdentityHashMap — uses == instead of .equals() for key comparison:\nMap<String, String> identity = new IdentityHashMap<>();\nString a = new String(\"hello\");\nString b = new String(\"hello\");\nidentity.put(a, \"first\");\nidentity.put(b, \"second\");\nSystem.out.println(identity.size()); // 2! (a != b as objects)\n// Regular HashMap would have size 1 (a.equals(b))\n// Use: object graph traversal, serialization frameworks"
+            },
+            {
+              "name": "Performance Optimization & Benchmarking",
+              "explanation": "COLLECTION CHOICE for performance:\n\n| Operation         | ArrayList  | LinkedList | HashMap    |\n|-------------------|------------|------------|------------|\n| get(index)        | O(1) ✔✔   | O(n) ✗     | N/A        |\n| add (end)         | O(1)       | O(1)       | N/A        |\n| add (middle)      | O(n) ✗     | O(1) ✔✔   | N/A        |\n| contains(value)   | O(n)       | O(n)       | O(1) ✔✔   |\n| remove(value)     | O(n)       | O(n)       | O(1) ✔✔   |\n\nINITIAL CAPACITY — avoid rehashing:\n// ArrayList:\nList<String> list = new ArrayList<>(10_000); // pre-allocate\n\n// HashMap — load factor 0.75 default (resize at 75% full):\nMap<String, Integer> map = new HashMap<>(10_000, 0.75f);\n\nSTRING CONCATENATION — use StringBuilder in loops:\n// BAD — creates new String object each iteration O(n²):\nString result = \"\";\nfor (int i = 0; i < 10_000; i++) result += i;\n\n// GOOD — O(n):\nStringBuilder sb = new StringBuilder(50_000);\nfor (int i = 0; i < 10_000; i++) sb.append(i);\nString result2 = sb.toString();\n\nJMH BENCHMARKING (Java Microbenchmark Harness):\n// Add to pom.xml: org.openjdk.jmh:jmh-core:1.37\nimport org.openjdk.jmh.annotations.*;\n\n@State(Scope.Thread)\n@BenchmarkMode(Mode.AverageTime)\n@OutputTimeUnit(TimeUnit.MICROSECONDS)\npublic class CollectionBenchmark {\n    private List<Integer> list = new ArrayList<>();\n\n    @Setup\n    public void setup() {\n        for (int i = 0; i < 10_000; i++) list.add(i);\n    }\n\n    @Benchmark\n    public int iterateForEach() {\n        int sum = 0;\n        for (int n : list) sum += n;\n        return sum;\n    }\n\n    @Benchmark\n    public int iterateStream() {\n        return list.stream().mapToInt(Integer::intValue).sum();\n    }\n}\n// Run: java -jar target/benchmarks.jar\n\nPROFILING TOOLS:\n• async-profiler — low-overhead CPU/memory profiler\n• Java Flight Recorder: -XX:+FlightRecorder\n• VisualVM, JMC, YourKit, JProfiler"
+            }
+          ]
+        }
+      ]
+    },
+    "416": {
+      "sections": [
+        {
+          "title": "Introduction to JavaScript",
+          "icon": "🟡",
+          "concepts": [
+            {
+              "name": "What is JavaScript & How It Works",
+              "explanation": "JavaScript (JS) is the only language natively understood by web browsers. It makes pages interactive, handles events, communicates with servers, and powers frameworks like React.\n\nAdd JS to HTML:\n<script src='app.js' defer></script>\n\nConsole:\nconsole.log('Hello, World!');\nconsole.warn('Watch out!');\nconsole.error('Something broke');"
+            },
+            {
+              "name": "Variables: var, let, const",
+              "explanation": "const — preferred (cannot reassign):\nconst name = 'Ravi';\nlet — block-scoped, reassignable:\nlet score = 0;\nvar — avoid (function-scoped, hoisted)."
+            },
+            {
+              "name": "Data Types & Type Coercion",
+              "explanation": "7 primitives: number, string, boolean, undefined, null, bigint, symbol.\nObject types: Array, Object, Function.\n\n'5' == 5 // true\n'5' === 5 // false (Always use ===)"
+            }
+          ]
+        },
+        {
+          "title": "Control Flow & Functions",
+          "icon": "🔀",
+          "concepts": [
+            {
+              "name": "Conditionals & Loops",
+              "explanation": "if (score >= 90) { ... } else { ... }\n\nfor (let i=0; i<5; i++) console.log(i);\nfor (const x of arr) console.log(x);"
+            },
+            {
+              "name": "Functions & Arrow Syntax",
+              "explanation": "// Declaration\nfunction add(a, b) { return a + b; }\n\n// Arrow (no own 'this')\nconst multiply = (a, b) => a * b;"
+            }
+          ]
+        },
+        {
+          "title": "Arrays & Objects",
+          "icon": "📦",
+          "concepts": [
+            {
+              "name": "Array Methods",
+              "explanation": "const nums = [1, 2, 3];\nnums.map(x => x * 2); // [2, 4, 6]\nnums.filter(x => x > 1); // [2, 3]"
+            },
+            {
+              "name": "Object Destructuring",
+              "explanation": "const user = { name: 'Ravi', age: 25 };\nconst { name, age } = user;"
+            }
+          ]
+        }
+      ]
+    },
+    "417": {
+      "sections": [
+        {
+          "title": "ES6+ Classes & Async",
+          "icon": "🔬",
+          "concepts": [
+            {
+              "name": "Classes & Inheritance",
+              "explanation": "class Animal {\n  constructor(name) { this.name = name; }\n}\nclass Dog extends Animal {\n  speak() { return 'Woof!'; }\n}"
+            },
+            {
+              "name": "Promises & Async/Await",
+              "explanation": "const wait = ms => new Promise(r => setTimeout(r, ms));\nasync function run() {\n  await wait(1000);\n  console.log('Done');\n}"
+            }
+          ]
+        },
+        {
+          "title": "DOM Manipulation",
+          "icon": "🌐",
+          "concepts": [
+            {
+              "name": "Selecting & Modifying Elements",
+              "explanation": "const el = document.querySelector('.btn');\nel.textContent = 'Click me';\nel.style.color = 'blue';"
+            },
+            {
+              "name": "Creating Elements",
+              "explanation": "const div = document.createElement('div');\ndocument.body.appendChild(div);"
+            }
+          ]
+        },
+        {
+          "title": "Events & Fetch API",
+          "icon": "📡",
+          "concepts": [
+            {
+              "name": "Event Handling",
+              "explanation": "btn.addEventListener('click', (e) => {\n  console.log('Clicked!');\n});"
+            },
+            {
+              "name": "Fetch API",
+              "explanation": "const res = await fetch('https://api.example.com/data');\nconst data = await res.json();"
+            }
+          ]
+        },
+        {
+          "title": "Advanced Browser APIs",
+          "icon": "🎨",
+          "concepts": [
+            {
+              "name": "Canvas & Graphics",
+              "explanation": "const ctx = canvas.getContext('2d');\nctx.fillRect(0, 0, 100, 100);"
+            },
+            {
+              "name": "Observers",
+              "explanation": "const obs = new IntersectionObserver(entries => { ... });\nobs.observe(el);"
+            }
+          ]
+        }
+      ]
+    },
+    "418": {
+      "sections": [
+        {
+          "title": "Event Loop & Concurrency",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "Event Loop & Microtasks",
+              "explanation": "JS is single-threaded. Microtasks (Promises) run before Macrotasks (setTimeout)."
+            },
+            {
+              "name": "Web Workers",
+              "explanation": "Run code on a background thread.\nconst worker = new Worker('task.js');"
+            }
+          ]
+        },
+        {
+          "title": "Error Handling & Storage",
+          "icon": "💾",
+          "concepts": [
+            {
+              "name": "Error Handling",
+              "explanation": "try { ... } catch (err) { ... } finally { ... }"
+            },
+            {
+              "name": "Local & Session Storage",
+              "explanation": "localStorage.setItem('key', 'value');"
+            }
+          ]
+        },
+        {
+          "title": "Functional Programming",
+          "icon": "🧩",
+          "concepts": [
+            {
+              "name": "Pure Functions & Immutability",
+              "explanation": "Avoid side effects. Use spread for updates: { ...obj, key: 'new' }."
+            },
+            {
+              "name": "Currying & Composition",
+              "explanation": "const add = a => b => a + b;\nconst compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);"
+            }
+          ]
+        },
+        {
+          "title": "Design Patterns",
+          "icon": "🏛️",
+          "concepts": [
+            {
+              "name": "Module & Observer Patterns",
+              "explanation": "Encapsulate logic. Use pub-sub for decoupled communication."
+            },
+            {
+              "name": "Singleton Pattern",
+              "explanation": "Ensure only one instance of a class exists."
+            }
+          ]
+        },
+        {
+          "title": "Testing & Tooling",
+          "icon": "🛠️",
+          "concepts": [
+            {
+              "name": "Unit Testing with Jest",
+              "explanation": "expect(add(1, 2)).toBe(3);"
+            },
+            {
+              "name": "Build Tools (Vite/Webpack)",
+              "explanation": "Bundling and hot module replacement."
+            }
+          ]
+        }
+      ]
+    },
+    "419": {
+      "sections": [
+        {
+          "title": "Introduction to Machine Learning",
+          "icon": "🤖",
+          "concepts": [
+            {
+              "name": "What is Machine Learning?",
+              "explanation": "ML is AI that learns from data. Types: Supervised (labels), Unsupervised (no labels), Reinforcement (rewards)."
+            },
+            {
+              "name": "ML Workflow",
+              "explanation": "Data Collection → Clean → Feature Engineering → Train → Evaluate → Deploy."
+            }
+          ]
+        },
+        {
+          "title": "Python for ML – NumPy & Pandas",
+          "icon": "🐍",
+          "concepts": [
+            {
+              "name": "NumPy Numerical Computing",
+              "explanation": "Fast array operations. np.array([1,2,3]). Mean, sum, dot products."
+            },
+            {
+              "name": "Pandas Data Analysis",
+              "explanation": "DataFrames for tabular data. df.head(), df.describe(), df.groupby()."
+            }
+          ]
+        },
+        {
+          "title": "Mathematics for ML",
+          "icon": "📐",
+          "concepts": [
+            {
+              "name": "Linear Algebra & Calculus",
+              "explanation": "Matrices, vectors, dot products. Gradients and partial derivatives for optimization."
+            },
+            {
+              "name": "Probability & Statistics",
+              "explanation": "Mean, median, variance, distributions (Normal/Gaussian). P-values and significance."
+            }
+          ]
+        },
+        {
+          "title": "Data Preprocessing",
+          "icon": "🔧",
+          "concepts": [
+            {
+              "name": "Scaling & Encoding",
+              "explanation": "StandardScaler (mean=0, std=1). One-Hot Encoding for categorical data."
+            },
+            {
+              "name": "Exploratory Data Analysis",
+              "explanation": "Visualizing data with Matplotlib and Seaborn (histograms, scatter plots)."
+            }
+          ]
+        }
+      ]
+    },
+    "420": {
+      "sections": [
+        {
+          "title": "Regression & Evaluation",
+          "icon": "📉",
+          "concepts": [
+            {
+              "name": "Linear Regression",
+              "explanation": "Predicting continuous values: y = mx + c. Evaluation: RMSE, MAE, R²."
+            }
+          ]
+        },
+        {
+          "title": "Classification Algorithms",
+          "icon": "📋",
+          "concepts": [
+            {
+              "name": "Logicst & Decision Trees",
+              "explanation": "Logistic Regression for binary classification. Decision Trees for interpretable rules."
+            },
+            {
+              "name": "Random Forest & SVM",
+              "explanation": "Ensembles of trees. SVMs for high-dimensional classification."
+            }
+          ]
+        },
+        {
+          "title": "Model Tuning",
+          "icon": "⚙️",
+          "concepts": [
+            {
+              "name": "Cross-Validation",
+              "explanation": "Reliable performance testing by splitting data into multiple folds."
+            },
+            {
+              "name": "Hyperparameter Tuning",
+              "explanation": "GridSearchCV and RandomizedSearchCV to find the best model settings."
+            }
+          ]
+        },
+        {
+          "title": "Ensemble Methods",
+          "icon": "👯",
+          "concepts": [
+            {
+              "name": "Boosting & Bagging",
+              "explanation": "Bagging (Random Forest) reduces variance. Boosting (XGBoost, Gradient Boosting) reduces bias."
+            }
+          ]
+        }
+      ]
+    },
+    "421": {
+      "sections": [
+        {
+          "title": "Deep Learning",
+          "icon": "🧠",
+          "concepts": [
+            {
+              "name": "Neural Networks",
+              "explanation": "Layers of neurons (Dense, ReLU). Training with Backpropagation and Adam optimizer."
+            },
+            {
+              "name": "CNNs & RNNs",
+              "explanation": "CNNs for images (Convolutions). RNNs/LSTMs for sequences and time-series."
+            }
+          ]
+        },
+        {
+          "title": "Natural Language Processing",
+          "icon": "🗣️",
+          "concepts": [
+            {
+              "name": "Text Vectorization",
+              "explanation": "TF-IDF, Bag of Words. Tokenization and cleaning text data."
+            },
+            {
+              "name": "Transformers & BERT",
+              "explanation": "Modern NLP using Attention mechanisms and pre-trained models like BERT/GPT."
+            }
+          ]
+        },
+        {
+          "title": "Recommendation & Time Series",
+          "icon": "📈",
+          "concepts": [
+            {
+              "name": "Recommendation Systems",
+              "explanation": "Collaborative filtering (user-item) and Content-based filtering."
+            },
+            {
+              "name": "Time Series Forecasting",
+              "explanation": "Predicting future values based on past trends (ARIMA, Prophet)."
+            }
+          ]
+        },
+        {
+          "title": "MLOps & Deployment",
+          "icon": "🚀",
+          "concepts": [
+            {
+              "name": "Model Serving",
+              "explanation": "Exporting models (Pickle/SavedModel). Serving via FastAPI/Flask in Docker containers."
+            },
+            {
+              "name": "Monitoring",
+              "explanation": "Tracking drift and performance in production using tools like MLflow."
+            }
+          ]
+        }
+      ]
+    },
+    "422": {
+      "sections": [
+        {
+          "title": "Introduction to SQL",
+          "icon": "🗄️",
+          "concepts": [
+            {
+              "name": "What is SQL & Databases",
+              "explanation": "Relational databases store data in tables. SQL is the language to query them.\n\nKey: Table, Row, Column, Primary Key, Foreign Key."
+            },
+            {
+              "name": "DDL vs DML vs DCL",
+              "explanation": "DDL: CREATE/ALTER/DROP\nDML: SELECT/INSERT/UPDATE/DELETE\nDCL: GRANT/REVOKE"
+            }
+          ]
+        },
+        {
+          "title": "Basic CRUD Operations",
+          "icon": "📝",
+          "concepts": [
+            {
+              "name": "INSERT & SELECT",
+              "explanation": "INSERT INTO table (cols) VALUES (vals);\nSELECT cols FROM table WHERE cond;"
+            },
+            {
+              "name": "UPDATE & DELETE",
+              "explanation": "UPDATE table SET col=val WHERE id=1;\nDELETE FROM table WHERE id=1;"
+            }
+          ]
+        },
+        {
+          "title": "Constraints & Data Types",
+          "icon": "🛡️",
+          "concepts": [
+            {
+              "name": "Integrity Constraints",
+              "explanation": "NOT NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY, FOREIGN KEY."
+            },
+            {
+              "name": "Common Data Types",
+              "explanation": "INT, VARCHAR, TEXT, BOOLEAN, DECIMAL, TIMESTAMP, JSONB."
+            }
+          ]
+        },
+        {
+          "title": "Aggregate Functions",
+          "icon": "📊",
+          "concepts": [
+            {
+              "name": "Grouping & Aggregates",
+              "explanation": "COUNT, SUM, AVG, MIN, MAX\nSELECT dept, AVG(sal) FROM emp GROUP BY dept HAVING AVG(sal) > 1000;"
+            }
+          ]
+        }
+      ]
+    },
+    "423": {
+      "sections": [
+        {
+          "title": "Joins & Set Operators",
+          "icon": "🔗",
+          "concepts": [
+            {
+              "name": "Multi-Table Joins",
+              "explanation": "INNER, LEFT, RIGHT, FULL OUTER JOIN.\nSELECT * FROM a JOIN b ON a.id = b.a_id;"
+            },
+            {
+              "name": "UNION & INTERSECT",
+              "explanation": "Combine result sets with Set operators: UNION (distinct), UNION ALL (incl. duplicates), INTERSECT, EXCEPT."
+            }
+          ]
+        },
+        {
+          "title": "Subqueries & CTEs",
+          "icon": "💡",
+          "concepts": [
+            {
+              "name": "Nested Queries",
+              "explanation": "SELECT * FROM e WHERE sal > (SELECT AVG(sal) FROM e);"
+            },
+            {
+              "name": "CTE (WITH Clauses)",
+              "explanation": "WITH top_sal AS (SELECT id FROM emp ORDER BY sal DESC LIMIT 10)\nSELECT * FROM emp WHERE id IN (SELECT id FROM top_sal);"
+            }
+          ]
+        },
+        {
+          "title": "Window Functions",
+          "icon": "🗔",
+          "concepts": [
+            {
+              "name": "Analytical Queries",
+              "explanation": "ROW_NUMBER(), RANK(), DENSE_RANK()\nLAG()/LEAD() for trend analysis."
+            }
+          ]
+        },
+        {
+          "title": "Indexes & Performance",
+          "icon": "⚡",
+          "concepts": [
+            {
+              "name": "Query Optimization",
+              "explanation": "CREATE INDEX idx_name ON table(col);\nUse EXPLAIN ANALYZE to find bottlenecks."
+            }
+          ]
+        }
+      ]
+    },
+    "424": {
+      "sections": [
+        {
+          "title": "Transactions & ACID",
+          "icon": "🔒",
+          "concepts": [
+            {
+              "name": "Concurrency Control",
+              "explanation": "ACID: Atomicity, Consistency, Isolation, Durability.\nBEGIN; ... COMMIT; / ROLLBACK;"
+            }
+          ]
+        },
+        {
+          "title": "Views & Procedures",
+          "icon": "📜",
+          "concepts": [
+            {
+              "name": "Database Objects",
+              "explanation": "VIEWS: Saved queries.\nPROCEDURES: Reusable logic blocks.\nTRIGGERS: Auto-run on changes."
+            }
+          ]
+        },
+        {
+          "title": "Full Text Search & JSONB",
+          "icon": "🔍",
+          "concepts": [
+            {
+              "name": "Semi-Structured Data",
+              "explanation": "Store JSON in PostgreSQL with JSONB. Query using -> and @> operators.\nUse GIN indexes for fast JSON search."
+            },
+            {
+              "name": "Full Text Search",
+              "explanation": "Convert text to tsvector for fast keyword searching with tsquery."
+            }
+          ]
+        },
+        {
+          "title": "Partitioning & Admin",
+          "icon": "🛠️",
+          "concepts": [
+            {
+              "name": "Scaling & Security",
+              "explanation": "Table Partitioning splits huge tables. Use Roles/Permissions for security.\nVACUUM ANALYZE to maintain performance."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "javaExamples": {
+    "examples": [
+      {
+        "title": "Hello World – Your First Java Program",
+        "code": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
+        "explanation": [
+          {
+            "line": "public class HelloWorld",
+            "desc": "Declares a public class named HelloWorld. The filename must be HelloWorld.java."
+          },
+          {
+            "line": "public static void main(String[] args)",
+            "desc": "The entry point. JVM calls this method first. 'static' means no object needed; 'void' means no return value; 'args' holds command-line arguments."
+          },
+          {
+            "line": "System.out.println(\"Hello, World!\");",
+            "desc": "Prints the text to the console followed by a newline. System = class, out = output stream, println = method."
+          }
+        ],
+        "output": "Hello, World!",
+        "keyPoints": [
+          "Java is case-sensitive: class ≠ Class",
+          "Every statement ends with a semicolon ;",
+          "The class name must match the filename exactly",
+          "main() is mandatory for standalone applications"
+        ]
+      },
+      {
+        "title": "Variables and Data Types",
+        "code": "public class DataTypes {\n    public static void main(String[] args) {\n        int age = 25;\n        double salary = 75000.50;\n        char grade = 'A';\n        boolean isActive = true;\n        String name = \"Alice\";\n\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Age: \" + age);\n        System.out.println(\"Salary: \" + salary);\n        System.out.println(\"Grade: \" + grade);\n        System.out.println(\"Active: \" + isActive);\n    }\n}",
+        "explanation": [
+          {
+            "line": "int age = 25;",
+            "desc": "Integer type — stores whole numbers. Range: -2,147,483,648 to 2,147,483,647. No decimal points."
+          },
+          {
+            "line": "double salary = 75000.50;",
+            "desc": "64-bit floating point — stores decimal numbers with high precision (~15 digits). Preferred over float."
+          },
+          {
+            "line": "char grade = 'A';",
+            "desc": "Single character — uses single quotes. Internally stores the Unicode number (65 for 'A')."
+          },
+          {
+            "line": "boolean isActive = true;",
+            "desc": "Boolean can only be true or false. Used in conditions and flags."
+          },
+          {
+            "line": "String name = \"Alice\";",
+            "desc": "String is a class (not a primitive). Uses double quotes. Immutable — once created, cannot change."
+          }
+        ],
+        "output": "Name: Alice\nAge: 25\nSalary: 75000.5\nGrade: A\nActive: true",
+        "keyPoints": [
+          "Primitive types: int, double, float, char, boolean, byte, short, long",
+          "String is a reference type (object), not a primitive",
+          "Use single quotes '' for char, double quotes \"\" for String",
+          "int/long for whole numbers, double for decimals"
+        ]
+      },
+      {
+        "title": "Arithmetic and Operators",
+        "code": "public class Operators {\n    public static void main(String[] args) {\n        int a = 15, b = 4;\n\n        System.out.println(\"Add:      \" + (a + b));\n        System.out.println(\"Subtract: \" + (a - b));\n        System.out.println(\"Multiply: \" + (a * b));\n        System.out.println(\"Divide:   \" + (a / b));   // Integer division!\n        System.out.println(\"Modulus:  \" + (a % b));\n\n        // Floating-point division\n        System.out.println(\"Float Div: \" + ((double) a / b));\n\n        // Ternary operator\n        String result = (a > b) ? \"a is bigger\" : \"b is bigger\";\n        System.out.println(result);\n    }\n}",
+        "explanation": [
+          {
+            "line": "int a = 15, b = 4;",
+            "desc": "Declares two int variables in one line with initial values."
+          },
+          {
+            "line": "(a / b)",
+            "desc": "Integer division! 15 / 4 = 3 (not 3.75). Java truncates the decimal when both operands are int."
+          },
+          {
+            "line": "(a % b)",
+            "desc": "Modulus (remainder). 15 % 4 = 3 because 15 = (4 × 3) + 3."
+          },
+          {
+            "line": "(double) a / b",
+            "desc": "Casting — converts 'a' to double before dividing, so the result is 3.75 instead of 3."
+          },
+          {
+            "line": "(a > b) ? \"a is bigger\" : \"b is bigger\"",
+            "desc": "Ternary operator: condition ? valueIfTrue : valueIfFalse. Compact alternative to if-else."
+          }
+        ],
+        "output": "Add:      19\nSubtract: 11\nMultiply: 60\nDivide:   3\nModulus:  3\nFloat Div: 3.75\na is bigger",
+        "keyPoints": [
+          "Integer division truncates decimals — 7/2 = 3, not 3.5",
+          "Use (double) cast or 7.0/2 to get decimal result",
+          "% gives the remainder, useful for even/odd checks: n % 2 == 0",
+          "Ternary is shorthand — use for simple conditions only"
+        ]
+      },
+      {
+        "title": "Control Flow – if / else / switch",
+        "code": "public class ControlFlow {\n    public static void main(String[] args) {\n        int score = 85;\n\n        // if-else chain\n        if (score >= 90) {\n            System.out.println(\"Grade: A\");\n        } else if (score >= 80) {\n            System.out.println(\"Grade: B\");\n        } else if (score >= 70) {\n            System.out.println(\"Grade: C\");\n        } else {\n            System.out.println(\"Grade: F\");\n        }\n\n        // switch statement\n        int day = 3;\n        switch (day) {\n            case 1: System.out.println(\"Monday\"); break;\n            case 2: System.out.println(\"Tuesday\"); break;\n            case 3: System.out.println(\"Wednesday\"); break;\n            default: System.out.println(\"Other day\");\n        }\n    }\n}",
+        "explanation": [
+          {
+            "line": "if (score >= 90)",
+            "desc": "Checks if score is 90 or more. Only the first matching condition block executes."
+          },
+          {
+            "line": "} else if (score >= 80) {",
+            "desc": "Only evaluated if the first if was false. Checks 80 ≤ score < 90."
+          },
+          {
+            "line": "} else {",
+            "desc": "Default fallback — executes when no previous condition matched."
+          },
+          {
+            "line": "switch (day)",
+            "desc": "Evaluates 'day' and jumps to the matching case. Cleaner than multiple if-else for fixed values."
+          },
+          {
+            "line": "break;",
+            "desc": "Exits the switch block. Without break, Java 'falls through' to the next case (common bug)."
+          },
+          {
+            "line": "default:",
+            "desc": "Runs if no case matches — equivalent to the else clause."
+          }
+        ],
+        "output": "Grade: B\nWednesday",
+        "keyPoints": [
+          "Only ONE if-else branch executes — the first matching one",
+          "switch works with int, char, String, and enums",
+          "Always add break; in switch or use Java 14+ arrow syntax: case 1 -> 'Monday'",
+          "Use switch for 3+ discrete values; use if-else for range checks"
+        ]
+      },
+      {
+        "title": "Loops – for, while, do-while",
+        "code": "public class Loops {\n    public static void main(String[] args) {\n        // for loop\n        System.out.println(\"--- For Loop ---\");\n        for (int i = 1; i <= 5; i++) {\n            System.out.print(i + \" \");\n        }\n\n        // while loop\n        System.out.println(\"\\n--- While Loop ---\");\n        int n = 1;\n        while (n <= 5) {\n            System.out.print(n + \" \");\n            n++;\n        }\n\n        // do-while loop\n        System.out.println(\"\\n--- Do-While ---\");\n        int x = 1;\n        do {\n            System.out.print(x + \" \");\n            x++;\n        } while (x <= 5);\n\n        // Enhanced for loop (for-each)\n        System.out.println(\"\\n--- For-Each ---\");\n        int[] nums = {10, 20, 30, 40, 50};\n        for (int num : nums) {\n            System.out.print(num + \" \");\n        }\n    }\n}",
+        "explanation": [
+          {
+            "line": "for (int i = 1; i <= 5; i++)",
+            "desc": "Three parts: init (int i=1), condition (i<=5), update (i++). Runs while condition is true."
+          },
+          {
+            "line": "while (n <= 5)",
+            "desc": "Checks condition BEFORE each iteration. If condition is false initially, the body never runs."
+          },
+          {
+            "line": "do { ... } while (x <= 5);",
+            "desc": "Checks condition AFTER each iteration. The body runs at least once, even if condition is false."
+          },
+          {
+            "line": "for (int num : nums)",
+            "desc": "Enhanced for-each loop — iterates over each element of an array or collection without an index."
+          },
+          {
+            "line": "System.out.print(i + \" \")",
+            "desc": "print() (not println) prints without a newline — keeps output on the same line."
+          }
+        ],
+        "output": "--- For Loop ---\n1 2 3 4 5 \n--- While Loop ---\n1 2 3 4 5 \n--- Do-While ---\n1 2 3 4 5 \n--- For-Each ---\n10 20 30 40 50",
+        "keyPoints": [
+          "for = use when you know the number of iterations",
+          "while = use when iterations depend on a condition",
+          "do-while = use when the body must run at least once",
+          "for-each = use for arrays/collections when you don't need the index",
+          "Use break to exit a loop early; continue to skip the current iteration"
+        ]
+      }
+    ]
+  },
+  "professionalContent": [
+    {
+      "topic_id": 410,
+      "explanation": "• Introduction to Python Architecture\n• Variables: Dynamic Typing and Memory Allocation\n• Primitive Data Types: Strings, Integers, Floats, Booleans\n• Control Flow: Advanced conditional logic and Loop optimization\n• Basic I/O: Handling user input and formatted strings",
+      "examples": "// Dynamic Typing\nx = 10\nx = \"Now I am a string\"\n\n// Formatting\nname = \"Dev\"\nprint(f\"Professional greeting: {name}\")",
+      "exercises": "Define a variable of each primitive type and print their 'type()'.\nWrite a loop that skips even numbers using 'continue'.\nUse f-strings to display a shopping cart total with 2 decimal places."
+    },
+    {
+      "topic_id": 411,
+      "explanation": "• Data Structures: Lists, Tuples, Sets, and Dictionaries\n• Functional Programming: Map, Filter, Reduce and Lambda expressions\n• List Comprehensions: Semantic and performance benefits\n• Module Management: virtualenv, pip, and requirements.txt\n• File I/O: Context managers and large file processing",
+      "examples": "// List Comprehension\nsquares = [x**2 for x in range(10) if x % 2 == 0]\n\n// Lambda\nincrement = lambda x: x + 1",
+      "exercises": "Convert a list of names to uppercase using 'map' and 'lambda'.\nRead a CSV file and store the data in a list of dictionaries.\nCreate a dictionary comprehension that filters keys based on value length."
+    },
+    {
+      "topic_id": 412,
+      "explanation": "• Object-Oriented Design: Inheritance, Mixins, and Abstract Base Classes (ABC)\n• Metaprogramming: Decorators, Context Managers (custom), and Generators\n• Concurrency: Threading vs multiprocessing vs asyncio\n• Testing: Unit tests and Mocking with pytest\n• Performance: Profile analysis and C-extensions",
+      "examples": "// Decorator\ndef log_exec(func):\n    def wrapper(*args):\n        print(f\"Calling {func.__name__}\")\n        return func(*args)\n    return wrapper",
+      "exercises": "Write a custom context manager using the '@contextmanager' decorator.\nImplement a Generator to process a dataset too large for memory.\nCreate a class hierarchy for a payment system using Abstract Base Classes."
+    },
+    {
+      "topic_id": 413,
+      "explanation": "• JVM Architecture: JRE, JDK, and Bytecode execution\n• Strong Typing: Primitives vs Wrapper classes\n• Memory Management: Stack vs Heap allocation\n• Static vs Instance: Variables and Methods\n• Command Line: Compiling and running complex Java projects",
+      "examples": "// Static vs Instance\npublic class Dev {\n    static String role = \"Software Engineer\";\n    String name;\n}",
+      "exercises": "Explain the difference between '==' and '.equals()' with code examples.\nCreate a project with multiple packages and compile via terminal.\nDemonstrate primitive overflow and how to prevent it with BigInteger."
+    },
+    {
+      "topic_id": 414,
+      "explanation": "• OOP Core: Encapsulation, Polymorphism, and Method Overloading\n• Collections Framework: List, Map, and Set implementations\n• Exception Handling: Checked vs Unchecked and custom exceptions\n• Interfaces vs Abstract Classes: When to use which pattern\n• Streams API: Declarative data processing",
+      "examples": "// Streams\nList<String> result = list.stream()\n    .filter(s -> s.length() > 5)\n    .collect(Collectors.toList());",
+      "exercises": "Implement a Custom Exception and handle it using try-with-resources.\nSort a List of custom objects using 'Comparator' and 'Comparable'.\nFilter a Map of users by their activity status using Java Streams."
+    },
+    {
+      "topic_id": 415,
+      "explanation": "• Multithreading: Sync blocks, Locks, and ExecutorService\n• Design Patterns: Singleton, Factory, and Observer implementations\n• Spring Boot Core: Dependency Injection and Beans\n• JDBC & Hibernate: ORM patterns and database connectivity\n• JVM Tuning: GC algorithms and heap dump analysis",
+      "examples": "// Threading\nExecutorService executor = Executors.newFixedThreadPool(10);\nexecutor.submit(() -> System.out.println(\"Async Process\"));",
+      "exercises": "Implement a Thread-Safe Singleton using the 'volatile' keyword.\nDesign a REST API controller using Spring Boot annotations.\nWrite a native SQL query using JDBC and map results to POJOs."
+    },
+    {
+      "topic_id": 416,
+      "explanation": "• Execution Context & Call Stack\n• Scope: Global, Function, and Block (let vs var)\n• Hoisting: Understanding declaration movement\n• Primitive vs Reference Types\n• Strict Mode: Writing safer ES6+ code",
+      "examples": "// Closure\nfunction outer() {\n    let count = 0;\n    return () => count++;\n}",
+      "exercises": "Demonstrate hoisting by calling a function before its declaration.\nExplain why 'typeof null' is 'object' and how to check for actual null.\nImplement a counter using closures to maintain private state."
+    },
+    {
+      "topic_id": 417,
+      "explanation": "• Asynchronous JS: Callbacks, Promises, and Async/Await\n• DOM Manipulation: Efficient query selectors and Event Delegation\n• Arrow Functions: 'this' binding and syntax\n• Modules: Export/Import patterns\n• Fetch API: REST integration and Error boundaries",
+      "examples": "// Async/Await\nasync function getData() {\n    const res = await fetch(url);\n    return res.json();\n}",
+      "exercises": "Fetch a list of users and render them as a card grid in the DOM.\nImplement a debounced search function to limit API calls.\nMerge two objects using the Spread operator and handle deep clones."
+    },
+    {
+      "topic_id": 418,
+      "explanation": "• Prototype Inheritance: Constructor functions and 'class' syntax\n• Performance: Web Workers and Event Loop optimization\n• Module Bundling: Webpack and Vite concepts\n• State Management: Redux patterns and Context API\n• Security: XSS prevention and JWT handling",
+      "examples": "// Class\nclass User extends Entity {\n    constructor(name) {\n        super();\n        this.name = name;\n    }\n}",
+      "exercises": "Create a custom Pub/Sub event bus for component communication.\nImplement a generic 'memoize' function to cache expensive calculations.\nSecure a form against basic XSS by sanitizing user input."
+    },
+    {
+      "topic_id": 419,
+      "explanation": "• Mathematics: Linear Algebra and Calculus basics for ML\n• Data Preprocessing: Scaling, Normalization, and Missing values\n• Linear Regression: Ordinary Least Squares (OLS)\n• Performance Metrics: MSE, R2, and MAE\n• Scikit-Learn: Pipelines and basic model training",
+      "examples": "// Scaling\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)",
+      "exercises": "Normalize a synthetic dataset and plot the distribution change.\nImplement Simple Linear Regression using only NumPy.\nIdentify and drop columns with more than 50% missing data in Pandas."
+    },
+    {
+      "topic_id": 420,
+      "explanation": "• Classification: Logistic Regression, SVM, and KNN\n• Tree-based Models: Decision Trees and Random Forests\n• Validation: Cross-validation and Bias-Variance tradeoff\n• Regularization: Lasso (L1) and Ridge (L2)\n• Feature Engineering: Interaction terms and PCA",
+      "examples": "// Random Forest\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=100)",
+      "exercises": "Calculate Confusion Matrix and F1-Score for a binary classifier.\nTuning a SVM model using 'GridSearchCV'.\nVisualize the decision boundary of a KNN classifier with 2 features."
+    },
+    {
+      "topic_id": 421,
+      "explanation": "• Deep Learning: Neural Networks and Backpropagation\n• Natural Language Processing: Tokenization, Word2Vec, and Transformers\n• Model Deployment: Docker and Flask API for ML models\n• Advanced Optimization: Gradient Descent variants (Adam, SGD)\n• Ethics in AI: Fairness monitoring and Bias detection",
+      "examples": "// Neural Net (Hypothetical)\nmodel.add(Dense(64, activation='relu'))\nmodel.add(Dense(1, activation='sigmoid'))",
+      "exercises": "Implement a simple Neural Network layer from scratch (NumPy).\nClean and tokenize a text corpus for sentiment analysis.\nPack a trained Scikit-learn model into a Docker container."
+    },
+    {
+      "topic_id": 422,
+      "explanation": "• Relational Theory: Tables, Rows, and Columns\n• Primary Keys & Foreign Keys: Maintaining Data Integrity\n• CRUD Operations: SELECT, INSERT, UPDATE, DELETE\n• Filtering: WHERE, LIKE, IN, and BETWEEN clauses\n• Sorting: ORDER BY and LIMIT patterns",
+      "examples": "// Select\nSELECT name, email \nFROM users \nWHERE role = 'admin' \nORDER BY created_at DESC;",
+      "exercises": "Retrieve all orders placed in the last 30 days.\nUpdate all products in the 'Electronics' category with a 10% discount.\nCreate a table for 'Books' with proper primary and foreign keys."
+    },
+    {
+      "topic_id": 423,
+      "explanation": "• Joins: INNER, LEFT, RIGHT, and FULL implementations\n• Aggregations: GROUP BY, HAVING, and Aggregate functions\n• Subqueries: Correlated vs Non-correlated patterns\n• Views & CTEs: Writing readable complex queries\n• Transactions: ACID properties and Commit/Rollback",
+      "examples": "// Join with CTE\nWITH RecentSales AS (\n  SELECT * FROM sales WHERE year = 2023\n)\nSELECT u.name, rs.total \nFROM users u JOIN RecentSales rs ON u.id = rs.user_id;",
+      "exercises": "Find the total revenue per category for products with price > $100.\nIdentify users who have never placed an order using a LEFT JOIN.\nWrite a correlated subquery to find employees earning above department average."
+    },
+    {
+      "topic_id": 424,
+      "explanation": "• Optimization: Indexing (B-Tree, Hash) and Query Plans\n• Normalization: 1NF, 2NF, and 3NF design patterns\n• Stored Procedures & Triggers: Automating DB logic\n• Security: SQL Injection prevention and Role-based access (RBAC)\n• Scaling: Replication, Sharding, and Partitioning concepts",
+      "examples": "// Indexing\nCREATE INDEX idx_user_email ON users(email);",
+      "exercises": "Analyze a slow query using EXPLAIN and optimize it with an index.\nRefactor a flat table into 3rd Normal Form (3NF).\nWrite a database trigger to log all deletions from the 'inventory' table."
+    }
+  ]
+}

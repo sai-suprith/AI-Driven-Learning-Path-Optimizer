@@ -1,0 +1,1661 @@
+{
+  "domain": "Machine Learning",
+  "phases": {
+    "easy": [
+      {
+        "question": "Which type of machine learning uses labeled training data?",
+        "options": [
+          "Supervised learning",
+          "Unsupervised learning",
+          "Reinforcement learning",
+          "Semi-supervised learning"
+        ],
+        "correctAnswer": "Supervised learning",
+        "explanation": "Supervised learning uses labeled data where both input and expected output are known during training."
+      },
+      {
+        "question": "Which algorithm is commonly used for classification problems?",
+        "options": [
+          "Linear Regression",
+          "Logistic Regression",
+          "K-Means",
+          "PCA"
+        ],
+        "correctAnswer": "Logistic Regression",
+        "explanation": "Logistic regression is used for classification because it predicts probability of categorical outcomes."
+      },
+      {
+        "question": "What does overfitting mean in machine learning?",
+        "options": [
+          "Model performs well on training data but poorly on unseen data",
+          "Model performs poorly on training data",
+          "Model cannot learn patterns",
+          "Model works only with small datasets"
+        ],
+        "correctAnswer": "Model performs well on training data but poorly on unseen data",
+        "explanation": "Overfitting occurs when a model memorizes training data patterns including noise and fails to generalize to new data."
+      },
+      {
+        "question": "Which metric is commonly used for classification accuracy?",
+        "options": [
+          "Mean Squared Error",
+          "Accuracy",
+          "Variance",
+          "R-Squared"
+        ],
+        "correctAnswer": "Accuracy",
+        "explanation": "Accuracy measures the proportion of correctly predicted observations among total observations."
+      },
+      {
+        "question": "What does a confusion matrix represent?",
+        "options": [
+          "Model parameters",
+          "Prediction results vs actual values",
+          "Training time",
+          "Dataset distribution"
+        ],
+        "correctAnswer": "Prediction results vs actual values",
+        "explanation": "A confusion matrix compares predicted values with actual values to evaluate classification models."
+      },
+      {
+        "question": "Which algorithm groups data points into clusters?",
+        "options": [
+          "K-Means",
+          "Linear Regression",
+          "Decision Tree",
+          "SVM"
+        ],
+        "correctAnswer": "K-Means",
+        "explanation": "K-Means is an unsupervised learning algorithm used to group data into clusters."
+      },
+      {
+        "question": "What is the purpose of feature scaling?",
+        "options": [
+          "Increase dataset size",
+          "Normalize feature ranges",
+          "Remove missing values",
+          "Generate labels"
+        ],
+        "correctAnswer": "Normalize feature ranges",
+        "explanation": "Feature scaling ensures all features contribute equally to model training."
+      },
+      {
+        "question": "Which algorithm uses decision rules for predictions?",
+        "options": [
+          "Decision Tree",
+          "K-Means",
+          "Naive Bayes",
+          "PCA"
+        ],
+        "correctAnswer": "Decision Tree",
+        "explanation": "Decision trees split data using feature-based rules to make predictions."
+      },
+      {
+        "question": "What is a feature in machine learning?",
+        "options": [
+          "Target variable",
+          "Input variable",
+          "Model output",
+          "Training algorithm"
+        ],
+        "correctAnswer": "Input variable",
+        "explanation": "Features are input variables used by machine learning models to make predictions."
+      },
+      {
+        "question": "Which algorithm assumes independence between features?",
+        "options": [
+          "Naive Bayes",
+          "Random Forest",
+          "KNN",
+          "SVM"
+        ],
+        "correctAnswer": "Naive Bayes",
+        "explanation": "Naive Bayes assumes that features are conditionally independent."
+      },
+      {
+        "question": "What does K represent in KNN algorithm?",
+        "options": [
+          "Number of clusters",
+          "Number of neighbors",
+          "Number of datasets",
+          "Number of features"
+        ],
+        "correctAnswer": "Number of neighbors",
+        "explanation": "K represents how many nearest neighbors are used to classify a data point."
+      },
+      {
+        "question": "Which algorithm combines multiple decision trees?",
+        "options": [
+          "Random Forest",
+          "KNN",
+          "Logistic Regression",
+          "PCA"
+        ],
+        "correctAnswer": "Random Forest",
+        "explanation": "Random Forest is an ensemble method combining multiple decision trees."
+      },
+      {
+        "question": "What is the goal of PCA?",
+        "options": [
+          "Increase dataset size",
+          "Reduce dimensionality",
+          "Train models",
+          "Predict outputs"
+        ],
+        "correctAnswer": "Reduce dimensionality",
+        "explanation": "PCA reduces the number of features while preserving important variance."
+      },
+      {
+        "question": "Which learning method interacts with environment rewards?",
+        "options": [
+          "Reinforcement learning",
+          "Supervised learning",
+          "Unsupervised learning",
+          "Regression"
+        ],
+        "correctAnswer": "Reinforcement learning",
+        "explanation": "Reinforcement learning trains agents using reward and penalty feedback."
+      },
+      {
+        "question": "Which Python library is widely used for machine learning?",
+        "options": [
+          "Scikit-learn",
+          "Matplotlib",
+          "NumPy",
+          "Pandas"
+        ],
+        "correctAnswer": "Scikit-learn",
+        "explanation": "Scikit-learn provides implementations of many machine learning algorithms."
+      },
+      {
+        "question": "Which algorithm uses hyperplanes for classification?",
+        "options": [
+          "SVM",
+          "KNN",
+          "Decision Tree",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "SVM",
+        "explanation": "Support Vector Machines classify data using optimal separating hyperplanes."
+      },
+      {
+        "question": "What is cross-validation used for?",
+        "options": [
+          "Training model",
+          "Evaluating model performance",
+          "Scaling data",
+          "Generating labels"
+        ],
+        "correctAnswer": "Evaluating model performance",
+        "explanation": "Cross-validation splits data into multiple subsets to test model performance."
+      },
+      {
+        "question": "What does recall measure?",
+        "options": [
+          "Correct positives identified",
+          "Model accuracy",
+          "Prediction time",
+          "Feature importance"
+        ],
+        "correctAnswer": "Correct positives identified",
+        "explanation": "Recall measures how many actual positives are correctly predicted."
+      },
+      {
+        "question": "Which algorithm is distance based?",
+        "options": [
+          "KNN",
+          "Decision Tree",
+          "Naive Bayes",
+          "Random Forest"
+        ],
+        "correctAnswer": "KNN",
+        "explanation": "KNN uses distance metrics to find nearest neighbors."
+      },
+      {
+        "question": "What is an epoch in training models?",
+        "options": [
+          "One full pass through dataset",
+          "One feature",
+          "One model parameter",
+          "One prediction"
+        ],
+        "correctAnswer": "One full pass through dataset",
+        "explanation": "An epoch represents one full iteration over the entire training dataset."
+      },
+      {
+        "question": "What does precision measure?",
+        "options": [
+          "Correct positives among predicted positives",
+          "Dataset size",
+          "Model speed",
+          "Prediction variance"
+        ],
+        "correctAnswer": "Correct positives among predicted positives",
+        "explanation": "Precision measures how many predicted positives are actually correct."
+      },
+      {
+        "question": "Which model mimics biological neurons?",
+        "options": [
+          "Neural Network",
+          "Decision Tree",
+          "KNN",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "Neural Network",
+        "explanation": "Neural networks simulate interconnected neurons to learn patterns."
+      },
+      {
+        "question": "Which technique scales features between 0 and 1?",
+        "options": [
+          "Min-Max Scaling",
+          "Normalization",
+          "Clustering",
+          "Regression"
+        ],
+        "correctAnswer": "Min-Max Scaling",
+        "explanation": "Min-Max scaling rescales features to a range between 0 and 1."
+      },
+      {
+        "question": "Which model output type predicts categories?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Clustering",
+          "Dimensionality reduction"
+        ],
+        "correctAnswer": "Classification",
+        "explanation": "Classification models predict discrete categorical outputs."
+      },
+      {
+        "question": "Which technique removes irrelevant features?",
+        "options": [
+          "Feature selection",
+          "Clustering",
+          "Prediction",
+          "Scaling"
+        ],
+        "correctAnswer": "Feature selection",
+        "explanation": "Feature selection removes irrelevant or redundant features to improve model performance."
+      },
+      {
+        "question": "Which ML approach finds hidden patterns without labeled outputs?",
+        "options": [
+          "Unsupervised learning",
+          "Supervised learning",
+          "Reinforcement learning",
+          "Regression"
+        ],
+        "correctAnswer": "Unsupervised learning",
+        "explanation": "Unsupervised learning discovers patterns or structure in data without labeled target outputs."
+      },
+      {
+        "question": "Which algorithm is widely used for binary classification?",
+        "options": [
+          "Logistic Regression",
+          "K-Means",
+          "PCA",
+          "Apriori"
+        ],
+        "correctAnswer": "Logistic Regression",
+        "explanation": "Logistic Regression predicts probabilities for binary outcomes and is commonly used in classification."
+      },
+      {
+        "question": "Which dataset is used to tune hyperparameters?",
+        "options": [
+          "Validation dataset",
+          "Training dataset",
+          "Test dataset",
+          "Production dataset"
+        ],
+        "correctAnswer": "Validation dataset",
+        "explanation": "The validation dataset is used during training to tune model hyperparameters."
+      },
+      {
+        "question": "Which metric is commonly used for regression evaluation?",
+        "options": [
+          "Mean Absolute Error",
+          "Accuracy",
+          "Recall",
+          "Precision"
+        ],
+        "correctAnswer": "Mean Absolute Error",
+        "explanation": "MAE measures the average magnitude of prediction errors in regression tasks."
+      },
+      {
+        "question": "Which ML model can handle both classification and regression tasks?",
+        "options": [
+          "Decision Tree",
+          "K-Means",
+          "PCA",
+          "Apriori"
+        ],
+        "correctAnswer": "Decision Tree",
+        "explanation": "Decision Trees can be used for both classification and regression problems."
+      },
+      {
+        "question": "Which concept represents error due to overly simple models?",
+        "options": [
+          "Bias",
+          "Variance",
+          "Accuracy",
+          "Precision"
+        ],
+        "correctAnswer": "Bias",
+        "explanation": "Bias refers to errors due to overly simplified assumptions in the model."
+      },
+      {
+        "question": "Which concept represents error due to overly complex models?",
+        "options": [
+          "Variance",
+          "Bias",
+          "Precision",
+          "Recall"
+        ],
+        "correctAnswer": "Variance",
+        "explanation": "Variance occurs when models are too sensitive to training data and fail to generalize."
+      },
+      {
+        "question": "Which technique splits data into multiple subsets for evaluation?",
+        "options": [
+          "K-Fold Cross Validation",
+          "Clustering",
+          "Regression",
+          "Normalization"
+        ],
+        "correctAnswer": "K-Fold Cross Validation",
+        "explanation": "K-Fold cross validation divides data into k subsets to evaluate model performance."
+      },
+      {
+        "question": "Which concept describes how well a model performs on unseen data?",
+        "options": [
+          "Generalization",
+          "Training accuracy",
+          "Data preprocessing",
+          "Feature scaling"
+        ],
+        "correctAnswer": "Generalization",
+        "explanation": "Generalization measures how well the model performs on new unseen data."
+      },
+      {
+        "question": "Which ML algorithm is commonly used for recommendation systems?",
+        "options": [
+          "Collaborative Filtering",
+          "Linear Regression",
+          "K-Means",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "Collaborative Filtering",
+        "explanation": "Collaborative filtering recommends items based on user behavior patterns."
+      },
+      {
+        "question": "Which preprocessing technique replaces missing values?",
+        "options": [
+          "Imputation",
+          "Scaling",
+          "Encoding",
+          "Clustering"
+        ],
+        "correctAnswer": "Imputation",
+        "explanation": "Imputation replaces missing data with estimated values."
+      },
+      {
+        "question": "Which encoding converts categories into binary columns?",
+        "options": [
+          "One-Hot Encoding",
+          "Label Encoding",
+          "Normalization",
+          "Standardization"
+        ],
+        "correctAnswer": "One-Hot Encoding",
+        "explanation": "One-hot encoding converts categorical variables into multiple binary columns."
+      },
+      {
+        "question": "Which algorithm is commonly used for anomaly detection?",
+        "options": [
+          "Isolation Forest",
+          "Linear Regression",
+          "KNN",
+          "Decision Tree"
+        ],
+        "correctAnswer": "Isolation Forest",
+        "explanation": "Isolation Forest detects anomalies by isolating observations."
+      },
+      {
+        "question": "Which ML concept refers to adjusting model weights during training?",
+        "options": [
+          "Optimization",
+          "Prediction",
+          "Feature extraction",
+          "Clustering"
+        ],
+        "correctAnswer": "Optimization",
+        "explanation": "Optimization adjusts model parameters to minimize the loss function."
+      },
+      {
+        "question": "Which loss function is used for regression problems?",
+        "options": [
+          "Mean Squared Error",
+          "Cross Entropy",
+          "Log Loss",
+          "Hinge Loss"
+        ],
+        "correctAnswer": "Mean Squared Error",
+        "explanation": "MSE measures squared differences between predicted and actual values."
+      },
+      {
+        "question": "Which technique randomly samples data for model training?",
+        "options": [
+          "Bootstrapping",
+          "Clustering",
+          "Normalization",
+          "Prediction"
+        ],
+        "correctAnswer": "Bootstrapping",
+        "explanation": "Bootstrapping randomly samples data with replacement for training models."
+      },
+      {
+        "question": "Which algorithm is commonly used for text classification?",
+        "options": [
+          "Naive Bayes",
+          "K-Means",
+          "PCA",
+          "Random Walk"
+        ],
+        "correctAnswer": "Naive Bayes",
+        "explanation": "Naive Bayes is widely used in spam filtering and text classification."
+      },
+      {
+        "question": "Which ML technique combines predictions from multiple models?",
+        "options": [
+          "Ensemble Learning",
+          "Normalization",
+          "Regression",
+          "Clustering"
+        ],
+        "correctAnswer": "Ensemble Learning",
+        "explanation": "Ensemble learning combines multiple models to improve performance."
+      },
+      {
+        "question": "Which ensemble technique trains models sequentially?",
+        "options": [
+          "Boosting",
+          "Bagging",
+          "Stacking",
+          "Voting"
+        ],
+        "correctAnswer": "Boosting",
+        "explanation": "Boosting trains models sequentially, focusing on previous errors."
+      },
+      {
+        "question": "Which technique trains models independently on different subsets?",
+        "options": [
+          "Bagging",
+          "Boosting",
+          "Stacking",
+          "Voting"
+        ],
+        "correctAnswer": "Bagging",
+        "explanation": "Bagging trains multiple models independently using bootstrapped datasets."
+      },
+      {
+        "question": "Which ML technique transforms data into fewer dimensions?",
+        "options": [
+          "Dimensionality Reduction",
+          "Classification",
+          "Regression",
+          "Clustering"
+        ],
+        "correctAnswer": "Dimensionality Reduction",
+        "explanation": "Dimensionality reduction reduces the number of features while preserving useful information."
+      },
+      {
+        "question": "Which concept measures the spread of data points?",
+        "options": [
+          "Variance",
+          "Precision",
+          "Accuracy",
+          "Recall"
+        ],
+        "correctAnswer": "Variance",
+        "explanation": "Variance measures how far data points are spread from the mean."
+      },
+      {
+        "question": "Which concept measures central tendency of data?",
+        "options": [
+          "Mean",
+          "Variance",
+          "Standard deviation",
+          "Entropy"
+        ],
+        "correctAnswer": "Mean",
+        "explanation": "Mean is the average value of a dataset."
+      },
+      {
+        "question": "Which function transforms nonlinear relationships into linear ones?",
+        "options": [
+          "Log transformation",
+          "Scaling",
+          "Clustering",
+          "Classification"
+        ],
+        "correctAnswer": "Log transformation",
+        "explanation": "Log transformation helps convert nonlinear relationships into linear ones."
+      },
+      {
+        "question": "Which evaluation metric measures class separation ability?",
+        "options": [
+          "ROC-AUC",
+          "Accuracy",
+          "Precision",
+          "Recall"
+        ],
+        "correctAnswer": "ROC-AUC",
+        "explanation": "ROC-AUC measures how well the model separates different classes."
+      }
+    ],
+    "medium": [
+      {
+        "question": "What does gradient descent aim to minimize during model training?",
+        "options": [
+          "Loss function",
+          "Dataset size",
+          "Model complexity",
+          "Feature count"
+        ],
+        "correctAnswer": "Loss function",
+        "explanation": "Gradient descent iteratively adjusts model parameters to minimize the loss function, which measures prediction error."
+      },
+      {
+        "question": "Which loss function is commonly used for binary classification?",
+        "options": [
+          "Mean Squared Error",
+          "Cross Entropy",
+          "Hinge Loss",
+          "Huber Loss"
+        ],
+        "correctAnswer": "Cross Entropy",
+        "explanation": "Binary cross-entropy measures the difference between predicted probabilities and actual labels."
+      },
+      {
+        "question": "What problem does regularization solve in machine learning?",
+        "options": [
+          "Overfitting",
+          "Data imbalance",
+          "Feature scaling",
+          "Training speed"
+        ],
+        "correctAnswer": "Overfitting",
+        "explanation": "Regularization adds a penalty term to the loss function to prevent models from becoming overly complex."
+      },
+      {
+        "question": "Which regularization technique adds absolute value of weights to the loss function?",
+        "options": [
+          "L1 Regularization",
+          "L2 Regularization",
+          "Dropout",
+          "Batch Normalization"
+        ],
+        "correctAnswer": "L1 Regularization",
+        "explanation": "L1 regularization adds the absolute value of weights and can shrink some weights to zero, enabling feature selection."
+      },
+      {
+        "question": "Which regularization technique penalizes squared weights?",
+        "options": [
+          "L2 Regularization",
+          "L1 Regularization",
+          "Normalization",
+          "Scaling"
+        ],
+        "correctAnswer": "L2 Regularization",
+        "explanation": "L2 regularization adds squared weights to the loss function, reducing model complexity."
+      },
+      {
+        "question": "Which algorithm is commonly used for dimensionality reduction before classification?",
+        "options": [
+          "PCA",
+          "KNN",
+          "Naive Bayes",
+          "Random Forest"
+        ],
+        "correctAnswer": "PCA",
+        "explanation": "Principal Component Analysis reduces dimensionality while preserving the most variance in the data."
+      },
+      {
+        "question": "Which concept describes the tradeoff between model complexity and generalization?",
+        "options": [
+          "Bias-Variance Tradeoff",
+          "Loss Optimization",
+          "Feature Scaling",
+          "Cross Validation"
+        ],
+        "correctAnswer": "Bias-Variance Tradeoff",
+        "explanation": "Bias-variance tradeoff balances underfitting and overfitting to achieve optimal model performance."
+      },
+      {
+        "question": "Which algorithm can perform both classification and regression using hyperplanes?",
+        "options": [
+          "Support Vector Machine",
+          "K-Means",
+          "Naive Bayes",
+          "Apriori"
+        ],
+        "correctAnswer": "Support Vector Machine",
+        "explanation": "SVM uses hyperplanes to separate classes or perform regression tasks."
+      },
+      {
+        "question": "Which technique randomly drops neurons during neural network training?",
+        "options": [
+          "Dropout",
+          "Pooling",
+          "Normalization",
+          "Regularization"
+        ],
+        "correctAnswer": "Dropout",
+        "explanation": "Dropout randomly deactivates neurons during training to reduce overfitting."
+      },
+      {
+        "question": "Which evaluation curve plots true positive rate vs false positive rate?",
+        "options": [
+          "ROC Curve",
+          "Precision Recall Curve",
+          "Loss Curve",
+          "Learning Curve"
+        ],
+        "correctAnswer": "ROC Curve",
+        "explanation": "ROC curve evaluates classifier performance across different threshold values."
+      },
+      {
+        "question": "What does stochastic gradient descent update after each step?",
+        "options": [
+          "Model parameters",
+          "Dataset size",
+          "Feature values",
+          "Training labels"
+        ],
+        "correctAnswer": "Model parameters",
+        "explanation": "SGD updates weights after each training sample instead of after the entire dataset."
+      },
+      {
+        "question": "Which neural network layer introduces non-linearity?",
+        "options": [
+          "Activation function",
+          "Pooling layer",
+          "Input layer",
+          "Output layer"
+        ],
+        "correctAnswer": "Activation function",
+        "explanation": "Activation functions such as ReLU or sigmoid allow neural networks to model complex nonlinear relationships."
+      },
+      {
+        "question": "Which algorithm works well with high-dimensional sparse data like text classification?",
+        "options": [
+          "Naive Bayes",
+          "K-Means",
+          "Linear Regression",
+          "PCA"
+        ],
+        "correctAnswer": "Naive Bayes",
+        "explanation": "Naive Bayes handles sparse high-dimensional features efficiently."
+      },
+      {
+        "question": "Which technique converts categorical variables into integer labels?",
+        "options": [
+          "Label Encoding",
+          "One-Hot Encoding",
+          "Normalization",
+          "Feature Scaling"
+        ],
+        "correctAnswer": "Label Encoding",
+        "explanation": "Label encoding assigns each category a unique integer value."
+      },
+      {
+        "question": "Which algorithm is commonly used for market basket analysis?",
+        "options": [
+          "Apriori",
+          "KNN",
+          "SVM",
+          "PCA"
+        ],
+        "correctAnswer": "Apriori",
+        "explanation": "Apriori discovers association rules between items in large transactional datasets."
+      },
+      {
+        "question": "Which technique handles imbalanced datasets by generating synthetic samples?",
+        "options": [
+          "SMOTE",
+          "PCA",
+          "Normalization",
+          "Bagging"
+        ],
+        "correctAnswer": "SMOTE",
+        "explanation": "SMOTE creates synthetic examples for minority classes to balance datasets."
+      },
+      {
+        "question": "Which algorithm uses boosting technique for sequential learning?",
+        "options": [
+          "AdaBoost",
+          "Random Forest",
+          "KNN",
+          "PCA"
+        ],
+        "correctAnswer": "AdaBoost",
+        "explanation": "AdaBoost focuses on difficult samples by adjusting weights sequentially."
+      },
+      {
+        "question": "Which ensemble method averages predictions of multiple models?",
+        "options": [
+          "Bagging",
+          "Boosting",
+          "Stacking",
+          "Gradient Descent"
+        ],
+        "correctAnswer": "Bagging",
+        "explanation": "Bagging trains multiple models independently and averages predictions."
+      },
+      {
+        "question": "Which concept refers to updating model weights based on prediction errors?",
+        "options": [
+          "Backpropagation",
+          "Clustering",
+          "Normalization",
+          "Dimensionality Reduction"
+        ],
+        "correctAnswer": "Backpropagation",
+        "explanation": "Backpropagation calculates gradients and updates weights in neural networks."
+      },
+      {
+        "question": "Which algorithm uses gradient boosting technique?",
+        "options": [
+          "XGBoost",
+          "KNN",
+          "Naive Bayes",
+          "Linear Regression"
+        ],
+        "correctAnswer": "XGBoost",
+        "explanation": "XGBoost is an optimized implementation of gradient boosting for high performance."
+      },
+      {
+        "question": "Which metric evaluates ranking quality in recommendation systems?",
+        "options": [
+          "NDCG",
+          "Accuracy",
+          "Precision",
+          "Variance"
+        ],
+        "correctAnswer": "NDCG",
+        "explanation": "Normalized Discounted Cumulative Gain evaluates ranking quality in recommendation tasks."
+      },
+      {
+        "question": "Which neural network architecture is best for sequential data?",
+        "options": [
+          "Recurrent Neural Network",
+          "CNN",
+          "Linear Regression",
+          "KNN"
+        ],
+        "correctAnswer": "Recurrent Neural Network",
+        "explanation": "RNNs process sequential data by maintaining hidden state information."
+      },
+      {
+        "question": "Which concept measures randomness in data distribution?",
+        "options": [
+          "Entropy",
+          "Variance",
+          "Accuracy",
+          "Recall"
+        ],
+        "correctAnswer": "Entropy",
+        "explanation": "Entropy measures the amount of disorder or uncertainty in a dataset."
+      },
+      {
+        "question": "Which algorithm is widely used for gradient boosting in ML competitions?",
+        "options": [
+          "LightGBM",
+          "Naive Bayes",
+          "KNN",
+          "Logistic Regression"
+        ],
+        "correctAnswer": "LightGBM",
+        "explanation": "LightGBM is an efficient gradient boosting framework optimized for speed and accuracy."
+      },
+      {
+        "question": "Which ML technique learns latent representations of data?",
+        "options": [
+          "Autoencoder",
+          "Decision Tree",
+          "KNN",
+          "Apriori"
+        ],
+        "correctAnswer": "Autoencoder",
+        "explanation": "Autoencoders compress data into lower-dimensional representations and reconstruct it."
+      },
+      {
+        "question": "What does gradient descent aim to minimize during model training?",
+        "options": [
+          "Loss function",
+          "Dataset size",
+          "Model complexity",
+          "Feature count"
+        ],
+        "correctAnswer": "Loss function",
+        "explanation": "Gradient descent iteratively adjusts model parameters to minimize the loss function, which measures prediction error."
+      },
+      {
+        "question": "Which loss function is commonly used for binary classification?",
+        "options": [
+          "Mean Squared Error",
+          "Cross Entropy",
+          "Hinge Loss",
+          "Huber Loss"
+        ],
+        "correctAnswer": "Cross Entropy",
+        "explanation": "Binary cross-entropy measures the difference between predicted probabilities and actual labels."
+      },
+      {
+        "question": "What problem does regularization solve in machine learning?",
+        "options": [
+          "Overfitting",
+          "Data imbalance",
+          "Feature scaling",
+          "Training speed"
+        ],
+        "correctAnswer": "Overfitting",
+        "explanation": "Regularization adds a penalty term to the loss function to prevent models from becoming overly complex."
+      },
+      {
+        "question": "Which regularization technique adds absolute value of weights to the loss function?",
+        "options": [
+          "L1 Regularization",
+          "L2 Regularization",
+          "Dropout",
+          "Batch Normalization"
+        ],
+        "correctAnswer": "L1 Regularization",
+        "explanation": "L1 regularization adds the absolute value of weights and can shrink some weights to zero, enabling feature selection."
+      },
+      {
+        "question": "Which regularization technique penalizes squared weights?",
+        "options": [
+          "L2 Regularization",
+          "L1 Regularization",
+          "Normalization",
+          "Scaling"
+        ],
+        "correctAnswer": "L2 Regularization",
+        "explanation": "L2 regularization adds squared weights to the loss function, reducing model complexity."
+      },
+      {
+        "question": "Which algorithm is commonly used for dimensionality reduction before classification?",
+        "options": [
+          "PCA",
+          "KNN",
+          "Naive Bayes",
+          "Random Forest"
+        ],
+        "correctAnswer": "PCA",
+        "explanation": "Principal Component Analysis reduces dimensionality while preserving the most variance in the data."
+      },
+      {
+        "question": "Which concept describes the tradeoff between model complexity and generalization?",
+        "options": [
+          "Bias-Variance Tradeoff",
+          "Loss Optimization",
+          "Feature Scaling",
+          "Cross Validation"
+        ],
+        "correctAnswer": "Bias-Variance Tradeoff",
+        "explanation": "Bias-variance tradeoff balances underfitting and overfitting to achieve optimal model performance."
+      },
+      {
+        "question": "Which algorithm can perform both classification and regression using hyperplanes?",
+        "options": [
+          "Support Vector Machine",
+          "K-Means",
+          "Naive Bayes",
+          "Apriori"
+        ],
+        "correctAnswer": "Support Vector Machine",
+        "explanation": "SVM uses hyperplanes to separate classes or perform regression tasks."
+      },
+      {
+        "question": "Which technique randomly drops neurons during neural network training?",
+        "options": [
+          "Dropout",
+          "Pooling",
+          "Normalization",
+          "Regularization"
+        ],
+        "correctAnswer": "Dropout",
+        "explanation": "Dropout randomly deactivates neurons during training to reduce overfitting."
+      },
+      {
+        "question": "Which evaluation curve plots true positive rate vs false positive rate?",
+        "options": [
+          "ROC Curve",
+          "Precision Recall Curve",
+          "Loss Curve",
+          "Learning Curve"
+        ],
+        "correctAnswer": "ROC Curve",
+        "explanation": "ROC curve evaluates classifier performance across different threshold values."
+      },
+      {
+        "question": "What does stochastic gradient descent update after each step?",
+        "options": [
+          "Model parameters",
+          "Dataset size",
+          "Feature values",
+          "Training labels"
+        ],
+        "correctAnswer": "Model parameters",
+        "explanation": "SGD updates weights after each training sample instead of after the entire dataset."
+      },
+      {
+        "question": "Which neural network layer introduces non-linearity?",
+        "options": [
+          "Activation function",
+          "Pooling layer",
+          "Input layer",
+          "Output layer"
+        ],
+        "correctAnswer": "Activation function",
+        "explanation": "Activation functions such as ReLU or sigmoid allow neural networks to model complex nonlinear relationships."
+      },
+      {
+        "question": "Which algorithm works well with high-dimensional sparse data like text classification?",
+        "options": [
+          "Naive Bayes",
+          "K-Means",
+          "Linear Regression",
+          "PCA"
+        ],
+        "correctAnswer": "Naive Bayes",
+        "explanation": "Naive Bayes handles sparse high-dimensional features efficiently."
+      },
+      {
+        "question": "Which technique converts categorical variables into integer labels?",
+        "options": [
+          "Label Encoding",
+          "One-Hot Encoding",
+          "Normalization",
+          "Feature Scaling"
+        ],
+        "correctAnswer": "Label Encoding",
+        "explanation": "Label encoding assigns each category a unique integer value."
+      },
+      {
+        "question": "Which algorithm is commonly used for market basket analysis?",
+        "options": [
+          "Apriori",
+          "KNN",
+          "SVM",
+          "PCA"
+        ],
+        "correctAnswer": "Apriori",
+        "explanation": "Apriori discovers association rules between items in large transactional datasets."
+      },
+      {
+        "question": "Which technique handles imbalanced datasets by generating synthetic samples?",
+        "options": [
+          "SMOTE",
+          "PCA",
+          "Normalization",
+          "Bagging"
+        ],
+        "correctAnswer": "SMOTE",
+        "explanation": "SMOTE creates synthetic examples for minority classes to balance datasets."
+      },
+      {
+        "question": "Which algorithm uses boosting technique for sequential learning?",
+        "options": [
+          "AdaBoost",
+          "Random Forest",
+          "KNN",
+          "PCA"
+        ],
+        "correctAnswer": "AdaBoost",
+        "explanation": "AdaBoost focuses on difficult samples by adjusting weights sequentially."
+      },
+      {
+        "question": "Which ensemble method averages predictions of multiple models?",
+        "options": [
+          "Bagging",
+          "Boosting",
+          "Stacking",
+          "Gradient Descent"
+        ],
+        "correctAnswer": "Bagging",
+        "explanation": "Bagging trains multiple models independently and averages predictions."
+      },
+      {
+        "question": "Which concept refers to updating model weights based on prediction errors?",
+        "options": [
+          "Backpropagation",
+          "Clustering",
+          "Normalization",
+          "Dimensionality Reduction"
+        ],
+        "correctAnswer": "Backpropagation",
+        "explanation": "Backpropagation calculates gradients and updates weights in neural networks."
+      },
+      {
+        "question": "Which algorithm uses gradient boosting technique?",
+        "options": [
+          "XGBoost",
+          "KNN",
+          "Naive Bayes",
+          "Linear Regression"
+        ],
+        "correctAnswer": "XGBoost",
+        "explanation": "XGBoost is an optimized implementation of gradient boosting for high performance."
+      },
+      {
+        "question": "Which metric evaluates ranking quality in recommendation systems?",
+        "options": [
+          "NDCG",
+          "Accuracy",
+          "Precision",
+          "Variance"
+        ],
+        "correctAnswer": "NDCG",
+        "explanation": "Normalized Discounted Cumulative Gain evaluates ranking quality in recommendation tasks."
+      },
+      {
+        "question": "Which neural network architecture is best for sequential data?",
+        "options": [
+          "Recurrent Neural Network",
+          "CNN",
+          "Linear Regression",
+          "KNN"
+        ],
+        "correctAnswer": "Recurrent Neural Network",
+        "explanation": "RNNs process sequential data by maintaining hidden state information."
+      },
+      {
+        "question": "Which concept measures randomness in data distribution?",
+        "options": [
+          "Entropy",
+          "Variance",
+          "Accuracy",
+          "Recall"
+        ],
+        "correctAnswer": "Entropy",
+        "explanation": "Entropy measures the amount of disorder or uncertainty in a dataset."
+      },
+      {
+        "question": "Which algorithm is widely used for gradient boosting in ML competitions?",
+        "options": [
+          "LightGBM",
+          "Naive Bayes",
+          "KNN",
+          "Logistic Regression"
+        ],
+        "correctAnswer": "LightGBM",
+        "explanation": "LightGBM is an efficient gradient boosting framework optimized for speed and accuracy."
+      },
+      {
+        "question": "Which ML technique learns latent representations of data?",
+        "options": [
+          "Autoencoder",
+          "Decision Tree",
+          "KNN",
+          "Apriori"
+        ],
+        "correctAnswer": "Autoencoder",
+        "explanation": "Autoencoders compress data into lower-dimensional representations and reconstruct it."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which optimization algorithm combines momentum and adaptive learning rates?",
+        "options": [
+          "Adam",
+          "Gradient Descent",
+          "K-Means",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "Adam",
+        "explanation": "Adam (Adaptive Moment Estimation) combines momentum and adaptive learning rates for efficient gradient-based optimization."
+      },
+      {
+        "question": "Which deep learning architecture introduced the attention mechanism widely used in NLP?",
+        "options": [
+          "Transformer",
+          "CNN",
+          "RNN",
+          "Autoencoder"
+        ],
+        "correctAnswer": "Transformer",
+        "explanation": "Transformers introduced self-attention mechanisms that allow models to focus on relevant parts of input sequences."
+      },
+      {
+        "question": "Which function is used as the output activation in multi-class classification problems?",
+        "options": [
+          "Softmax",
+          "Sigmoid",
+          "ReLU",
+          "Tanh"
+        ],
+        "correctAnswer": "Softmax",
+        "explanation": "Softmax converts logits into probability distributions across multiple classes."
+      },
+      {
+        "question": "Which concept ensures gradients do not explode in deep networks?",
+        "options": [
+          "Gradient Clipping",
+          "Normalization",
+          "Scaling",
+          "Sampling"
+        ],
+        "correctAnswer": "Gradient Clipping",
+        "explanation": "Gradient clipping limits gradient magnitude to prevent exploding gradients."
+      },
+      {
+        "question": "Which reinforcement learning concept represents the expected future reward?",
+        "options": [
+          "Value Function",
+          "Loss Function",
+          "Entropy",
+          "Feature Importance"
+        ],
+        "correctAnswer": "Value Function",
+        "explanation": "Value functions estimate expected future rewards for states or actions."
+      },
+      {
+        "question": "Which algorithm is widely used for policy optimization in reinforcement learning?",
+        "options": [
+          "Policy Gradient",
+          "K-Means",
+          "PCA",
+          "Random Forest"
+        ],
+        "correctAnswer": "Policy Gradient",
+        "explanation": "Policy gradient algorithms directly optimize policy parameters for maximizing rewards."
+      },
+      {
+        "question": "Which neural network architecture is best suited for time series forecasting?",
+        "options": [
+          "LSTM",
+          "K-Means",
+          "PCA",
+          "Decision Tree"
+        ],
+        "correctAnswer": "LSTM",
+        "explanation": "Long Short-Term Memory networks capture long-term dependencies in sequential data."
+      },
+      {
+        "question": "Which concept describes model predictions depending too heavily on training data?",
+        "options": [
+          "High variance",
+          "High bias",
+          "Normalization",
+          "Entropy"
+        ],
+        "correctAnswer": "High variance",
+        "explanation": "High variance occurs when a model overfits training data and performs poorly on new data."
+      },
+      {
+        "question": "Which loss function is used for classification tasks in neural networks?",
+        "options": [
+          "Cross Entropy Loss",
+          "Mean Squared Error",
+          "Huber Loss",
+          "L1 Loss"
+        ],
+        "correctAnswer": "Cross Entropy Loss",
+        "explanation": "Cross entropy measures the difference between predicted probabilities and true labels."
+      },
+      {
+        "question": "Which neural network architecture is designed for generative tasks?",
+        "options": [
+          "GAN",
+          "KNN",
+          "Decision Tree",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "GAN",
+        "explanation": "Generative Adversarial Networks generate new synthetic data by training generator and discriminator networks."
+      },
+      {
+        "question": "Which algorithm approximates value functions in reinforcement learning?",
+        "options": [
+          "Q-Learning",
+          "K-Means",
+          "Random Forest",
+          "PCA"
+        ],
+        "correctAnswer": "Q-Learning",
+        "explanation": "Q-learning learns optimal action-value functions for decision-making."
+      },
+      {
+        "question": "Which deep learning technique helps stabilize training by normalizing activations?",
+        "options": [
+          "Batch Normalization",
+          "Dropout",
+          "Pooling",
+          "ReLU"
+        ],
+        "correctAnswer": "Batch Normalization",
+        "explanation": "Batch normalization reduces internal covariate shift during training."
+      },
+      {
+        "question": "Which algorithm learns embeddings for words in NLP tasks?",
+        "options": [
+          "Word2Vec",
+          "KNN",
+          "Decision Tree",
+          "K-Means"
+        ],
+        "correctAnswer": "Word2Vec",
+        "explanation": "Word2Vec learns vector representations of words capturing semantic relationships."
+      },
+      {
+        "question": "Which model architecture uses encoder-decoder structures?",
+        "options": [
+          "Transformer",
+          "Linear Regression",
+          "Naive Bayes",
+          "KNN"
+        ],
+        "correctAnswer": "Transformer",
+        "explanation": "Transformers often use encoder-decoder structures for sequence-to-sequence tasks."
+      },
+      {
+        "question": "Which technique reduces variance by averaging predictions from multiple models?",
+        "options": [
+          "Bagging",
+          "Boosting",
+          "Normalization",
+          "Clustering"
+        ],
+        "correctAnswer": "Bagging",
+        "explanation": "Bagging trains models independently and averages predictions to reduce variance."
+      },
+      {
+        "question": "Which optimization algorithm adjusts learning rates per parameter using squared gradients?",
+        "options": [
+          "RMSProp",
+          "SGD",
+          "K-Means",
+          "Decision Tree"
+        ],
+        "correctAnswer": "RMSProp",
+        "explanation": "RMSProp divides learning rate by exponentially decaying average of squared gradients."
+      },
+      {
+        "question": "Which technique prevents neural networks from relying too heavily on specific neurons?",
+        "options": [
+          "Dropout",
+          "Pooling",
+          "Scaling",
+          "Encoding"
+        ],
+        "correctAnswer": "Dropout",
+        "explanation": "Dropout randomly disables neurons during training to prevent overfitting."
+      },
+      {
+        "question": "Which evaluation method is used for reinforcement learning policies?",
+        "options": [
+          "Reward Function",
+          "Accuracy",
+          "Precision",
+          "Variance"
+        ],
+        "correctAnswer": "Reward Function",
+        "explanation": "Reward functions measure performance of actions in reinforcement learning."
+      },
+      {
+        "question": "Which algorithm is commonly used for gradient boosted decision trees?",
+        "options": [
+          "XGBoost",
+          "Naive Bayes",
+          "KNN",
+          "PCA"
+        ],
+        "correctAnswer": "XGBoost",
+        "explanation": "XGBoost is an optimized implementation of gradient boosting."
+      },
+      {
+        "question": "Which concept measures information gained from splitting a dataset in decision trees?",
+        "options": [
+          "Information Gain",
+          "Variance",
+          "Entropy",
+          "Precision"
+        ],
+        "correctAnswer": "Information Gain",
+        "explanation": "Information gain measures reduction in entropy after splitting data."
+      },
+      {
+        "question": "Which neural network is commonly used for image segmentation tasks?",
+        "options": [
+          "U-Net",
+          "KNN",
+          "Linear Regression",
+          "Decision Tree"
+        ],
+        "correctAnswer": "U-Net",
+        "explanation": "U-Net architecture is designed for image segmentation tasks in deep learning."
+      },
+      {
+        "question": "Which technique allows neural networks to handle long-range dependencies efficiently?",
+        "options": [
+          "Self-Attention",
+          "Pooling",
+          "Normalization",
+          "Scaling"
+        ],
+        "correctAnswer": "Self-Attention",
+        "explanation": "Self-attention allows models to focus on relevant parts of input sequences."
+      },
+      {
+        "question": "Which model is commonly used for topic modeling?",
+        "options": [
+          "LDA",
+          "KNN",
+          "Random Forest",
+          "PCA"
+        ],
+        "correctAnswer": "LDA",
+        "explanation": "Latent Dirichlet Allocation identifies topics in text corpora."
+      },
+      {
+        "question": "Which concept reduces model complexity by penalizing large weights?",
+        "options": [
+          "Regularization",
+          "Normalization",
+          "Scaling",
+          "Clustering"
+        ],
+        "correctAnswer": "Regularization",
+        "explanation": "Regularization adds penalties to model parameters to reduce overfitting."
+      },
+      {
+        "question": "Which evaluation metric measures ranking quality in search systems?",
+        "options": [
+          "NDCG",
+          "Accuracy",
+          "Variance",
+          "Recall"
+        ],
+        "correctAnswer": "NDCG",
+        "explanation": "Normalized Discounted Cumulative Gain measures ranking quality."
+      },
+      {
+        "question": "Which concept explains the problem where gradients become extremely small during backpropagation?",
+        "options": [
+          "Vanishing Gradient Problem",
+          "Exploding Gradient Problem",
+          "Overfitting",
+          "Regularization"
+        ],
+        "correctAnswer": "Vanishing Gradient Problem",
+        "explanation": "Vanishing gradients occur when gradients shrink during backpropagation, making it difficult for deep networks to learn."
+      },
+      {
+        "question": "Which technique is commonly used to initialize neural network weights to avoid vanishing gradients?",
+        "options": [
+          "Xavier Initialization",
+          "Random Sampling",
+          "Feature Scaling",
+          "Normalization"
+        ],
+        "correctAnswer": "Xavier Initialization",
+        "explanation": "Xavier initialization balances variance of inputs and outputs to maintain stable gradients."
+      },
+      {
+        "question": "Which reinforcement learning algorithm combines Q-learning with deep neural networks?",
+        "options": [
+          "Deep Q Network",
+          "Random Forest",
+          "Naive Bayes",
+          "Decision Tree"
+        ],
+        "correctAnswer": "Deep Q Network",
+        "explanation": "Deep Q Networks use neural networks to approximate Q-values for reinforcement learning tasks."
+      },
+      {
+        "question": "Which technique is used to generate synthetic data samples using neural networks?",
+        "options": [
+          "Generative Adversarial Networks",
+          "Random Forest",
+          "Linear Regression",
+          "Decision Tree"
+        ],
+        "correctAnswer": "Generative Adversarial Networks",
+        "explanation": "GANs consist of a generator and discriminator network that compete to generate realistic data."
+      },
+      {
+        "question": "Which concept measures uncertainty in predicted probability distributions?",
+        "options": [
+          "Entropy",
+          "Variance",
+          "Accuracy",
+          "Recall"
+        ],
+        "correctAnswer": "Entropy",
+        "explanation": "Entropy measures randomness or uncertainty in probability distributions."
+      },
+      {
+        "question": "Which model architecture is designed specifically for sequence-to-sequence translation tasks?",
+        "options": [
+          "Encoder-Decoder",
+          "KNN",
+          "PCA",
+          "Random Forest"
+        ],
+        "correctAnswer": "Encoder-Decoder",
+        "explanation": "Encoder-decoder models convert input sequences into encoded representations before decoding outputs."
+      },
+      {
+        "question": "Which algorithm is widely used for recommendation systems based on matrix factorization?",
+        "options": [
+          "Singular Value Decomposition",
+          "Naive Bayes",
+          "KNN",
+          "Decision Tree"
+        ],
+        "correctAnswer": "Singular Value Decomposition",
+        "explanation": "SVD decomposes user-item matrices to discover latent factors."
+      },
+      {
+        "question": "Which concept represents the difference between predicted and actual values?",
+        "options": [
+          "Residual",
+          "Variance",
+          "Bias",
+          "Entropy"
+        ],
+        "correctAnswer": "Residual",
+        "explanation": "Residuals measure prediction error between observed and predicted values."
+      },
+      {
+        "question": "Which algorithm is commonly used for anomaly detection in high-dimensional datasets?",
+        "options": [
+          "Isolation Forest",
+          "Linear Regression",
+          "KNN",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "Isolation Forest",
+        "explanation": "Isolation Forest isolates anomalies using random partitioning of features."
+      },
+      {
+        "question": "Which concept refers to adjusting model parameters to minimize training error?",
+        "options": [
+          "Optimization",
+          "Normalization",
+          "Clustering",
+          "Encoding"
+        ],
+        "correctAnswer": "Optimization",
+        "explanation": "Optimization algorithms minimize the loss function during training."
+      },
+      {
+        "question": "Which technique reduces dimensionality while preserving local data structure?",
+        "options": [
+          "t-SNE",
+          "Linear Regression",
+          "Naive Bayes",
+          "Random Forest"
+        ],
+        "correctAnswer": "t-SNE",
+        "explanation": "t-SNE maps high-dimensional data into lower dimensions while preserving local relationships."
+      },
+      {
+        "question": "Which reinforcement learning algorithm updates policy directly using gradient ascent?",
+        "options": [
+          "Policy Gradient",
+          "Q-Learning",
+          "SARSA",
+          "K-Means"
+        ],
+        "correctAnswer": "Policy Gradient",
+        "explanation": "Policy gradient methods directly optimize the policy for maximizing expected rewards."
+      },
+      {
+        "question": "Which loss function is commonly used for binary classification problems?",
+        "options": [
+          "Binary Cross Entropy",
+          "Mean Absolute Error",
+          "Huber Loss",
+          "Squared Error"
+        ],
+        "correctAnswer": "Binary Cross Entropy",
+        "explanation": "Binary cross entropy measures difference between predicted probability and actual binary labels."
+      },
+      {
+        "question": "Which concept describes splitting datasets into multiple subsets for training and testing?",
+        "options": [
+          "Cross Validation",
+          "Feature Scaling",
+          "Normalization",
+          "Clustering"
+        ],
+        "correctAnswer": "Cross Validation",
+        "explanation": "Cross validation improves reliability of model evaluation."
+      },
+      {
+        "question": "Which neural network type processes graph-structured data?",
+        "options": [
+          "Graph Neural Network",
+          "CNN",
+          "RNN",
+          "MLP"
+        ],
+        "correctAnswer": "Graph Neural Network",
+        "explanation": "Graph neural networks process data structured as nodes and edges."
+      },
+      {
+        "question": "Which algorithm identifies association rules between items in large datasets?",
+        "options": [
+          "Apriori",
+          "Random Forest",
+          "KNN",
+          "PCA"
+        ],
+        "correctAnswer": "Apriori",
+        "explanation": "Apriori finds frequent itemsets and association rules."
+      },
+      {
+        "question": "Which optimization technique dynamically adjusts learning rates during training?",
+        "options": [
+          "AdaGrad",
+          "Linear Regression",
+          "K-Means",
+          "PCA"
+        ],
+        "correctAnswer": "AdaGrad",
+        "explanation": "AdaGrad adapts learning rates based on previous gradients."
+      },
+      {
+        "question": "Which concept measures how much predicted probabilities diverge from true probabilities?",
+        "options": [
+          "KL Divergence",
+          "Variance",
+          "Mean",
+          "Precision"
+        ],
+        "correctAnswer": "KL Divergence",
+        "explanation": "Kullback-Leibler divergence measures difference between probability distributions."
+      },
+      {
+        "question": "Which architecture processes both past and future sequence information?",
+        "options": [
+          "Bidirectional RNN",
+          "CNN",
+          "KNN",
+          "PCA"
+        ],
+        "correctAnswer": "Bidirectional RNN",
+        "explanation": "Bidirectional RNN processes sequence data in both directions."
+      },
+      {
+        "question": "Which algorithm uses tree boosting with gradient optimization?",
+        "options": [
+          "Gradient Boosting",
+          "Naive Bayes",
+          "K-Means",
+          "Linear Regression"
+        ],
+        "correctAnswer": "Gradient Boosting",
+        "explanation": "Gradient boosting sequentially builds models minimizing prediction errors."
+      },
+      {
+        "question": "Which technique helps reduce dimensionality using neural networks?",
+        "options": [
+          "Autoencoder",
+          "Decision Tree",
+          "KNN",
+          "Random Forest"
+        ],
+        "correctAnswer": "Autoencoder",
+        "explanation": "Autoencoders compress data into lower-dimensional representations."
+      },
+      {
+        "question": "Which algorithm is widely used in deep reinforcement learning for continuous action spaces?",
+        "options": [
+          "Deep Deterministic Policy Gradient",
+          "K-Means",
+          "Random Forest",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "Deep Deterministic Policy Gradient",
+        "explanation": "DDPG combines actor-critic methods with deep neural networks."
+      },
+      {
+        "question": "Which concept refers to training a model on one task and applying it to another related task?",
+        "options": [
+          "Transfer Learning",
+          "Clustering",
+          "Regression",
+          "Normalization"
+        ],
+        "correctAnswer": "Transfer Learning",
+        "explanation": "Transfer learning uses knowledge learned from one task to improve another."
+      },
+      {
+        "question": "Which architecture combines convolution and recurrent networks for sequence modeling?",
+        "options": [
+          "ConvLSTM",
+          "KNN",
+          "PCA",
+          "Naive Bayes"
+        ],
+        "correctAnswer": "ConvLSTM",
+        "explanation": "ConvLSTM integrates convolution operations with LSTM for spatiotemporal data."
+      },
+      {
+        "question": "Which concept evaluates ranking performance in recommendation systems?",
+        "options": [
+          "Mean Reciprocal Rank",
+          "Accuracy",
+          "Variance",
+          "Recall"
+        ],
+        "correctAnswer": "Mean Reciprocal Rank",
+        "explanation": "MRR evaluates how well a system ranks the correct item."
+      }
+    ]
+  }
+}

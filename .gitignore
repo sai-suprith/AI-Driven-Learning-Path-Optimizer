@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env
+.env.local
+backend/data/*.sqlite*
+backend/data/rag_index.json
+.llm-chat-history/
+.DS_Store
+Thumbs.db
